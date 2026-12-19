@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -270,23 +275,27 @@
 
     <h2 id="import-rejected">Import won&rsquo;t accept my JSON file</h2>
     <p class="problem-statement">&ldquo;Import data&rdquo; rejects the file you picked.</p>
-    <p><strong>Import data</strong> expects a <strong>full Loach backup</strong> - the JSON produced by <strong>Settings &rarr; Data &rarr; Export data</strong>. The per-chat <strong>Export context</strong> Markdown is not an import source; paste it into another chat with <strong>Import context</strong> instead. The error says which check failed:</p>
+    <p><strong>Import data</strong> expects a <strong>full Loach backup</strong> - the JSON produced by <strong>Settings &rarr; Data &rarr; Export data</strong>. The per-chat <strong>Export context</strong> Markdown is not an import source; paste it into another chat with <strong>Import context</strong> instead. The error shows in the <strong>Import data</strong> confirmation, which stays open so you can fix the cause and press <strong>Choose file&hellip;</strong> again, and it says which check failed:</p>
 <ul>
   <li><em>file doesn&rsquo;t look like a Loach export</em> - the file isn&rsquo;t valid JSON, or isn&rsquo;t a backup.</li>
-  <li><em>unsupported export schema</em> - the file uses a backup format this version of Loach doesn&rsquo;t read. <em>unsupported export schema &lsquo;loach/v2&rsquo;</em> means the backup was made by Loach 1.6 or later and you&rsquo;re restoring it into 1.5 or older, which can&rsquo;t hold the <a href="../features/library.html">Library</a>. Update Loach first; newer versions still restore older backups.</li>
-  <li><em>import rejected: MCP server #N &hellip;</em> - a server in the file points at a link-local address or has malformed settings, which usually means the file was hand-edited. Fix or remove that server in the file.</li>
-  <li><em>import rejected: chat #N &hellip; has unknown provider</em>, or an <em>invalid message role</em> - a chat or message in the file isn&rsquo;t one Loach could have written.</li>
-  <li><em>Current app-lock credentials are required for this action</em> - the PIN or password you typed in the confirmation didn&rsquo;t match.</li>
+  <li><em>unsupported export schema</em> - the backup was made by a newer Loach than the one restoring it. <em>&lsquo;loach/v3&rsquo;</em> comes from Loach 1.8 or later, and 1.7 and older can&rsquo;t restore it with its <a href="../features/agents.html">agents</a>; <em>&lsquo;loach/v2&rsquo;</em> comes from Loach 1.6 or 1.7, and 1.5 and older can&rsquo;t restore it with its <a href="../features/library.html">Library</a>. Update Loach first; newer versions still restore older backups.</li>
+  <li><em>import rejected: MCP server #N &hellip;</em> - a server in the file has malformed settings, which usually means the file was hand-edited. Fix or remove that server in the file. A server that merely points at an address Loach won&rsquo;t connect to no longer fails the import - it comes back switched off.</li>
+  <li><em>import rejected: message #N &hellip; invalid message role</em> - a message in the file isn&rsquo;t one Loach could have written. A chat that names an unknown provider doesn&rsquo;t fail the import: the chat is kept and asks for a model on its next send.</li>
+  <li><em>couldn&rsquo;t read &hellip;</em> - the file couldn&rsquo;t be opened: check that it still exists and that you may read it.</li>
+  <li><em>Current app-lock credentials are required for this action</em> - the PIN or password you typed in the confirmation didn&rsquo;t match. Repeated misses lead to <a href="app-lock.html#too-many-attempts"><em>Too many failed attempts</em></a>.</li>
+  <li><em>Loach can&rsquo;t reach the system keyring to check the app lock</em> - see <a href="app-lock.html#keyring-unreachable">App lock</a>.</li>
 </ul>
 <p>A rejected import changes nothing.</p>
 
     <h2 id="after-import">Something is missing after restoring a backup</h2>
-    <p class="problem-statement">The import succeeded, but an MCP server is off or can&rsquo;t authenticate, a chat lost its working folder, or the OpenAI base URL stayed as it was.</p>
-    <p>Backups leave out anything secret or tied to one machine:</p>
+    <p class="problem-statement">The import succeeded, but an MCP server is off, can&rsquo;t authenticate or asks before every call again, a chat or an agent lost its working folder, a chat lost its skills, or the OpenAI base URL stayed as it was.</p>
+    <p>Backups leave out anything secret or tied to one machine. When an import switched servers off, renamed one or kept your base URL, an <strong>Imported, with changes</strong> toast lists them after Loach reloads; the other changes below happen without a notice.</p>
 <ul>
-  <li><strong>MCP credentials.</strong> HTTP headers, stdio environment variables, passwords or tokens in command-line arguments, and any credentials before the host and every query value in an HTTP server&rsquo;s URL are scrubbed on export. Re-enter them in <strong>Settings &rarr; MCP</strong>.</li>
-  <li><strong>Local (stdio) MCP servers</strong> come back disabled, and so does any server whose host couldn&rsquo;t be resolved during the import. Turning a stdio server on asks for your consent again. See <a href="web-fetch-mcp.html#mcp-import-disabled">Tools, MCP &amp; folders</a>.</li>
-  <li><strong>Working folders.</strong> Chats come back without one; pick it again with <strong>Add directory</strong> in the <strong>+</strong> menu next to the message box. See <a href="../features/work-in-folders.html">Work in folders</a>.</li>
+  <li><strong>MCP credentials.</strong> HTTP headers, stdio environment variables, passwords or tokens in command-line arguments (bare ones such as <code>sk-&hellip;</code> or <code>ghp_&hellip;</code> included), and any credentials before the host and every query value in an HTTP server&rsquo;s URL are scrubbed on export. Re-enter them in <strong>Settings &rarr; MCP</strong>.</li>
+  <li><strong>MCP servers that come back switched off.</strong> Local (stdio) servers, any server whose host couldn&rsquo;t be resolved during the import or that points at a link-local address, and any server whose URL or arguments hold a scrubbed credential (shown as <code>REDACTED</code>) - every HTTP server whose address carried a user name, a password or a query value among them. Fill in what&rsquo;s missing and switch the server on in <strong>Settings &rarr; MCP</strong>; turning a stdio server on asks for your consent again. See <a href="web-fetch-mcp.html#mcp-import-disabled">Tools, MCP &amp; folders</a>.</li>
+  <li><strong>MCP approvals.</strong> <strong>Always allow</strong> answers and a switched-off <strong>Ask before each tool call</strong> are only kept for a server this install already had before the import, pointed at the same program or URL. On a new machine every server asks before each call again until you say otherwise.</li>
+  <li><strong>Working folders.</strong> Chats and agents come back without one. For a chat, pick it again with <strong>Work in directory</strong> in the <strong>+</strong> menu next to the message box; for an agent, set its folder again in the agent&rsquo;s editor. See <a href="../features/work-in-folders.html">Work in folders</a>.</li>
+  <li><strong>Skills.</strong> Skill folders live on disk and aren&rsquo;t in a backup. Install them again - <strong>Import skill</strong> in <strong>Agents &amp; Skills &rarr; Skills</strong>, or copy the <code>skills</code> folder across - and each chat gets back the skills it had loaded. See <a href="../features/skills.html#install">Agent Skills</a>.</li>
   <li><strong>API key and app lock.</strong> Both live in the OS credential manager, not in the backup. On a new machine, add the key in <strong>Settings &rarr; Providers</strong> and set the lock up again in <strong>Settings &rarr; Security</strong>.</li>
   <li><strong>OpenAI base URL.</strong> While an API key is stored on this machine, an import keeps your current base URL rather than the backup&rsquo;s, so the key is never sent to a server the backup names. Change it in <strong>Settings &rarr; Providers</strong> if you meant to switch.</li>
   <li><strong>The Library&rsquo;s search index.</strong> Your Library items come back, but the index isn&rsquo;t in the backup: Loach rebuilds it in the background after the import. With an embedding model set, search by meaning catches up while the Library header shows <strong>Indexing</strong>.</li>
@@ -294,11 +303,12 @@
 
     <h2 id="wipe-keeps-key">&ldquo;Remove my data&rdquo; didn&rsquo;t remove my OpenAI key</h2>
     <p class="problem-statement">After erasing, your OpenAI-compatible API key is still configured.</p>
-    <p>By design. <strong>Remove my data</strong> (under <strong>Settings &rarr; Data &rarr; Erase &amp; Reset</strong>) removes chats, folders, Spaces, the Library (texts, files, links and datasets), Snippets, snippet variables, MCP servers and memories, but keeps app settings, your stored API key and the app lock. To clear everything, including the key and the app lock, use <strong>Factory reset</strong> instead.</p>
+    <p>By design. <strong>Remove my data</strong> (under <strong>Settings &rarr; Data &rarr; Erase &amp; Reset</strong>) removes chats (with the record of the skills loaded in them), folders, Spaces, the Library (texts, files, links and datasets), Snippets, snippet variables, agents, MCP servers and memories, but keeps app settings, your stored API key and the app lock. To clear settings, the key and the app lock as well, use <strong>Factory reset</strong> instead.</p>
+    <p>Neither option removes files outside the database: skill folders (open Loach&rsquo;s own with <strong>Open folder</strong> in <strong>Agents &amp; Skills &rarr; Skills</strong> and delete them there) and the copies of canvas code that <strong>Open in VS Code</strong> wrote to the <code>canvas</code> folder in Loach&rsquo;s <a href="../privacy.html#where">cache directory</a>.</p>
 
     <h2 id="db-not-shrinking">The database is still large after deleting chats</h2>
-    <p class="problem-statement">The <strong>Database</strong> size in <strong>Settings &rarr; Data</strong> didn&rsquo;t go down after you deleted or erased chats.</p>
-    <p>Expected. SQLite keeps the space it frees and reuses it for new data instead of shrinking the file, so the on-disk total doesn&rsquo;t drop. The lines under it - Chats, Attachments, Spaces, Library, Other - measure what is actually stored, and those do go down. Attachments are inlined into the database, so they are usually the biggest line.</p>
+    <p class="problem-statement">The <strong>Database</strong> size in <strong>Settings &rarr; Data</strong> didn&rsquo;t go down after you deleted chats, archived chats or Library items.</p>
+    <p>Expected for ordinary deletes. SQLite keeps the space it frees and reuses it for new data instead of shrinking the file, so the on-disk total doesn&rsquo;t drop. Only <strong>Remove my data</strong>, <strong>Factory reset</strong> and <strong>Import data</strong> compact the file when they finish - after those the total does shrink, and the deleted content is gone from the file. The lines under it - Chats, Attachments, Spaces, Library, Other - measure what is actually stored, and those do go down. Attachments are inlined into the database, so they are usually the biggest line.</p>
 
     <div class="page-nav">
       <a href="updates.html">

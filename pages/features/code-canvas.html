@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -273,7 +278,7 @@
       <li><strong class="feat-name">Preview</strong> - HTML blocks only: open the canvas on the rendered page (the tooltip reads <em>Preview in canvas</em>). See <a href="#html-preview">HTML preview</a>.</li>
       <li><strong class="feat-name">Open</strong> - pop the block out into the canvas panel (the tooltip reads <em>Open in canvas</em>).</li>
       <li><strong class="feat-name">Export</strong> - save to a file via the native save dialog. The default filename comes from the block&rsquo;s language tag (<code>snippet.ts</code>, <code>snippet.py</code>, <code>Dockerfile</code>, and so on); untagged or unrecognised languages save as <code>snippet.txt</code>.</li>
-      <li><strong class="feat-name">Copy</strong> - put the snippet on the clipboard exactly as the model wrote it. Works for everything, even non-code (JSON, logs, plain prose in a fenced block).</li>
+      <li><strong class="feat-name">Copy</strong> - put the snippet on the clipboard exactly as the model wrote it. Works for everything, even non-code (JSON, logs, plain prose in a fenced block). If the clipboard can&rsquo;t be reached, a <em>Couldn&rsquo;t copy</em> notice says so.</li>
     </ul>
     <p>While a reply is still streaming, the block being written shows as plain text; highlighting is applied once the block is complete. A block over 50,000 characters stays plain text, so a huge one can&rsquo;t hold up the window.</p>
 
@@ -286,7 +291,7 @@
       <li><strong class="feat-name">Export</strong> - same sensible-filename defaults; for an attachment, the default is the original file name.</li>
       <li><strong class="feat-name">Read-only body</strong> with line numbers and language-aware highlighting. Unknown languages fall back to auto-detection, and snippets over 50,000 characters show as plain text to keep the window responsive.</li>
       <li><strong class="feat-name">Live updates</strong> - open the canvas on the block a reply is still writing and it follows that block as more tokens arrive, as plain text until the reply finishes. Then it keeps the finished block; code blocks the reply goes on to write don&rsquo;t replace it.</li>
-      <li><strong class="feat-name">Resizable</strong> - drag the left edge to set the panel width (at least 320&nbsp;px, always leaving the transcript 420&nbsp;px); your choice is remembered.</li>
+      <li><strong class="feat-name">Resizable</strong> - drag the left edge to set the panel width (at least 320&nbsp;px, always leaving the transcript 420&nbsp;px); your choice is remembered. From the keyboard, <kbd>Tab</kbd> to the edge and press <kbd>&larr;</kbd> to widen or <kbd>&rarr;</kbd> to narrow the panel by 16&nbsp;px, or 64&nbsp;px with <kbd>Shift</kbd> held.</li>
     </ul>
 
     <p>The canvas is also where text and code <a href="attachments.html#previews">attachment previews</a> open - clicking a recognised code or text file chip routes straight here, with the same highlighting and export controls.</p>
@@ -302,7 +307,7 @@
     <h2 id="html-preview">HTML preview</h2>
     <p>An HTML code block (tagged <code>html</code> or <code>htm</code>) has a <strong>Preview</strong> button that opens the canvas straight on the rendered page. An <code>.html</code> or <code>.htm</code> <a href="attachments.html#previews">attachment</a> opens in the canvas too, on its code. Either way, a <strong>Code</strong> / <strong>Preview</strong> switch under the canvas header flips between the source and the page.</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Scripts start off</strong> - a preview first shows the page&rsquo;s markup and styles only, labelled <em>Offline sandbox &middot; scripts off</em>. <strong>Run scripts</strong> runs its JavaScript and turns into <strong>Stop scripts</strong>. It applies to that exact code only: open different code and its scripts start off again.</li>
+      <li><strong class="feat-name">Scripts start off</strong> - a preview first shows the page&rsquo;s markup and styles only, labelled <em>Offline sandbox &middot; scripts off</em>. <strong>Run scripts</strong> runs its JavaScript and turns into <strong>Stop scripts</strong>. It applies to that exact code only: open different code and its scripts start off again. This button only runs the page&rsquo;s own JavaScript inside the sandbox; it has nothing to do with the <a href="run-scripts.html">Run scripts</a> tool, which lets the model run code on your computer.</li>
       <li><strong class="feat-name">Reload</strong> - starts the page over from scratch.</li>
       <li><strong class="feat-name">While the reply streams</strong> - the preview shows <em>The preview appears when the code finishes generating.</em> until the reply is done, and <strong>Run scripts</strong> and <strong>Reload</strong> stay disabled until then.</li>
     </ul>

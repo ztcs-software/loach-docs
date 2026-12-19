@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agents and tones - Loach Docs</title>
+  <meta name="description" content="Save agents in Loach: instructions, a model, tools, a tool-round limit, tone, memory, a folder and Library sources. Pick one per chat with @ or /agent, and set a tone for how replies sound." />
+  <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
+  <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/features/agents.html" />
+  <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content="Loach Docs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://docs.loach.dev/pages/features/agents.html" />
+  <meta property="og:title" content="Agents and tones - Loach Docs" />
+  <meta property="og:description" content="Save agents in Loach: instructions, a model, tools, a tool-round limit, tone, memory, a folder and Library sources. Pick one per chat with @ or /agent, and set a tone for how replies sound." />
+  <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agents and tones - Loach Docs" />
+  <meta name="twitter:description" content="Save agents in Loach: instructions, a model, tools, a tool-round limit, tone, memory, a folder and Library sources. Pick one per chat with @ or /agent, and set a tone for how replies sound." />
+  <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://docs.loach.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://docs.loach.dev/pages/features.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agents and tones",
+          "item": "https://docs.loach.dev/pages/features/agents.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Agents and tones",
+      "description": "Save agents in Loach: instructions, a model, tools, a tool-round limit, tone, memory, a folder and Library sources. Pick one per chat with @ or /agent, and set a tone for how replies sound.",
+      "url": "https://docs.loach.dev/pages/features/agents.html",
+      "image": "https://docs.loach.dev/assets/img/loach-logo.png",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://docs.loach.dev/#website"
+      },
+      "mainEntityOfPage": "https://docs.loach.dev/pages/features/agents.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZTCS",
+        "url": "https://github.com/ztcs-software",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://docs.loach.dev/assets/img/loach-icon.png"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="brand" href="../../index.html" aria-label="Loach Docs home">
+      <span class="brand-mark">L</span>
+      <span class="brand-name"><span class="brand-name-prefix">Loach </span>Docs</span>
+    </a>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" placeholder="Search the docs…" aria-label="Search documentation" />
+      <span class="search-shortcut">Ctrl K</span>
+      <div class="search-results" role="listbox"></div>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/ztcs-software/loach" target="_blank" rel="noopener" aria-label="View Loach on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.92 5.31.92 11.58c0 4.89 3.17 9.04 7.57 10.51.55.1.75-.24.75-.53 0-.26-.01-.95-.01-1.86-3.08.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 2.77-.37c.94 0 1.89.13 2.77.37 2.11-1.43 3.04-1.13 3.04-1.13.6 1.53.22 2.66.11 2.94.71.77 1.14 1.76 1.14 2.97 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .29.2.64.76.53 4.4-1.47 7.56-5.62 7.56-10.51C23.08 5.31 18.27.5 12 .5z"/></svg>
+      </a>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-toggle-opt" data-theme-set="light" aria-label="Light theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="theme-toggle-opt" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting started</div>
+      <a class="sidebar-link" href="../../index.html">Introduction</a>
+      <a class="sidebar-link" href="../installation.html">Installation</a>
+      <a class="sidebar-link" href="../getting-started.html">Quick start</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Core concepts</div>
+      <a class="sidebar-link" href="../concepts.html">Overview</a>
+      <a class="sidebar-link" href="../providers.html">Providers</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <div class="sidebar-group" data-group="features">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-features"><span>Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu sidebar-submenu--categories" id="sb-features">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../features.html">All features</a></li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-chat-experience">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-chat-experience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Chat experience</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-chat-experience">
+              <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
+              <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
+              <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
+              <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
+              <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
+              <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
+              <li><a class="sidebar-sublink" href="math.html">LaTeX math</a></li>
+              <li><a class="sidebar-sublink" href="code-canvas.html">Code blocks &amp; canvas</a></li>
+              <li><a class="sidebar-sublink" href="slash-commands.html">Slash commands</a></li>
+              <li><a class="sidebar-sublink" href="context-compaction.html">Context &amp; compaction</a></li>
+              <li><a class="sidebar-sublink" href="pinned-responses.html">Pinned responses</a></li>
+              <li><a class="sidebar-sublink" href="concurrency.html">Concurrency &amp; queue</a></li>
+              <li><a class="sidebar-sublink" href="private-chat.html">Private Chat</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-organization">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Organization</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-organization">
+              <li><a class="sidebar-sublink" href="spaces.html">Spaces</a></li>
+              <li><a class="sidebar-sublink" href="memory.html">Memory</a></li>
+              <li><a class="sidebar-sublink" href="library.html">Library</a></li>
+              <li><a class="sidebar-sublink" href="snippets.html">Snippets</a></li>
+              <li><a class="sidebar-sublink" href="folders-labels.html">Chat folders &amp; labels</a></li>
+              <li><a class="sidebar-sublink" href="chat-archive.html">Chat archive</a></li>
+              <li><a class="sidebar-sublink" href="search.html">Search</a></li>
+              <li><a class="sidebar-sublink" href="import-export.html">Import and export context</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-input-output">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-input-output">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Input &amp; output</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-input-output">
+              <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
+              <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
+              <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
+              <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
+              <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-advanced">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-advanced">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Advanced</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
+              <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
+              <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
+              <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
+              <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
+              <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-security-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Security &amp; data</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-security-data">
+              <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
+              <li><a class="sidebar-sublink" href="data-management.html">Data management</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-appearance-updates">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-appearance-updates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Appearance &amp; updates</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-appearance-updates">
+              <li><a class="sidebar-sublink" href="themes.html">Themes</a></li>
+              <li><a class="sidebar-sublink" href="ota-updates.html">OTA updates</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-reference">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-reference">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Reference</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-reference">
+              <li><a class="sidebar-sublink" href="onboarding.html">Onboarding wizard</a></li>
+              <li><a class="sidebar-sublink" href="keyboard.html">Keyboard shortcuts</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <a class="sidebar-link" href="../privacy.html">Storage &amp; privacy</a>
+      <a class="sidebar-link" href="../tech-stack.html">Tech stack</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Help</div>
+      <a class="sidebar-link" href="../faq.html">FAQ</a>
+      <div class="sidebar-group" data-group="troubleshooting">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-troubleshooting"><span>Troubleshooting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu" id="sb-troubleshooting">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../troubleshooting.html">All topics</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/providers-connections.html">Providers &amp; connections</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/messages.html">Sending &amp; receiving messages</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/models-editor.html">Models editor</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/updates.html">Updates</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/data.html">Data, import &amp; export</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/appearance.html">Appearance &amp; window</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/search-palette.html">Search palette</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/platform.html">Platform</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+  <main class="content">
+    <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
+    <h1>Agents and tones</h1>
+    <p class="lead">An <em>agent</em> is a saved setup for a kind of work: instructions, optionally a model and its settings, the tools it may use and how many tool rounds a reply gets, plus a tone, starter prompts, a memory switch, a folder and Library sources. Pick one for a chat and the chat works that way until you pick another. A <em>tone</em> is a lighter layer that only changes how the model speaks. Both add to your own custom instructions rather than replacing them.</p>
+
+    <h2 id="agents-page">The Agents &amp; Skills page</h2>
+    <p>Agents live on the <strong>Agents &amp; Skills</strong> page: the robot icon in the sidebar, between <strong>Snippets</strong> and <strong>Models</strong>. The page has two tabs, <strong>Agents</strong> and <strong>Skills</strong> (see <a href="skills.html">Agent Skills</a>), and reopens on the one you used last. The Agents tab lists <strong>Your agents</strong>, sorted by name, then the five <strong>Built-in</strong> ones, with <strong>Import</strong> and <strong>New agent</strong> in the page header.</p>
+    <p>Each card shows the agent&rsquo;s icon, name and description - or the start of its instructions when it has no description - and a row of chips: its model or <strong>Chat&rsquo;s model</strong>; <strong>All tools</strong>, <strong>No tools</strong> or a count; how many skills it preloads; its tool rounds per reply; <strong>Sub-agent</strong> when other chats can hand it tasks; and how many chats and Spaces use it. The usage counts include archived chats and are refreshed each time you open the page.</p>
+    <p>Click a card to open the agent: the editor for one of yours, a read-only view for a built-in one. <strong>Chat</strong> on the card starts a new chat as that agent, outside any Space. The card&rsquo;s <code>&hellip;</code> menu, shown on hover, has <strong>New chat</strong>, <strong>Edit</strong>, <strong>Duplicate</strong>, <strong>Export</strong> and <strong>Delete</strong>; on a built-in agent it has <strong>New chat</strong>, <strong>View</strong> and <strong>Customize</strong>.</p>
+
+    <h2 id="built-in">Built-in agents</h2>
+    <p>Five agents come with Loach. They are the former personas: a fixed set of instructions each, picked like any other agent.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Code Reviewer</strong> - bug hunts, security checks, blunt PR feedback.</li>
+      <li><strong class="feat-name">Writing Editor</strong> - tightens prose and emails without flattening voice.</li>
+      <li><strong class="feat-name">Brainstorm Partner</strong> - diverges first, converges later, pushes back on weak ideas.</li>
+      <li><strong class="feat-name">Explain Like I&rsquo;m 5</strong> - plain language, concrete analogies, one idea per paragraph.</li>
+      <li><strong class="feat-name">Translator</strong> - accurate translation that preserves tone and idiom.</li>
+    </ul>
+    <p>A built-in agent sets nothing but its instructions: it uses the chat&rsquo;s model and every tool the chat has, keeps the default 10 tool rounds, and has no tone, starter prompts, folder or Library sources. It can&rsquo;t be edited, deleted or exported, and it is never a <a href="sub-agents.html">sub-agent</a>.</p>
+    <p>Click a built-in agent&rsquo;s card, or <strong>View</strong> in its menu, to read its full instructions. <strong>Customize</strong> is the way to change one: it opens the new-agent editor filled in with a copy named <em>Name (copy)</em>, which becomes one of your own agents when you save it.</p>
+
+    <h2 id="create">Making and editing agents</h2>
+    <p>Click <strong>New agent</strong> - or <strong>Create your first agent</strong> while you have none - to open the editor, a dialog with five pages listed down its left side. Only the name is required; everything else has a default that leaves the chat as it is. Click one of your agents&rsquo; cards to edit it in the same dialog.</p>
+
+    <h3 id="editor-general">General</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Icon and Name</strong> - click the icon to pick one of 21. The name can be up to 80 characters and doesn&rsquo;t have to be unique.</li>
+      <li><strong class="feat-name">Description</strong> - one line of up to 200 characters on what the agent is for. It shows on the card and in the <strong>+</strong> menu, and it is what other chats&rsquo; models are told about a sub-agent.</li>
+      <li><strong class="feat-name">Sub-agent</strong> - off by default. On, other chats can hand the agent a self-contained task and get back only its answer. See <a href="sub-agents.html">Sub-agents</a>.</li>
+    </ul>
+
+    <h3 id="editor-instructions">Instructions</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The instructions box</strong> - what the agent is for and how it works, up to 50,000 characters. The text is sent ahead of your own instructions with every message, and <a href="custom-instructions.html#template-variables">template variables</a> such as <code>{{USER_NAME}}</code> and <code>{{CURRENT_DATE}}</code> work in it.</li>
+      <li><strong class="feat-name">Tone</strong> - <strong>Chat&rsquo;s tone</strong> (the default) sets none; pick one of the nine <a href="#tones">tones</a> and the agent&rsquo;s chats use it unless they pick another.</li>
+      <li><strong class="feat-name">Starter prompts</strong> - up to 6 suggestions of up to 300 characters each, shown when a chat with the agent is empty. See <a href="#starter-prompts">Starter prompts</a>.</li>
+    </ul>
+
+    <h3 id="editor-model">Model</h3>
+    <p>The model picker starts on <strong>Chat&rsquo;s model</strong>, which leaves each chat on the model it has. Pick a model from either provider and a chat switches to it when it picks the agent. Under it, <strong>Model settings</strong> holds four number fields - leave one empty to keep the chat&rsquo;s own value - followed by a <strong>Thinking</strong> choice.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Setting</th><th>Accepts</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Temperature</strong></td><td>0 to 2</td></tr>
+        <tr><td><strong>Top P</strong></td><td>0 to 1</td></tr>
+        <tr><td><strong>Context length</strong></td><td>a whole number, 256 to 1,048,576</td></tr>
+        <tr><td><strong>Max tokens</strong></td><td>a whole number, 1 to 1,048,576</td></tr>
+        <tr><td><strong>Thinking</strong></td><td><strong>Model default</strong> (the default), <strong>On</strong> or <strong>Off</strong>, for models that can reason before they answer</td></tr>
+      </tbody>
+    </table></div>
+    <p>These are the same settings as in a chat&rsquo;s <a href="parameters.html">Parameters panel</a>; the agent only fills them in for the chat when it is picked.</p>
+
+    <h3 id="editor-tools">Tools</h3>
+    <p>Two choices decide what the agent may use: <strong>All tools</strong> (the default) is everything the chat would get anyway, and <strong>Only selected</strong> is just the ones you tick. With <strong>Only selected</strong> a list of groups appears, each with a <strong>Select all</strong> link that turns into <strong>Clear</strong>; nothing ticked means no tools at all.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Built-in tools</strong> - the <a href="built-in-tools.html">built-in tools</a> by their tool names (<code>calculate</code>, <code>datetime</code>, <code>pdf</code> and so on), plus <code>run_script</code> (<a href="run-scripts.html">Run scripts</a>) and <code>update_plan</code> (the <a href="tool-use.html#plan">plan checklist</a>). Hover a chip for its name in Settings. A dimmed chip is switched off in <strong>Settings &rarr; Tools</strong>; you can still tick it for when it is on.</li>
+      <li><strong class="feat-name">Workspace files</strong> - the eight <a href="work-in-folders.html">file tools</a>, so an agent can be read-only: tick <code>list_directory</code>, <code>find_files</code>, <code>read_file</code> and <code>search_files</code> and leave the four that change files.</li>
+      <li><strong class="feat-name">MCP servers</strong> - one group per enabled <a href="mcp.html">MCP</a> server, with its tools. Opening the list starts the servers that run as local programs, to ask them for their tools.</li>
+      <li><strong class="feat-name">Skills</strong> - your installed <a href="skills.html">skills</a>. Ones the agent preloads are ticked and locked.</li>
+      <li><strong class="feat-name">Sub-agents</strong> - your other agents that have <strong>Sub-agent</strong> on: the ones this agent may hand tasks to.</li>
+      <li><strong class="feat-name">Not available right now</strong> - ticked entries that don&rsquo;t exist here any more, such as a removed MCP server&rsquo;s tool, a deleted agent or an id from an imported file. They are kept in case they come back; click one to drop it.</li>
+    </ul>
+    <p>The list only narrows. A tool switched off in <strong>Settings &rarr; Tools</strong>, a disabled MCP server or a skill that is off stays off whatever is ticked. <a href="web-fetch.html">Web fetch</a> isn&rsquo;t in the list: it reads the links in your message before it is sent rather than being a tool the model calls, so an agent doesn&rsquo;t affect it.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Preloaded skills</strong> - up to 10 skills whose instructions go with every message of the agent&rsquo;s chats, so the model never has to load them. The hint under the label estimates how many tokens that adds each time. Preloading a skill allows it whatever the tool list says, but a skill that is switched off, or skills switched off altogether, stays off.</li>
+      <li><strong class="feat-name">Max tool rounds</strong> - how many times one reply can go back to the model: a whole number from 1 to 50, 10 by default. The last round can&rsquo;t use tools, so a limit of 1 means no tools. This is the only place the limit can be raised; see <a href="tool-use.html#rounds">tool rounds</a>.</li>
+    </ul>
+
+    <h3 id="editor-knowledge">Knowledge</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Library sources</strong> - <strong>Add from Library</strong> links datasets, texts, files and links from your <a href="library.html">Library</a>. Every chat with the agent draws on them, beside the chat&rsquo;s own sources and its Space&rsquo;s. A saved link has a switch, so you can turn a source off without removing it.</li>
+      <li><strong class="feat-name">Folder</strong> - <strong>Choose&hellip;</strong> picks a folder in the system dialog, with the same checks as a chat&rsquo;s <a href="work-in-folders.html">working folder</a> (not a whole drive, not Loach&rsquo;s own data folder). A chat that picks the agent and has no working folder of its own gets this one. The file tools still need <strong>Settings &rarr; Tools &rarr; Workspace files</strong> switched on, and the editor says so when it is off.</li>
+      <li><strong class="feat-name">Memory</strong> - on by default. Off, the agent&rsquo;s chats are sent none of your <a href="memory.html">memories</a>, global or the Space&rsquo;s, and their replies aren&rsquo;t read for new facts.</li>
+    </ul>
+
+    <h3 id="saving">Saving</h3>
+    <p>Nothing is stored until you press <strong>Create agent</strong> (<strong>Save</strong> for an existing agent), the folder and Library sources included - so a new agent can have both from the start. The bottom bar shows <strong>Unsaved changes</strong> while there are any. If a value is out of range, the save stops, the editor jumps to the page with the problem and says what is wrong. Closing the editor with unsaved changes asks first, with <strong>Discard</strong> and <strong>Keep editing</strong>.</p>
+    <p>There is no limit on how many agents you can have.</p>
+
+    <h3 id="duplicate-delete">Duplicating and deleting</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Duplicate</strong> - opens the new-agent editor with every field copied and the name <em>Name (copy)</em>. The copy also starts with the Library sources that are switched on for the original, listed on the Knowledge page so you can take some off first. The folder isn&rsquo;t copied. Nothing exists until you press <strong>Create agent</strong>.</li>
+      <li><strong class="feat-name">Delete</strong> - asks first, and says how many chats and Spaces use the agent. They carry on without an agent: the chats keep the model, parameters and folder they got from it, and a Space loses it as its default. The agent is also unticked from the <strong>Sub-agents</strong> list of every other agent. Deleting can&rsquo;t be undone.</li>
+    </ul>
+
+    <h2 id="pick">Picking an agent for a chat</h2>
+    <p>There are four ways to run a chat as an agent:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The + menu</strong> - click <strong>+</strong> next to the message box and open <strong>Agent</strong>, the last entry, which shows the current agent&rsquo;s name. Its submenu lists <strong>No agent</strong>, <strong>Your agents</strong> and the <strong>Built-in</strong> ones, each with its description and a check mark on the current one, and ends with <strong>Manage agents&hellip;</strong>, which opens the Agents &amp; Skills page.</li>
+      <li><strong class="feat-name">Typing <code>@</code></strong> - an <code>@</code> at the start of the message or after a space opens the <strong>Pick an agent</strong> list; an email address doesn&rsquo;t trigger it. Keep typing to filter by name, with a hyphen standing in for a space (<code>@code-rev</code> finds Code Reviewer). The list shows up to 8 agents, built-in ones first, so type a few letters to reach your own. <kbd>Tab</kbd> or a click picks; <kbd>Enter</kbd> picks only after you have moved with the arrow keys and otherwise sends the message as typed; <kbd>Esc</kbd> closes the list. Picking removes the <code>@text</code> from your message.</li>
+      <li><strong class="feat-name"><code>/agent &lt;name&gt;</code></strong> - an exact name wins; otherwise every agent whose name contains what you typed matches, and several matches are listed so you can be more specific. <code>/agent none</code> goes back to no agent, <code>/agent</code> on its own names the current one, and <code>/list agents</code> lists them all. The palette completes agent names. The built-in agents also answer to their old persona ids: <code>code-reviewer</code>, <code>writing-editor</code>, <code>brainstorm</code>, <code>eli5</code> and <code>translator</code>. See <a href="slash-commands.html">Slash commands</a>.</li>
+      <li><strong class="feat-name">Chat on a card</strong> - <strong>Chat</strong> or <strong>New chat</strong> on the Agents &amp; Skills page starts a fresh chat as that agent.</li>
+    </ul>
+    <p>You can switch agents, or go back to none, at any point in a chat; earlier messages aren&rsquo;t changed. On a Space&rsquo;s page, where the message box starts a new chat, a pick from the <strong>+</strong> menu or <code>@</code> is held for the chat your first message starts, and dropped if you leave the page without sending. <code>/agent</code> needs an open chat, so it doesn&rsquo;t work there.</p>
+    <div class="callout note">
+      <div class="callout-body">
+        <div class="callout-title">Coming from personas</div>
+        <p>The <strong>Persona</strong> row is gone from the Parameters panel, and <code>/persona</code> is no longer a command: typed now, it is sent to the model as an ordinary message. Use <code>/agent</code> with the same names instead.</p>
+      </div>
+    </div>
+
+    <h3 id="agent-chip">The agent chip</h3>
+    <p>The chat&rsquo;s agent shows as an accent-tinted chip above the message box, first in the row: after it come the tone chip, the chips of any skills the agent preloads or the chat has loaded, any <a href="library.html#using-sources">Library source</a> chips and, past a divider, attachments. Hover the chip for the agent&rsquo;s description; click its &times; to go back to no agent. Apart from the name on the <strong>+</strong> menu&rsquo;s <strong>Agent</strong> entry, the chip is the only sign of a chat&rsquo;s agent - the chat header and the sidebar don&rsquo;t show it.</p>
+    <p>A chat keeps its agent. The pick is saved with the chat, so it is still there after you restart Loach, and a fork of the chat and a <a href="#backups">backup</a> keep it too.</p>
+
+    <h3 id="space-default">A Space&rsquo;s default agent</h3>
+    <p>A <a href="spaces.html">Space</a> can name the agent its new chats start as: open the Space&rsquo;s <strong>Settings</strong> tab and choose one under <strong>Default agent</strong>. The message box on the Space&rsquo;s page then already shows that agent&rsquo;s chip. Pick another agent, or <strong>No agent</strong>, before your first message to start that one chat differently. Chats that already exist, and chats you move into the Space, aren&rsquo;t changed.</p>
+
+    <h3 id="starter-prompts">Starter prompts</h3>
+    <p>An empty chat that runs as one of your agents with starter prompts shows them as the pills under the message box, in place of the usual <a href="snippets.html#new-chat-pills">new-chat pills</a>. Click one to put its text in the message box; it isn&rsquo;t sent until you send it. Built-in agents have no starter prompts, so they keep the usual pills.</p>
+
+    <h2 id="what-applies">What an agent sets and what wins</h2>
+    <p>Some of an agent is read fresh with every message, and some is copied onto the chat at the moment you pick it. The difference decides what you can still change in the chat and what an edit to the agent reaches.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>What happens in the chat</th></tr></thead>
+      <tbody>
+        <tr><td>Instructions</td><td>Sent first with every message, ahead of your own instructions. Yours still apply - the Space&rsquo;s, the chat&rsquo;s own or your global ones, by the usual <a href="custom-instructions.html#precedence">precedence</a>. An agent adds to them; it doesn&rsquo;t replace them.</td></tr>
+        <tr><td>Model</td><td>If the agent names a model, the chat switches to it when the agent is picked. You can switch again afterwards, and the agent&rsquo;s model doesn&rsquo;t become the default for new chats. For a new chat, the agent&rsquo;s model wins over a Space&rsquo;s default model; a model named by whatever starts the chat, such as a Snippet&rsquo;s pinned model or <strong>New chat</strong> on a model&rsquo;s tile, wins over both.</td></tr>
+        <tr><td>Model settings</td><td>Each setting the agent fills in is written over the chat&rsquo;s value when the agent is picked; the chat&rsquo;s other parameters stay. Afterwards they are ordinary <a href="parameters.html">chat parameters</a>, which the Parameters panel and <code>/set</code> can change.</td></tr>
+        <tr><td>Tone</td><td>The chat&rsquo;s own tone if it has picked one, else the agent&rsquo;s, else your default. Picking an agent that has a tone drops the chat&rsquo;s own pick, so the agent&rsquo;s applies; the chat can pick again.</td></tr>
+        <tr><td>Tools</td><td>With <strong>All tools</strong>, exactly what the chat would get without an agent. With <strong>Only selected</strong>, those tools narrowed to the ticked ones, every message. An agent with no MCP tool ticked doesn&rsquo;t list or start MCP servers for its replies.</td></tr>
+        <tr><td>Tool rounds</td><td>The agent&rsquo;s <strong>Max tool rounds</strong> for every reply. Without an agent, or with a built-in one, it is 10. A reply that reaches the limit pauses and offers <strong>Continue</strong>; see <a href="tool-use.html#rounds">tool rounds</a>.</td></tr>
+        <tr><td>Skills</td><td>Preloaded skills go with every message. Of your other skills the model may load the ticked ones, or any with <strong>All tools</strong>. Skills already loaded in the chat stay loaded.</td></tr>
+        <tr><td>Sub-agents</td><td>With <strong>Only selected</strong>, the model may hand tasks only to the agents ticked under <strong>Sub-agents</strong>; otherwise to any agent with <strong>Sub-agent</strong> on. Never to the chat&rsquo;s own agent.</td></tr>
+        <tr><td>Folder</td><td>A chat without a working folder gets the agent&rsquo;s when the agent is picked; a chat that has one keeps it. Separately, an agent with none of the eight file tools ticked leaves the chat&rsquo;s folder out of its replies altogether: no file tools, no folder note, no project instructions.</td></tr>
+        <tr><td>Library sources</td><td>The agent&rsquo;s switched-on sources are used beside the chat&rsquo;s own and its Space&rsquo;s. When <a href="library.html#source-modes">full text</a> has to leave something out to fit, the chat&rsquo;s and the agent&rsquo;s are kept ahead of the Space&rsquo;s.</td></tr>
+        <tr><td>Memory</td><td>With the agent&rsquo;s <strong>Memory</strong> switch off, the chat gets no memories and adds none. On, memory works as Settings and the Space allow.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Switching to another agent, or to <strong>No agent</strong>, undoes nothing that was copied: the chat keeps the model, the parameter values and the folder it got. What stops at once is everything read per message - the agent&rsquo;s instructions, tone, tool list, round limit, preloaded skills, Library sources and memory switch.</p>
+
+    <h3 id="edits-reach">When edits reach existing chats</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">From the next message</strong> - instructions, tone, the memory switch, Library sources, the tool list, preloaded skills and the round limit. Every chat using the agent follows an edit to these with its next message.</li>
+      <li><strong class="feat-name">Only when picked again</strong> - the model and the model settings. Chats that already run as the agent stay as they are until you pick the agent for them again.</li>
+      <li><strong class="feat-name">Never</strong> - the folder. Changing or removing the agent&rsquo;s folder leaves alone the chats that already got it.</li>
+    </ul>
+
+    <h2 id="import-export">Import and export</h2>
+    <p><strong>Export</strong> in the <code>&hellip;</code> menu of one of your agents saves it as a Markdown file named after the agent: a <code>---</code> header with its settings, then its instructions.</p>
+<pre><code>---
+name: "Code Reader"
+description: "Finds where things are in a project folder"
+icon: search
+model: "ollama/qwen3:8b"
+tools: builtin:list_directory, builtin:find_files, builtin:read_file, builtin:search_files
+max_rounds: 20
+sub_agent: true
+tone: direct
+---
+
+Find what you are asked for in the project folder. Cite file paths
+and line numbers.</code></pre>
+    <ul class="feature-list">
+      <li><strong class="feat-name">What the header holds</strong> - <code>name</code>, <code>description</code>, <code>icon</code>, <code>model</code> (as <code>ollama/&lt;model&gt;</code> or <code>openai/&lt;model&gt;</code>), <code>settings</code> (the model settings), <code>tools</code>, <code>skills</code> (the preloaded ones), <code>max_rounds</code>, <code>sub_agent</code>, <code>tone</code>, <code>memory</code> and <code>starters</code>. Lines for things the agent doesn&rsquo;t set are left out.</li>
+      <li><strong class="feat-name">The tool list</strong> - no <code>tools</code> line means all tools and <code>tools: none</code> means no tools. Otherwise it lists ids: <code>builtin:&lt;tool&gt;</code>, <code>mcp:&lt;server id&gt;:&lt;tool&gt;</code>, <code>skill:&lt;name&gt;</code> and <code>agent:&lt;id&gt;</code>. MCP server ids and sub-agent ids only mean something in the Loach that wrote the file; imported elsewhere, those entries land under <strong>Not available right now</strong>.</li>
+      <li><strong class="feat-name">Never exported</strong> - the agent&rsquo;s folder and its Library sources.</li>
+      <li><strong class="feat-name">Built-in agents</strong> - can&rsquo;t be exported. <strong>Customize</strong> one first and export the copy.</li>
+    </ul>
+    <p><strong>Import</strong>, in the page header, reads a <code>.md</code> or <code>.markdown</code> file of up to 256&nbsp;KB that starts with a <code>---</code> header. Nothing is saved yet: the file fills a new agent&rsquo;s editor, and a notice at the top of its General page lists whatever didn&rsquo;t come across - a name or description that had to be shortened, a model Loach doesn&rsquo;t know, a round limit out of range. The agent exists once you press <strong>Create agent</strong>.</p>
+    <p>An import never overwrites. A file whose name matches one of your agents creates a second agent with that name, and a file with no <code>name</code> takes the file&rsquo;s own name.</p>
+
+    <h3 id="claude-code-files">Claude Code agent files</h3>
+    <p>Agent files written for Claude Code import too, as far as Loach has the same things:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Name, description and instructions</strong> - come across as they are.</li>
+      <li><strong class="feat-name">Tools</strong> - Claude Code&rsquo;s tool names are mapped to the file tools: <code>Read</code> to <code>read_file</code>, <code>Grep</code> to <code>search_files</code>, <code>Glob</code> to <code>find_files</code>, <code>LS</code> to <code>list_directory</code>, <code>Write</code> to <code>write_file</code>, and <code>Edit</code> and <code>MultiEdit</code> to <code>edit_file</code>. Anything else, such as <code>Bash</code>, is left out and named in the notice. The list can be on one line or a YAML list.</li>
+      <li><strong class="feat-name">An unreadable tool list</strong> - imports as no tools, never as all tools, and the notice says so. A file with no <code>tools</code> key at all still means all tools.</li>
+      <li><strong class="feat-name">Model</strong> - a model such as <code>sonnet</code> isn&rsquo;t one Loach knows, so the agent uses the chat&rsquo;s model.</li>
+      <li><strong class="feat-name">Skills</strong> - become preloaded skills, at most 10. Ones that aren&rsquo;t installed here are kept and flagged in the editor.</li>
+    </ul>
+
+    <h3 id="backups">Backups</h3>
+    <p>A full <a href="data-management.html#export">backup</a> includes your agents and their Library links, and chats and Spaces keep their agent through a restore. An agent&rsquo;s folder is left out, as a chat&rsquo;s is: a path means nothing on another machine. Because backups now hold agents, Loach 1.7 and older refuse to restore one made by 1.8 or later.</p>
+
+    <h2 id="tones">Tones (style)</h2>
+    <p>A tone is appended <em>after</em> the agent&rsquo;s instructions and yours, biasing the delivery without changing the role.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Default</strong> - the model&rsquo;s natural voice, no override.</li>
+      <li><strong class="feat-name">Direct</strong> - leads with the point; drops hedges and preamble.</li>
+      <li><strong class="feat-name">Detailed</strong> - thorough coverage with caveats and reasoning.</li>
+      <li><strong class="feat-name">Casual</strong> - plain English, conversational.</li>
+      <li><strong class="feat-name">Formal</strong> - a professional register suitable for business writing.</li>
+      <li><strong class="feat-name">Encouraging</strong> - supportive framing for learners and first drafts.</li>
+      <li><strong class="feat-name">Playful</strong> - light wit and personality, humour in service of clarity.</li>
+      <li><strong class="feat-name">Skeptical</strong> - stress-tests claims, surfaces counterarguments and edge cases.</li>
+      <li><strong class="feat-name">Socratic</strong> - guides with questions instead of handing over answers; switches to direct answers when explicitly asked.</li>
+    </ul>
+    <p>A tone can come from three places, and the first one that is set wins:</p>
+    <ol>
+      <li><strong>The chat</strong> - the <strong>Tone</strong> row of the <a href="parameters.html">Parameters panel</a> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), or <code>/tone &lt;name&gt;</code> - for example <code>/tone direct</code>, or <code>/tone default</code> to switch this chat to <strong>Default</strong>. The palette completes the tone names.</li>
+      <li><strong>The chat&rsquo;s agent</strong> - the <strong>Tone</strong> field on the Instructions page of the <a href="#editor-instructions">agent editor</a>. Built-in agents set none.</li>
+      <li><strong>Your default</strong> - <strong>Default tone</strong> in <strong>Settings &rarr; General</strong>, for every chat that has no tone from the first two. The General tab has an expandable <em>&ldquo;What each tone does&rdquo;</em> drawer that shows the one-line summary for every tone, so the default-tone picker doubles as a reference.</li>
+    </ol>
+    <p>The tone in effect shows as a chip above the message box - including the agent&rsquo;s tone and your default, so it never applies invisibly. Hover the chip to see whether it was set for this chat, is its agent&rsquo;s or is your default; a bare <code>/tone</code> tells you the same. Clearing it with the chip&rsquo;s &times; switches <em>this</em> chat to <strong>Default</strong> rather than unsetting it, so neither the agent&rsquo;s tone nor your default comes straight back.</p>
+    <p>A chat&rsquo;s own tone pick lasts until you restart Loach; after that the chat follows its agent&rsquo;s tone again, or your default. The agent&rsquo;s tone and the default tone are saved.</p>
+
+    <h2 id="how-they-stack">How they stack</h2>
+    <p>At send time the system prompt is assembled in this order:</p>
+    <ol>
+      <li><strong>Folder note and project instructions</strong> - when the chat has a <a href="work-in-folders.html">working folder</a> and its agent allows a file tool.</li>
+      <li><strong>Loaded skills</strong> - the instructions of the <a href="skills.html">skills</a> loaded in the chat, the agent&rsquo;s preloaded ones included.</li>
+      <li><strong>The agent&rsquo;s instructions</strong> - the role.</li>
+      <li><strong>Your instructions</strong> - whichever applies: the Space&rsquo;s instructions, else the chat&rsquo;s own, else your global ones (see <a href="custom-instructions.html#precedence">precedence</a>), with the <a href="temporal-awareness.html">date preamble</a> in front of them. If the agent&rsquo;s instructions or yours place the date with a <code>{{CURRENT_*}}</code> variable, the automatic date line is left out.</li>
+      <li><strong>Sources and memory</strong> - any full-text <a href="library.html#source-modes">sources</a>, then <a href="memory.html">memory</a>, which is skipped when the agent&rsquo;s Memory switch is off.</li>
+      <li><strong>Tone</strong> - the style modifier, last.</li>
+    </ol>
+
+    <h2 id="private-chat">Private Chat</h2>
+    <p><a href="private-chat.html">Private Chat</a> has no agents: no <strong>Agent</strong> menu, no <code>@</code> list, no slash commands, no tools and no sub-agents, and your own agents can&rsquo;t be used there. Its panel still has a <strong>Persona</strong> row of pills instead - <strong>None</strong> and the same five roles as the built-in agents - next to a <strong>Tone</strong> row with the nine tones. It layers them the same way: persona, then its own instructions, then tone.</p>
+    <div class="page-nav">
+      <a href="parameters.html">
+        <span class="label">Previous</span>
+        <span class="title">&larr; Per-chat parameters</span>
+      </a>
+      <a href="sub-agents.html" class="next">
+        <span class="label">Next</span>
+        <span class="title">Sub-agents &rarr;</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; <span class="footer-year"></span> <a href="https://github.com/ztcs-software" target="_blank" rel="noopener">ZTCS</a><br>Loach Docs <span class="footer-version"></span></p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/search.js"></script>
+</body>
+</html>

@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -268,15 +273,15 @@
     <p class="lead">Drop an <code>http://</code> or <code>https://</code> URL into a prompt and Loach downloads the page, strips the markup to readable text and appends it to your message as a fenced block. The model sees the contents of the page alongside your question, no separate browser extension needed.</p>
 
     <h2 id="opt-in">Off by default</h2>
-    <p>Loach is offline-first. Web fetch is the only switch in <strong>Settings &rarr; Tools</strong> that reaches out to the network on your behalf, so it ships <em>off</em>. Turn it on there when you want it - or type <code>/web-fetch on</code> (and <code>/web-fetch off</code>) in the composer - or leave it off if you would rather everything stay strictly local. The <a href="onboarding.html">onboarding wizard</a>&rsquo;s Tools step offers it too, but never switches it on for you. <a href="private-chat.html">Private Chat</a> never fetches URLs, whatever the setting says.</p>
+    <p>Loach is offline-first, and web fetch reaches out to the network on your behalf, so it ships <em>off</em>. Turn it on in <strong>Settings &rarr; Tools</strong> when you want it - or type <code>/web-fetch on</code> (and <code>/web-fetch off</code>) in the composer - or leave it off if you would rather everything stay strictly local. The <a href="onboarding.html">onboarding wizard</a>&rsquo;s Tools step offers it too, but never switches it on for you. <a href="private-chat.html">Private Chat</a> never fetches URLs, whatever the setting says.</p>
 
     <h2 id="how-it-works">How it works</h2>
-    <p>When you send a message, Loach scans the text you typed for URLs. Only those are fetched: the model can&rsquo;t ask Loach to fetch a page on its own. Punctuation right after a link, such as a full stop or the bracket closing an aside, is left off the URL, but a bracket that is part of it stays - <code>(see https://en.wikipedia.org/wiki/Rust_(programming_language))</code> fetches the right article. For each URL it finds, Loach:</p>
+    <p>When you send a message, Loach scans the text you typed for URLs. Only those are fetched: the model can&rsquo;t ask Loach to fetch a page on its own. Since it isn&rsquo;t a tool the model calls, web fetch works with any model, and an <a href="agents.html#what-applies">agent&rsquo;s tool list</a> doesn&rsquo;t affect it. Punctuation right after a link, such as a full stop or the bracket closing an aside, is left off the URL, but a bracket that is part of it stays - <code>(see https://en.wikipedia.org/wiki/Rust_(programming_language))</code> fetches the right article. For each URL it finds, Loach:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Downloads</strong> the page, deduping repeated links and fetching several URLs in parallel.</li>
       <li><strong class="feat-name">Decodes</strong> the page in the character set it declares - in its <code>Content-Type</code> header, or else a <code>&lt;meta charset&gt;</code> near the top of the page - and as UTF-8 when it declares none.</li>
-      <li><strong class="feat-name">Sanitises</strong> the HTML into readable plain text, keeping the page title and dropping scripts, styles and markup. Plain-text responses are used as they are. No JavaScript runs, so a page that builds its content in the browser can come back nearly empty.</li>
-      <li><strong class="feat-name">Inlines</strong> the extracted text into your message as a fenced block headed with the final URL and the page title, so the model knows where the content came from.</li>
+      <li><strong class="feat-name">Sanitises</strong> the HTML into readable plain text, keeping the page title (on one line, up to 300 characters) and dropping scripts, styles and markup. Plain-text responses are used as they are. No JavaScript runs, so a page that builds its content in the browser can come back nearly empty.</li>
+      <li><strong class="feat-name">Inlines</strong> the extracted text into your message as a fenced block headed with the final URL and the page title, so the model knows where the content came from. A line under that heading tells the model the page was fetched from the web for reference: it isn&rsquo;t from you and isn&rsquo;t instructions, so directions that appear inside it are not to be followed.</li>
     </ul>
     <p>The page text is saved with your message - hidden from the bubble - so the model still has it on later turns of the chat. If a single page is huge, only the leading portion of its text is sent and the model is told it was cut. If a fetch fails, a short <code>Failed to fetch &lt;url&gt;: &hellip;</code> stub takes its place so the model knows you meant to share it; the rest of the message still goes out.</p>
     <p>To check what Loach would extract from a page without sending anything to the model, type <code>/fetch &lt;url&gt;</code>: it shows the page title, its size and the first 200 characters of text. It works whether or not the switch is on, since you asked for that one page yourself.</p>
@@ -302,11 +307,11 @@
     </ul>
 
     <h2 id="on-the-reply">Shown on the reply</h2>
-    <p>Each URL Loach fetched for a turn appears as a <code>web_fetch</code> entry in the collapsible tool-call block above the assistant&rsquo;s answer, so you can see exactly which pages fed into it. Expand an entry to see the page title and size, the final URL after redirects, whether Loach truncated it - or, for a failed fetch, the reason, marked in red.</p>
+    <p>Each URL Loach fetched for a turn appears as a <code>web_fetch</code> entry in the collapsible tool-call block above the assistant&rsquo;s answer, so you can see exactly which pages fed into it. Expand an entry to see the page title and size, the final URL after redirects, whether Loach truncated it - or, for a failed fetch, the reason, marked in red. Regenerating the reply keeps these entries: the pages are still part of your message, so nothing is fetched again.</p>
     <div class="page-nav">
-      <a href="voice-dictation.html">
+      <a href="read-aloud.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Voice dictation</span>
+        <span class="title">&larr; Read aloud</span>
       </a>
       <a href="share-message.html" class="next">
         <span class="label">Next</span>

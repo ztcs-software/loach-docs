@@ -139,7 +139,8 @@
               <li><a class="sidebar-sublink" href="pages/features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="pages/features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="pages/features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="pages/features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="pages/features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="pages/features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="pages/features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="pages/features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="pages/features/markdown.html">Markdown rendering</a></li>
@@ -176,6 +177,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="pages/features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="pages/features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="pages/features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="pages/features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="pages/features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="pages/features/temporal-awareness.html">Temporal awareness</a></li>
@@ -187,12 +189,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="pages/features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="pages/features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="pages/features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="pages/features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="pages/features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="pages/features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="pages/features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="pages/features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="pages/features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -242,6 +246,7 @@
           <li><a class="sidebar-sublink" href="pages/troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="pages/troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="pages/troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="pages/troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="pages/troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="pages/troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="pages/troubleshooting/app-lock.html">App lock</a></li>
@@ -279,7 +284,7 @@
 
     <p>With local models - Qwen, Gemma, DeepSeek, GPT-OSS, Mistral and others - your data stays on your machine. There is <strong>no telemetry</strong>, no required network access, no paid subscriptions and no usage limits. An optional OpenAI-compatible API key lives in your operating system's credential manager.</p>
 
-    <p>Behind a calm, beautifully crafted UI sits a rich feature set - ready when you need it, out of the way when you don't.</p>
+    <p>Behind a calm, beautifully crafted UI sits a rich feature set - ready when you need it, out of the way when you don't. There are project Spaces, a Library for your documents, memory and tools that run over several rounds in one reply. <a href="pages/features/agents.html">Agents</a> save a setup for a kind of work - its instructions, model and tools - and the model can hand a self-contained task to one of them as a <a href="pages/features/sub-agents.html">sub-agent</a>. Opt-in <a href="pages/features/skills.html">Agent Skills</a> and <a href="pages/features/run-scripts.html">scripts</a> take it further, and every script run asks you first.</p>
 
     <h2 id="highlights">Highlights</h2>
     <div class="card-grid">
@@ -287,17 +292,13 @@
         <div class="card-title">Two providers, side-by-side</div>
         <div class="card-desc">Switch between a local Ollama server and any OpenAI-compatible endpoint right from the chat header - and start Ollama from Loach when it isn't running.</div>
       </a>
-      <a class="card" href="pages/features/work-in-folders.html">
-        <div class="card-title">Work in folders</div>
-        <div class="card-desc">Add a folder to a chat and the model can list, find, read, search and edit its files - sandboxed, with no shell, and asking before it changes anything.</div>
+      <a class="card" href="pages/features/agents.html">
+        <div class="card-title">Agents</div>
+        <div class="card-desc">Save a setup for a kind of work - instructions, a model, the tools it may use - and pick it for a chat by typing <code>@</code>. Code Reviewer, Translator and three more come built in.</div>
       </a>
-      <a class="card" href="pages/features/memory.html">
-        <div class="card-title">Global memories</div>
-        <div class="card-desc">Opt in and Loach notes lasting facts about you and brings them into every chat. Facts that change get updated, with an <em>Undo</em> on every change.</div>
-      </a>
-      <a class="card" href="pages/features/mcp.html">
-        <div class="card-title">MCP servers</div>
-        <div class="card-desc">Connect Model Context Protocol servers over HTTP or run them as local programs (<code>npx</code>, <code>uvx</code>, …), and approve each tool call before it runs.</div>
+      <a class="card" href="pages/features/sub-agents.html">
+        <div class="card-title">Sub-agents</div>
+        <div class="card-desc">The model can hand a self-contained task to one of your agents. It works in a fresh conversation and only its answer comes back, so what it read doesn&rsquo;t fill the chat&rsquo;s context window.</div>
       </a>
       <a class="card" href="pages/concepts.html#spaces">
         <div class="card-title">Spaces</div>
@@ -307,13 +308,37 @@
         <div class="card-title">Library</div>
         <div class="card-desc">Save texts, files and links once and attach them to any chat or Space. Small sources go to the model in full; big ones are searched by keyword or by meaning.</div>
       </a>
-      <a class="card" href="pages/concepts.html#snippets">
-        <div class="card-title">Snippets</div>
-        <div class="card-desc">Reusable prompts with an optional pinned model and fill-in variables - click <em>Run</em> and a fresh chat is pre-filled.</div>
+      <a class="card" href="pages/features/memory.html">
+        <div class="card-title">Global memories</div>
+        <div class="card-desc">Opt in and Loach notes lasting facts about you and brings them into every chat. Facts that change get updated, with an <em>Undo</em> on every change.</div>
       </a>
       <a class="card" href="pages/concepts.html#tools">
         <div class="card-title">Built-in tools</div>
         <div class="card-desc">Local tools the model can call - calculator, dates, JSON, text diff, PDF generation and more - plus opt-in web fetch.</div>
+      </a>
+      <a class="card" href="pages/features/tool-use.html">
+        <div class="card-title">Longer tool tasks</div>
+        <div class="card-desc">Tools run over several rounds in one reply, with the model&rsquo;s plan pinned above the message box as a checklist. A reply that runs out of rounds pauses and offers <em>Continue</em>, and tool results carry over to your next message.</div>
+      </a>
+      <a class="card" href="pages/features/work-in-folders.html">
+        <div class="card-title">Work in folders</div>
+        <div class="card-desc">Add a folder to a chat and the model can list, find, read, search and edit its files - sandboxed to that folder, and asking before it changes anything. The project&rsquo;s <code>CLAUDE.md</code> or <code>AGENTS.md</code> is picked up as instructions.</div>
+      </a>
+      <a class="card" href="pages/features/run-scripts.html">
+        <div class="card-title">Run scripts</div>
+        <div class="card-desc">Opt-in: the model runs Python, bash, Node.js or PowerShell code it writes, or a script from the chat&rsquo;s folder, with what&rsquo;s installed on your computer. Every run shows the code and the exact command and asks first.</div>
+      </a>
+      <a class="card" href="pages/features/mcp.html">
+        <div class="card-title">MCP servers</div>
+        <div class="card-desc">Connect Model Context Protocol servers over HTTP or run them as local programs (<code>npx</code>, <code>uvx</code>, …), and approve each tool call before it runs.</div>
+      </a>
+      <a class="card" href="pages/features/skills.html">
+        <div class="card-title">Agent Skills</div>
+        <div class="card-desc">Install skills in the open Agent Skills format - instructions, reference files and scripts that teach the model a kind of task. It loads the one that fits your request, or you load one with <code>/skill</code>.</div>
+      </a>
+      <a class="card" href="pages/concepts.html#snippets">
+        <div class="card-title">Snippets</div>
+        <div class="card-desc">Reusable prompts with an optional pinned model and fill-in variables - click <em>Run</em> and a fresh chat is pre-filled. Pin the ones you use most to the pills on a new chat.</div>
       </a>
       <a class="card" href="pages/features/code-canvas.html">
         <div class="card-title">Code canvas</div>
@@ -322,6 +347,10 @@
       <a class="card" href="pages/features/search.html">
         <div class="card-title">Search</div>
         <div class="card-desc">One <kbd>Ctrl</kbd> + <kbd>K</kbd> palette across chats, message text, Spaces, Snippets and the Library, plus a find-in-chat bar.</div>
+      </a>
+      <a class="card" href="pages/features/read-aloud.html">
+        <div class="card-title">Read aloud</div>
+        <div class="card-desc">Have any reply read out with your system&rsquo;s voices, skipping code blocks and display math. Going the other way, a mic button dictates your message where the system supports it.</div>
       </a>
       <a class="card" href="pages/privacy.html">
         <div class="card-title">Local-first &amp; private</div>
@@ -337,7 +366,7 @@
     <ul>
       <li><a href="pages/installation.html">Installation</a> - pre-built packages for Windows, Linux &amp; macOS, or build from source.</li>
       <li><a href="pages/getting-started.html">Quick start</a> - your first chat with a local model in two minutes.</li>
-      <li><a href="pages/concepts.html">Core concepts</a> - providers, chats, Spaces, the Library, Snippets, parameters.</li>
+      <li><a href="pages/concepts.html">Core concepts</a> - providers, chats, Spaces, the Library, Snippets, parameters, agents and tools.</li>
       <li><a href="pages/features.html">Features</a> - the full feature reference.</li>
       <li><a href="pages/faq.html">FAQ</a> - the questions people ask first.</li>
       <li><a href="pages/troubleshooting.html">Troubleshooting</a> - common problems and how to fix them.</li>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Local model management - Loach Docs</title>
-  <meta name="description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models tab is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
+  <meta name="description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models page is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/model-management.html" />
   <meta property="og:title" content="Local model management - Loach Docs" />
-  <meta property="og:description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models tab is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
+  <meta property="og:description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models page is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Local model management - Loach Docs" />
-  <meta name="twitter:description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models tab is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
+  <meta name="twitter:description" content="Pull, copy, customize and delete local Ollama models without leaving Loach. The Models page is a full UI over the Ollama HTTP API, with safe Modelfile editing built in." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Local model management",
-      "description": "Pull, copy, customize and delete local Ollama models without leaving Loach. The Models tab is a full UI over the Ollama HTTP API, with safe Modelfile editing built in.",
+      "description": "Pull, copy, customize and delete local Ollama models without leaving Loach. The Models page is a full UI over the Ollama HTTP API, with safe Modelfile editing built in.",
       "url": "https://docs.loach.dev/pages/features/model-management.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,32 +270,50 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Local model management</h1>
-    <p class="lead">The <strong>Models</strong> sidebar tab is a full management surface for the local Ollama catalog, plus a read-only listing of the catalog reachable through your OpenAI-compatible endpoint.</p>
+    <p class="lead">The <strong>Models</strong> page, opened from the sidebar, is a full management surface for the local Ollama catalog, plus a read-only listing of the catalog reachable through your OpenAI-compatible endpoint.</p>
 
     <h2 id="library">The library</h2>
-    <p>Every installed Ollama model gets a tile showing its name, family and on-disk size. Click a tile to open it in the Models editor, or use <strong>New chat</strong> on the tile to start a chat in that model. The header and each tile&rsquo;s <strong>⋯</strong> menu offer:</p>
+    <p>Every installed Ollama model gets a tile showing its name, family and on-disk size. Click a tile to open it in the Models editor, or use <strong>New chat</strong> on the tile to start a chat in that model. The page header, laid out like the Spaces, Snippets and Library pages, and each tile&rsquo;s <strong>⋯</strong> menu offer:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Pull model</strong> - type a tag (browse them at <code>ollama.com/library</code>) and press <strong>Pull</strong> or <kbd>Enter</kbd>. Each download gets a progress chip with Ollama&rsquo;s status line and a progress bar; its ✕ stops the pull, then dismisses the chip once it has finished or failed. Several pulls can run at once; starting one for a tag that is already downloading does nothing (a bare name counts as its <code>:latest</code> tag, so <code>llama3</code> and <code>llama3:latest</code> are the same pull).</li>
-      <li><strong class="feat-name">Refresh</strong> - re-query both provider catalogs. The tab also refreshes each time you open it.</li>
+      <li><strong class="feat-name">Pull model</strong> - type a tag (browse them at <code>ollama.com/library</code>) and press <strong>Pull</strong> or <kbd>Enter</kbd>; <kbd>Esc</kbd> or <strong>Cancel</strong> closes the form. Each download gets a progress chip with Ollama&rsquo;s status line and a progress bar; its ✕ stops the pull, then dismisses the chip once it has finished or failed. A failed pull&rsquo;s chip turns red and shows Ollama&rsquo;s error on one line - hover it for the full text. Several pulls can run at once; starting one for a tag that is already downloading does nothing (a bare name counts as its <code>:latest</code> tag, so <code>llama3</code> and <code>llama3:latest</code> are the same pull).</li>
+      <li><strong class="feat-name">Refresh</strong> - re-query both provider catalogs. The page also refreshes each time you open it.</li>
       <li><strong class="feat-name">Customize</strong> - open the model in the Models editor, same as clicking the tile.</li>
       <li><strong class="feat-name">Duplicate&hellip;</strong> - copy the model under a new tag (Loach suggests <code>&lt;name&gt;-copy</code>) without changes; the copy shares the same weights. If a model already has that tag, Loach asks first - <strong>Replace &ldquo;&lt;tag&gt;&rdquo;?</strong>, &ldquo;A model with this tag already exists. Duplicating replaces it with this one.&rdquo;</li>
-      <li><strong class="feat-name">Delete</strong> - after a confirmation, remove the model files from disk. Irreversible. The model is also unpinned wherever it was a default: if <a href="default-model.html">Settings &rarr; General &rarr; Default model</a> named it, that goes back to <strong>Use most recent</strong>, and a Space that used it as its default model falls back to the general default.</li>
+      <li><strong class="feat-name">Delete</strong> - after a confirmation, remove the model files from disk. Irreversible. The model is also unpinned wherever it was a default, so new chats don&rsquo;t start on a model that is gone: if <a href="default-model.html">Settings &rarr; General &rarr; Default model</a> named it, that goes back to <strong>Use most recent</strong>; if it was your most recent model, that is forgotten; and a Space that used it as its default model falls back to the general default.</li>
     </ul>
-    <p>Below the Ollama tiles, an <strong>OpenAI</strong> section lists your endpoint&rsquo;s models read-only; it appears only when that listing returned something. If Ollama can&rsquo;t be reached, its error shows in a banner above the tiles.</p>
-    <p>A chat set to a model that is still downloading shows a progress banner above the message box (&ldquo;Downloading <code>&lt;tag&gt;</code> - ready to chat once it finishes.&rdquo;), and sending is held back with &ldquo;<code>&lt;tag&gt;</code> is still downloading (43%)&rdquo; rather than failing with a confusing not-found error.</p>
+    <p>With no Ollama models at all, the page says <strong>No Ollama models installed</strong> and offers a <strong>Pull model</strong> button of its own. Below the Ollama tiles, an <strong>OpenAI</strong> section lists your endpoint&rsquo;s models read-only; it appears only when that listing returned something. If Ollama can&rsquo;t be reached, its error shows in a banner above the tiles.</p>
+    <p>A chat set to a model that is still downloading shows a progress banner above the message box (&ldquo;Downloading <code>&lt;tag&gt;</code> - ready to chat once it finishes.&rdquo;), and sending is held back with &ldquo;<code>&lt;tag&gt;</code> is still downloading (43%)&rdquo; rather than failing with a confusing not-found error. If the download fails or you stop it, the banner turns into &ldquo;Downloading <code>&lt;tag&gt;</code> failed: &hellip;&rdquo; or &ldquo;Downloading <code>&lt;tag&gt;</code> was cancelled.&rdquo; with <strong>Pick another model</strong> (opens the chat&rsquo;s model picker) and <strong>Retry</strong> buttons, and sending is refused with &ldquo;<code>&lt;tag&gt;</code> didn&rsquo;t finish downloading &hellip; Retry the download, or pick another model.&rdquo;</p>
+
+    <h2 id="latest-tag">Bare names and :latest</h2>
+    <p>Ollama lists a model you pulled as <code>llama3.2</code> under its full tag, <code>llama3.2:latest</code>. Loach treats the two spellings as one model everywhere: a pull or a duplicate under either name is the same model, a default typed without a tag is unpinned when you delete the tagged model, and a chat stores the full tag, so it finds the model&rsquo;s Modelfile defaults and its <strong>Allow thinking step</strong> preference whichever way you typed the name. Only the last part of a name counts: the <code>:5000</code> in a private registry address such as <code>localhost:5000/team/model</code> is not a tag.</p>
 
     <h2 id="editor">The Models editor</h2>
-    <p>Opening a model loads its configuration from Ollama into a form. The header shows its family, size, parameter count, quantization and format next to <strong>New chat</strong> and <strong>Delete</strong> buttons; the <strong>Models &rsaquo; <em>tag</em></strong> breadcrumb above it takes you back. You can:</p>
+    <p>Opening a model loads its configuration from Ollama into a form. The header shows the tag with a row of chips under it - family, parameter count, quantization, format and size on disk - next to a <strong>New chat</strong> button and a <strong>⋯</strong> menu that holds <strong>Delete model</strong>; the <strong>Models &rsaquo; <em>tag</em></strong> breadcrumb above it takes you back. You can:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Inspect and edit</strong> the <strong>System prompt</strong> (baked in as <code>SYSTEM</code>; per-chat instructions still win at runtime), the <strong>Prompt template</strong> (Go-template syntax), the <strong>Parameters</strong> - grouped into Sampling, Length, Repetition, Performance and Reproducibility, each mapping to a <code>PARAMETER</code> line - and the <strong>Stop sequences</strong>. Blank fields inherit the base model&rsquo;s value. Top-K, Context, Max tokens and GPU layers take whole numbers of 0 or more, and Seed any whole number; other input reverts, since a chat with the model couldn&rsquo;t send it. <strong>Show live Modelfile</strong> reveals the Modelfile Ollama has for the model.</li>
-      <li><strong class="feat-name">Save as new model</strong> - write your changes as a <em>derived</em> model under the <strong>New model tag</strong> you type (Loach suggests <code>&lt;name&gt;-custom</code>), built on the <strong>Base model (FROM)</strong>. <strong>Preview Modelfile</strong> shows exactly what will be sent. When it finishes, the editor switches to the new model. The base model is left untouched unless you reuse its tag. Saving under a tag that&rsquo;s already taken - the base model&rsquo;s own included - makes Ollama replace that model, so Loach asks first - <strong>Replace &ldquo;&lt;tag&gt;&rdquo;?</strong>, with &ldquo;That&rsquo;s the base model this one is built from. Saving replaces it with the customized version.&rdquo; or &ldquo;A model with this tag already exists. Saving replaces it with this one.&rdquo; A bare name counts as <code>:latest</code>. Pick an unused tag to keep the original. Models pulled from Hugging Face as <code>hf.co/user/repo:tag</code> can be saved this way too. Saving works with Ollama 0.5.5 and later, which want the Modelfile split into separate fields; if Loach can&rsquo;t split it, the save stops with &ldquo;Couldn&rsquo;t read the Modelfile: &hellip;&rdquo; and the reason.</li>
-      <li><strong class="feat-name">Allow thinking step</strong> - a per-model default for the Thinking toggle, sitting between the Modelfile default and any per-chat override. <strong>Reset</strong> returns to the model&rsquo;s own default. Disabled for models that don&rsquo;t list a thinking capability. Remembered on this device across restarts.</li>
+      <li><strong class="feat-name">Inspect and edit</strong> the <strong>System prompt</strong> (baked in as <code>SYSTEM</code>; per-chat instructions still win at runtime), the <strong>Prompt template</strong> (Go-template syntax; leave it blank to inherit the base model&rsquo;s), the <a href="#editor-parameters">Parameters</a> and the <a href="#stop-sequences">Stop sequences</a>. <strong>Show live Modelfile</strong> reveals the Modelfile Ollama has for the model.</li>
+      <li><strong class="feat-name">Save as new model</strong> - write your changes as a <em>derived</em> model under the <strong>New model tag</strong> you type (Loach suggests <code>&lt;name&gt;-custom</code>), built on the <strong>Base model (FROM)</strong>. <strong>Preview Modelfile</strong> shows exactly what will be sent. When it finishes, the editor switches to the new model. The base model is left untouched unless you reuse its tag. Saving under a tag that&rsquo;s already taken - the base model&rsquo;s own included - makes Ollama replace that model, so Loach asks first - <strong>Replace &ldquo;&lt;tag&gt;&rdquo;?</strong>, with &ldquo;That&rsquo;s the base model this one is built from. Saving replaces it with the customized version.&rdquo; or &ldquo;A model with this tag already exists. Saving replaces it with this one.&rdquo; A bare name counts as <code>:latest</code>. Pick an unused tag to keep the original. Models pulled from Hugging Face as <code>hf.co/user/repo:tag</code> can be saved this way too. After a save the editor opens the model under the name Ollama lists it by, so a tag typed as <code>my-llama</code> shows as <code>my-llama:latest</code>.</li>
+      <li><strong class="feat-name">Allow thinking step</strong> - a per-model default for the Thinking toggle, which wins over the app-wide default and gives way to a chat&rsquo;s own toggle. Until you set it, the switch shows and follows <strong>Settings &rarr; Features &rarr; Thinking</strong>; <strong>Reset</strong>, which appears once you have set it, goes back to following that. Disabled for models that don&rsquo;t list a thinking capability. Remembered on this device across restarts.</li>
       <li><strong class="feat-name">New chat</strong> - jump straight into a fresh chat in this model.</li>
-      <li><strong class="feat-name">Delete</strong> - remove the local copy. Irreversible.</li>
+      <li><strong class="feat-name">Delete model</strong> - in the header&rsquo;s <strong>⋯</strong> menu; removes the local copy after a confirmation. Irreversible.</li>
     </ul>
 
+    <h3 id="editor-parameters">Parameters</h3>
+    <p>Each parameter is a row with its name, its Modelfile key, a line saying what it does and a value field. A value becomes a <code>PARAMETER</code> line in the Modelfile; an empty field, shown as <em>Inherited</em>, keeps the base model&rsquo;s value, and the ✕ beside a value clears it back to that. The rows are grouped into Sampling, Length, Repetition, Performance and Reproducibility.</p>
+    <p>The common ones show first: Temperature, Top-P, Top-K, Min-P, Context length, Max tokens, Repeat penalty and Seed. <strong>Show 11 more</strong> (the number counts the rows still hidden) reveals the rest - Tail-free sampling, Typical-P, the three Mirostat settings, Repeat look-back, Frequency and Presence penalty, and the Performance group&rsquo;s Batch size, GPU layers and CPU threads - and <strong>Show fewer</strong> folds them away again. A parameter that has a value is always shown.</p>
+    <p>The value fields have their own up and down buttons, and the arrow keys step the same way. What a field accepts:</p>
+    <ul>
+      <li><strong>Whole numbers of 0 or more</strong> - Top-K, Mirostat, Context length, Max tokens, Batch size, GPU layers and CPU threads.</li>
+      <li><strong>Any whole number</strong> - Seed and Repeat look-back, where <code>-1</code> means the whole context.</li>
+      <li><strong>0 or more</strong> - Temperature, Top-P, Min-P, Tail-free sampling, Typical-P, Mirostat eta, Mirostat tau and Repeat penalty. You can&rsquo;t type a minus sign into these.</li>
+      <li><strong>Any number</strong> - Frequency penalty and Presence penalty, where a negative value encourages repetition.</li>
+    </ul>
+    <p>Anything else reverts to the previous value when you leave the field. The ranges in the descriptions (<em>0&ndash;2</em> for Temperature, <em>0&ndash;1</em> for Top-P) are guidance: the editor doesn&rsquo;t stop you going above them. A chat with the model picks up Temperature, Top-P, Top-K, Min-P, Context length, Max tokens, GPU layers, the three penalties and Seed as its <a href="parameters.html#cascade">model defaults</a>; the other parameters and the stop sequences apply inside Ollama.</p>
+
+    <h3 id="stop-sequences">Stop sequences</h3>
+    <p>The reply ends when the model writes one of these. Type one into the field under <strong>Stop sequences</strong> and press <kbd>Enter</kbd> or <strong>Add</strong>; each is a chip you can remove, and each becomes a <code>PARAMETER stop</code> line. Newlines, tabs, carriage returns and backslashes show as <code>\n</code>, <code>\t</code>, <code>\r</code> and <code>\\</code>, and you type them the same way, so the common <code>\n\nUser:</code> stop is readable and editable. A model&rsquo;s existing stop sequences are kept exactly as Ollama reports them, spaces at either end included; one you type has the spaces around it trimmed.</p>
+
     <h2 id="modelfile-safety">Modelfile safety</h2>
-    <p><strong>Save as new model</strong> refuses to compile a Modelfile that would smuggle in extra directives via a malicious base tag, system block or template block. The base tag may use letters, digits, <code>.</code>, <code>_</code> and <code>-</code> in any number of <code>/</code>-separated segments, plus one optional <code>:tag</code> - so <code>llama3.1:8b</code> and <code>hf.co/user/repo:Q4_K_M</code> both pass, while spaces, quotes and empty segments don&rsquo;t. System and template bodies are rejected if they contain <code>&quot;&quot;&quot;</code>, which the Ollama parser would treat as an early end-of-block. You get a clear error rather than a quietly corrupted model.</p>
+    <p><strong>Save as new model</strong> refuses to compile a Modelfile that would smuggle in extra directives via a malicious base tag, system block or template block. The base tag may use letters, digits, <code>.</code>, <code>_</code> and <code>-</code> in any number of <code>/</code>-separated segments, plus one optional <code>:tag</code>, after an optional <code>host:port/</code> for a private registry - so <code>llama3.1:8b</code>, <code>hf.co/user/repo:Q4_K_M</code> and <code>localhost:5000/team/model:tag</code> all pass, while spaces, quotes, empty segments and anything over 255 characters don&rsquo;t. System and template bodies are rejected if they contain <code>&quot;&quot;&quot;</code>, which the Ollama parser would treat as an early end-of-block. You get a clear error rather than a quietly corrupted model.</p>
 
     <div class="callout tip">
       <div class="callout-body">

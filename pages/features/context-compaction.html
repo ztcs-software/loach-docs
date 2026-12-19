@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -271,14 +276,25 @@
     <p>The bar appears once a chat has messages. It reports <code>used / total</code> tokens and a percentage, and turns amber from 70% and red from 90%. Click it for a popover that breaks the estimate down:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">System prompt</strong> - the instructions the chat sends: its <a href="spaces.html">Space&rsquo;s</a> instructions in a Space, otherwise this chat&rsquo;s own (or your global Custom instructions), including any compaction summary.</li>
-      <li><strong class="feat-name">Project instructions (LOACHFILE.md)</strong> - shown when the chat has a <a href="work-in-folders.html#loachfile">folder</a> with a <code>LOACHFILE.md</code> and <strong>Workspace files</strong> is on.</li>
-      <li><strong class="feat-name">Memories</strong> - the global and Space <a href="memory.html#what-the-model-sees">memory</a> facts that ride along with each turn, when there are any.</li>
-      <li><strong class="feat-name">Sources</strong> - what the next message will spend on the chat&rsquo;s text sources: its own <a href="library.html#using-sources">Library sources</a> plus those it gets from its Space. The row reads <em>Sources (N)</em>, or <em>Sources (N, excerpts)</em> when they&rsquo;re searched rather than sent in full (see <a href="library.html#source-modes">source modes</a>), and shows only when the chat has any.</li>
-      <li><strong class="feat-name">Messages</strong> - the back-and-forth so far, with a count. A muted <em>of which attachments</em> row calls out how much of that is attached files.</li>
+      <li><strong class="feat-name">Tools (N)</strong> - the definitions of the <a href="tool-use.html">tools</a> the chat offers the model, with their number: built-in tools, the file tools, scripts, skills, sub-agents and MCP tools. They go out with every message, and with many switched on they can take most of a small window on their own. MCP tools are counted once Loach has listed them, which it does as you start typing a message. The row shows only when the chat sends any tools.</li>
+      <li><strong class="feat-name">Project instructions</strong> - shown when the chat has a <a href="work-in-folders.html#loachfile">working folder</a> with an instructions file and <strong>Workspace files</strong> is on. The row names the file in use: <em>Project instructions (LOACHFILE.md)</em>, or <code>CLAUDE.md</code> or <code>AGENTS.md</code> when the folder has <a href="work-in-folders.html#other-agents-files">one of those instead</a>.</li>
+      <li><strong class="feat-name">Loaded skills</strong> - the instructions of the <a href="skills.html#use">skills</a> loaded in the chat, which go with every message.</li>
+      <li><strong class="feat-name">Memories</strong> - the global and Space <a href="memory.html#what-the-model-sees">memory</a> facts that ride along with each turn, when there are any. A chat whose <a href="agents.html">agent</a> has memory switched off sends none, so it has no such row.</li>
+      <li><strong class="feat-name">Sources</strong> - what the next message will spend on the chat&rsquo;s text sources: its own <a href="library.html#using-sources">Library sources</a> plus those it gets from its Space and its agent. The row reads <em>Sources (N)</em>, or <em>Sources (N, excerpts)</em> when they&rsquo;re searched rather than sent in full (see <a href="library.html#source-modes">source modes</a>), and shows only when the chat has any.</li>
+      <li><strong class="feat-name">Messages</strong> - the back-and-forth so far, with a count, including the tool calls and results that <a href="tool-use.html#carry-over">go back with earlier replies</a>. A muted <em>of which attachments</em> row calls out how much of that is attached files.</li>
       <li><strong class="feat-name">Window</strong> and <strong>Remaining</strong> - the chat&rsquo;s context length and what&rsquo;s left of it.</li>
     </ul>
-    <p>It&rsquo;s an estimate, so actual counts vary by model. Messages and attachments are counted at about four characters per token; the system prompt, project instructions, memories and sources at about four per token for Latin-script text and about one per character for Chinese, Japanese and Korean. A reply&rsquo;s thinking isn&rsquo;t counted, since it&rsquo;s never sent back to the model, and neither are the persona and tone. The window is the chat&rsquo;s <a href="parameters.html#ref-length">Context Length</a> setting. An OpenAI-compatible server picks its own window, so on those chats the bar measures against an assumed 32,768 tokens (<em>33k</em> on the bar) unless the chat or its Space sets a Context Length - set it to your model&rsquo;s window, and treat the percentage as a rough guide.</p>
-    <p><strong>Expand context window</strong> at the bottom of the popover doubles this chat&rsquo;s Context Length - for example from 8K to 16K - and a bigger window uses more VRAM. It&rsquo;s offered on Ollama chats only, since an OpenAI-compatible server decides its window itself.</p>
+    <p>It&rsquo;s an estimate, so actual counts vary by model. Text is counted at about four characters per token, or about one per character for Chinese, Japanese and Korean; tool definitions, and the tool calls and results kept with earlier replies, at a little under four. A reply&rsquo;s thinking isn&rsquo;t counted, since it&rsquo;s never sent back to the model, and neither are the instructions of the chat&rsquo;s agent and the tone. The window is the chat&rsquo;s <a href="parameters.html#ref-length">Context Length</a>. An Ollama chat that sets none of its own, and whose Space and model set none either, gets the <a href="parameters.html#default-context-length">Default context length</a> from <strong>Settings &rarr; Features</strong> - 16K unless you change it. An OpenAI-compatible server picks its own window, so on those chats the bar measures against an assumed 32,768 tokens (<em>33k</em> on the bar) unless the chat or its Space sets a Context Length - set it to your model&rsquo;s window, and treat the percentage as a rough guide.</p>
+    <p><strong>Expand context window</strong> at the bottom of the popover doubles this chat&rsquo;s Context Length - for example from 16K to 32K - and a bigger window uses more VRAM. It never goes past the model&rsquo;s own maximum: when doubling would, the button raises the window to <em>the most this model takes</em> instead, and once the chat is there the button is gone. It&rsquo;s offered on Ollama chats only, since an OpenAI-compatible server decides its window itself.</p>
+
+    <h2 id="cut-off">When the window fills up</h2>
+    <p>The prompt and the reply share the window. If they fill it while the model is still answering, the reply stops and ends with an italic line: <em>&#9888; Cut off: the context window is full</em>. That is a different limit from <a href="parameters.html#ref-length">Max Tokens</a>, which caps the reply alone and ends it with <em>&#9888; Cut off at the Max Tokens limit</em> - raising Max Tokens does nothing for a full window. The line itself names the first fix. In full, you can:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Make the window bigger</strong> - raise <strong>Context Length</strong> in the <a href="parameters.html">parameters panel</a>, or press <strong>Expand context window</strong>. On an OpenAI-compatible chat, raise the model&rsquo;s context length on its server instead, since the server decides it.</li>
+      <li><strong class="feat-name">Send fewer tools</strong> - when the chat sends tool definitions, the line also suggests turning off tools you don&rsquo;t use in <strong>Settings &rarr; Tools</strong>. The <em>Tools (N)</em> row above shows what they cost.</li>
+      <li><strong class="feat-name">Free some space</strong> - <a href="#compact">compact</a> the chat, or start a new one.</li>
+    </ul>
+    <p>A long tool task gets some help before it comes to that: when its tool results outgrow the window, Loach shortens the oldest ones first and never touches what you or the model wrote. See <a href="tool-use.html#trimming">shortening old tool results</a>.</p>
 
     <h2 id="compact">Compact context</h2>
     <p>Press <strong>Compact context</strong> in the bar&rsquo;s popover, or use the <code>/compact</code> <a href="slash-commands.html">slash command</a>. Loach asks the chat&rsquo;s own model to summarise the older turns as short bullet points - your goals, decisions, key facts and open threads - and keeps that summary with the chat&rsquo;s instructions. The four most recent messages stay as they are; everything before them is replaced, for the model, by the summary.</p>
@@ -288,7 +304,7 @@
     <ul class="feature-list">
       <li><strong class="feat-name">The popover button</strong> - enabled once the chat has at least six messages that haven&rsquo;t been compacted yet and at least a quarter of the window is in use.</li>
       <li><strong class="feat-name"><code>/compact</code></strong> - only needs the six messages.</li>
-      <li><strong class="feat-name">Not while busy</strong> - a chat whose reply is streaming or waiting in the queue can&rsquo;t be compacted, and only one chat compacts at a time.</li>
+      <li><strong class="feat-name">Not while a reply is running</strong> - the summary is written by the model, so compaction is refused while a reply is streaming, waiting in the <a href="concurrency.html">queue</a> or being prepared in <em>any</em> chat, with an <em>A reply is running</em> notice. Only one chat compacts at a time.</li>
       <li><strong class="feat-name">Three-minute limit</strong> - if the model hasn&rsquo;t finished the summary by then, compaction fails with a notice and the chat is left as it was.</li>
     </ul>
 

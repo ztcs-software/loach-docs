@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Performance & VRAM - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Ollama out-of-memory crashes, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
+  <meta name="description" content="Troubleshoot Ollama out-of-memory crashes, slower replies after the 16K context default, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/performance.html" />
   <meta property="og:title" content="Performance &amp; VRAM - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Ollama out-of-memory crashes, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
+  <meta property="og:description" content="Troubleshoot Ollama out-of-memory crashes, slower replies after the 16K context default, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Performance &amp; VRAM - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Ollama out-of-memory crashes, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
+  <meta name="twitter:description" content="Troubleshoot Ollama out-of-memory crashes, slower replies after the 16K context default, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Performance & VRAM - Troubleshooting",
-      "description": "Troubleshoot Ollama out-of-memory crashes, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation.",
+      "description": "Troubleshoot Ollama out-of-memory crashes, slower replies after the 16K context default, onboarding sizing your machine wrong, sluggish UI and slow first replies in Loach, and tune Ollama for faster generation.",
       "url": "https://docs.loach.dev/pages/troubleshooting/performance.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -271,11 +276,15 @@
     <h2 id="ollama-oom">Ollama crashes with &ldquo;out of memory&rdquo; or the model fails to load</h2>
     <p class="problem-statement">A pull works, but the model fails to load or the reply fails with &ldquo;ran out of memory loading or running the model. Lower the context length or pick a smaller model.&rdquo;</p>
     <ol>
-  <li>Turn on <strong>Low VRAM</strong> in the parameters panel (or globally with <strong>Settings &rarr; Features &rarr; Low VRAM mode</strong>). This forces smaller batches and a leaner KV cache.</li>
-  <li>Lower <strong>Context Length</strong> in the same panel - a smaller context window uses dramatically less VRAM.</li>
-  <li>Set <strong>GPU Layers</strong> (Advanced view; blank uses the model&rsquo;s default - or Ollama&rsquo;s auto-detect when it has none - and <code>0</code> means CPU only) below the model&rsquo;s layer count to push more of it onto CPU/RAM at the cost of speed.</li>
+  <li>Lower <strong>Context Length</strong> in the chat&rsquo;s <a href="../features/parameters.html">parameters panel</a> - a smaller context window uses dramatically less VRAM. To lower it for every Ollama chat that hasn&rsquo;t set its own, pick a smaller <strong>Default context length</strong> in <strong>Settings &rarr; Features</strong> (it starts at 16K; see <a href="../features/parameters.html#default-context-length">Default context length</a>).</li>
+  <li>Set <strong>GPU Layers</strong> in the same panel (Advanced view; blank uses the model&rsquo;s default - or Ollama&rsquo;s auto-detect when it has none - and <code>0</code> means CPU only) below the model&rsquo;s layer count to push more of it onto CPU/RAM at the cost of speed.</li>
   <li>Pick a smaller quantization (for example <code>q4_K_M</code> instead of <code>q8_0</code>) or a smaller parameter size.</li>
 </ol>
+    <p>Loach 1.6 and earlier also had a Low VRAM switch. It was removed because the Ollama option it sent is ignored by current Ollama versions; the steps above are what actually frees VRAM.</p>
+
+    <h2 id="slower-after-update">Replies got slower, or a model stopped fitting, after an update</h2>
+    <p class="problem-statement">A model that ran well in Loach 1.6 or earlier now answers more slowly, runs partly on the CPU, or runs out of memory.</p>
+    <p>Ollama chats that don&rsquo;t set their own context length now get <strong>16K</strong> where they used to get 8K, and a bigger window needs more VRAM. Once a model no longer fits on the GPU, Ollama runs part of it on the CPU and replies slow down. Set <strong>Settings &rarr; Features &rarr; Default context length</strong> back to <strong>8K</strong>; it applies from the next message. A chat whose parameters you had adjusted kept the context length it had, and a model whose Modelfile sets one keeps that, so neither changed with the update. See <a href="../features/parameters.html#default-context-length">Default context length</a>.</p>
 
     <h2 id="onboarding-sizing">Onboarding sized my machine wrong</h2>
     <p class="problem-statement">The model recommendation calls a model too big (or too small) for what your hardware actually manages, or names a constraint you don&rsquo;t recognise.</p>
@@ -298,7 +307,7 @@
 
     <h2 id="slow-first-reply">The first reply takes forever, even on a fast model</h2>
     <p class="problem-statement">Sending the first prompt of the day takes 10+ seconds before streaming starts; subsequent replies are instant.</p>
-    <p>Ollama loads the model into VRAM on first use. To preload at launch, turn on <strong>Preload on startup</strong> under <strong>Settings &rarr; General &rarr; Default model</strong> (available when the default model is an Ollama model). Only that model is warmed, at the cost of pinning VRAM as soon as Loach opens - or as soon as you unlock it, if you use an app lock. It then stays loaded only as long as <strong>Settings &rarr; Features &rarr; Keep model loaded</strong> allows (5 minutes by default); raise it to keep the model resident between prompts. See <a href="../features/model-preloading.html">Model preloading</a>.</p>
+    <p>Ollama loads the model into VRAM on first use. To preload at launch, turn on <strong>Preload on startup</strong> under <strong>Settings &rarr; General &rarr; Default model</strong> (available when the default model is an Ollama model). Only that model is warmed, at the cost of pinning VRAM as soon as Loach opens - or as soon as you unlock it, if you use an app lock. It then stays loaded only as long as <strong>Settings &rarr; Features &rarr; Keep model loaded</strong> allows (5 minutes by default); raise it to keep the model resident between prompts. Loach also starts loading a chat&rsquo;s Ollama model as you begin typing, so the load usually overlaps your typing; a prompt pasted and sent at once still waits for it. See <a href="../features/model-preloading.html">Model preloading</a>.</p>
 
     <h2 id="ollama-faster">Making Ollama generate faster</h2>
     <p class="problem-statement">Generation is slower than you&rsquo;d expect, or you want to squeeze more tokens/sec out of your hardware.</p>

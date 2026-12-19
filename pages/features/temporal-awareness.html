@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -271,16 +276,16 @@
     <p>Temporal awareness is <strong>on by default</strong>, and setup&rsquo;s <strong>Pick your defaults</strong> step offers it too. Switch it with <strong>Settings &rarr; Features &rarr; Temporal awareness</strong>. The change applies to every chat, new or existing, from its next message. Below the switch, an expandable <em>&ldquo;Template variables&rdquo;</em> cheat sheet lists the five <code>{{CURRENT_*}}</code> placeholders with an example value for each. The <a href="snippets.html#variables">Snippets</a> page&rsquo;s <strong>Variables</strong> panel lists them too, under <strong>Built in - filled in automatically</strong>, each with its value right now.</p>
 
     <h2 id="how-it-fires">How it decides to fire</h2>
-    <p>Before each message, Loach checks your <a href="custom-instructions.html#precedence">instructions</a> - global, Space or per-chat - for the <code>{{CURRENT_*}}</code> placeholders. Memories and sources are left alone: a placeholder inside one of them is sent as plain text and doesn&rsquo;t count. The placeholders are:</p>
+    <p>Before each message, Loach checks your <a href="custom-instructions.html#precedence">instructions</a> - global, Space or per-chat - and the instructions of the chat&rsquo;s <a href="agents.html">agent</a>, if it has one, for the <code>{{CURRENT_*}}</code> placeholders. Memories and sources are left alone: a placeholder inside one of them is sent as plain text and doesn&rsquo;t count. The placeholders are:</p>
     <ul class="feature-list">
       <li><code>{{CURRENT_DATE}}</code>, <code>{{CURRENT_TIME}}</code>, <code>{{CURRENT_WEEKDAY}}</code>, <code>{{CURRENT_DATETIME}}</code>, <code>{{CURRENT_TIMEZONE}}</code></li>
     </ul>
-    <p>If any of them is present, you&rsquo;ve asked for the values inline: Loach fills them in and adds nothing else, so you&rsquo;re in control of where and how they appear. If none is present, Loach puts a single line at the front of the prompt (after the <a href="personas.html">persona</a>, if one is set):</p>
+    <p>If any of them is present, you&rsquo;ve asked for the values inline: Loach fills them in and adds nothing else, so you&rsquo;re in control of where and how they appear. If none is present, Loach puts a single line in front of your instructions (after the agent&rsquo;s own instructions, when the chat has an agent):</p>
     <pre><code>Current date: 2026-10-01 (Thursday, Europe/Warsaw).</code></pre>
     <p>The values come from your computer&rsquo;s clock and timezone. Placeholders are filled in whether or not temporal awareness is on - the switch only controls the automatic line. <a href="private-chat.html">Private Chat</a> gets neither.</p>
 
     <h2 id="no-time">Why the time isn&rsquo;t included</h2>
-    <p>The automatic line carries the date, weekday and timezone, but not the time of day. It sits at the very start of the system prompt, and Ollama reuses the start of a prompt it has already processed to answer follow-ups faster. A clock that changed every minute would break that on almost every message and force the whole conversation to be re-read. If a chat needs the exact time, put <code>{{CURRENT_TIME}}</code> or <code>{{CURRENT_DATETIME}}</code> in its instructions (accepting that cost), or turn on the <strong>Date &amp; time</strong> tool in <strong>Settings &rarr; Tools</strong> so the model can ask for it when it needs it - see <a href="built-in-tools.html">Built-in tools</a>.</p>
+    <p>The automatic line carries the date, weekday and timezone, but not the time of day. It sits near the very start of the system prompt, and Ollama reuses the start of a prompt it has already processed to answer follow-ups faster. A clock that changed every minute would break that on almost every message and force the whole conversation to be re-read. If a chat needs the exact time, put <code>{{CURRENT_TIME}}</code> or <code>{{CURRENT_DATETIME}}</code> in its instructions (accepting that cost), or turn on the <strong>Date &amp; time</strong> tool in <strong>Settings &rarr; Tools</strong> so the model can ask for it when it needs it - see <a href="built-in-tools.html">Built-in tools</a>.</p>
 
     <h2 id="why">Why it matters</h2>
     <p>Many factual queries depend on &ldquo;today&rdquo;: meeting scheduling, deadlines, age calculations, news cut-offs. Without temporal awareness the model relies on whatever date it was trained around, which is almost certainly wrong by the time you are talking to it.</p>
@@ -296,9 +301,9 @@
         <span class="label">Previous</span>
         <span class="title">&larr; Share a message</span>
       </a>
-      <a href="mcp.html" class="next">
+      <a href="tool-use.html" class="next">
         <span class="label">Next</span>
-        <span class="title">MCP support &rarr;</span>
+        <span class="title">Tool use &rarr;</span>
       </a>
     </div>
 

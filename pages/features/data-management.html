@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -270,36 +275,61 @@
     <h2 id="storage">Storage breakdown</h2>
     <p>A read-only breakdown sits above the controls, so &ldquo;how big is this?&rdquo; is answered before you reach for a destructive one:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Database</strong> - total bytes on disk (the SQLite file plus its write-ahead log and shared-memory files) and its path, itemised into <strong>Chats</strong> (message text, with message and chat counts), <strong>Attachments</strong> (inlined into messages and Snippets), <strong>Spaces</strong> (with source counts), <strong>Library</strong> (<a href="library.html">Library</a> items, with their count; the size includes the <a href="library.html#search">search index</a>, which also covers Space uploads) and <strong>Other</strong> - Snippets, snippet variables, global memories, MCP servers, settings, and each chat&rsquo;s title, instructions and parameters.</li>
+      <li><strong class="feat-name">Database</strong> - total bytes on disk (the SQLite file plus its write-ahead log and shared-memory files) and its path, itemised into <strong>Chats</strong> (message text, with message and chat counts), <strong>Attachments</strong> (inlined into messages and Snippets), <strong>Spaces</strong> (with source counts), <strong>Library</strong> (<a href="library.html">Library</a> items, with their count; the size includes the <a href="library.html#search">search index</a>, which also covers Space uploads) and <strong>Other</strong> - Snippets, snippet variables and saved fill-ins, global memories, MCP servers, settings, and each chat&rsquo;s title, instructions and parameters.</li>
       <li><strong class="feat-name">Local models</strong> - how many Ollama models are installed and what they weigh, as reported by Ollama. Listed for context, not as something Loach can reclaim: they are stored by Ollama, outside the app-data folder.</li>
     </ul>
-    <p>The five lines measure the content Loach stores, so they add up to less than the on-disk total. The file itself doesn&rsquo;t shrink when you delete things - SQLite keeps the freed space and reuses it for new data.</p>
+    <p>The five lines measure the content Loach stores, so they add up to less than the on-disk total. The file itself doesn&rsquo;t shrink when you delete a chat or a Library item - SQLite keeps the freed space and reuses it for new data. <strong>Remove my data</strong>, <strong>Factory reset</strong> and <strong>Import data</strong> are the exception: they <a href="#compaction">compact the file</a> when they finish.</p>
 
     <h2 id="export">Export data</h2>
-    <p><strong>Export data</strong> writes a single JSON backup - <code>loach-export-YYYY-MM-DD.json</code> by default - with every chat (archived ones included), message, folder, Space with its sources and memories, <a href="memory.html">global memory</a>, Snippet, snippet variable and saved fill-in, MCP server and setting, plus your <a href="library.html">Library</a> - texts, files, links and datasets, and which chats and Spaces use them. Each Space&rsquo;s and chat&rsquo;s <a href="library.html#source-modes">source mode</a> and <a href="attachments.html#image-scaling">image scaling</a> go along too. The native save dialog opens and the app&rsquo;s backend writes the file; the panel then confirms the path it saved to. There is no size limit, and if writing fails part-way, the unfinished file is deleted rather than left behind looking like a backup.</p>
+    <p><strong>Export data</strong> writes a single JSON backup - <code>loach-export-YYYY-MM-DD.json</code> by default - with every chat (archived ones included), message, folder, Space with its sources and memories, <a href="memory.html">global memory</a>, <a href="agents.html">agent</a>, Snippet, snippet variable and saved fill-in, MCP server and setting, plus your <a href="library.html">Library</a> - texts, files, links and datasets, and which chats, Spaces and agents use them. Each Space&rsquo;s and chat&rsquo;s <a href="library.html#source-modes">source mode</a> and <a href="attachments.html#image-scaling">image scaling</a> go along too, and so do the agent each chat runs as and the <a href="skills.html">skills</a> it has loaded. The native save dialog opens and the app&rsquo;s backend writes the file; a <strong>Data exported</strong> toast then shows the path it saved to. There is no size limit.</p>
+    <p>The backup is written to a temporary file next to the one you named and moved into place only once it is complete. If writing fails part-way - a full disk, a drive pulled out - nothing half-written is left behind looking like a backup, and an older backup you chose to replace is still intact.</p>
+    <div class="callout warn">
+      <div class="callout-body">
+        <div class="callout-title">A backup isn&rsquo;t encrypted</div>
+        <p>The file is plain JSON: anyone who has it can read your chats, even with the <a href="app-lock.html">app lock</a> on. Keep it somewhere you trust.</p>
+      </div>
+    </div>
     <p>Some things are deliberately left out:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Secrets</strong> - MCP servers&rsquo; HTTP headers and environment variables are scrubbed, and so are credentials in their arguments (passwords and tokens in URLs, secret flags, <code>NAME=value</code> and header-style secrets) and every query value in an HTTP server&rsquo;s URL - see <a href="mcp.html#backups">MCP backups</a>. Your OpenAI-compatible API key and the <a href="app-lock.html">app lock</a> live in the OS credential manager and are never part of a backup.</li>
+      <li><strong class="feat-name">Secrets</strong> - MCP servers&rsquo; HTTP headers and environment variables are scrubbed, and so are credentials in their arguments (passwords and tokens in URLs, secret flags, <code>NAME=value</code> and header-style secrets, and bare tokens such as <code>sk-&hellip;</code> or <code>ghp_&hellip;</code> that no flag names) and every query value in an HTTP server&rsquo;s URL - see <a href="mcp.html#backups">MCP backups</a>. Your OpenAI-compatible API key and the <a href="app-lock.html">app lock</a> live in the OS credential manager and are never part of a backup.</li>
       <li><strong class="feat-name">The search index</strong> - the index behind <a href="library.html#search">Library search</a> is rebuilt from the restored sources after an import.</li>
-      <li><strong class="feat-name">Working folders</strong> - a chat&rsquo;s <a href="work-in-folders.html">working folder</a> is a path on this machine, so chats come back without one.</li>
+      <li><strong class="feat-name">Working folders</strong> - a <a href="work-in-folders.html">working folder</a> is a path on this machine, so chats and agents come back without one.</li>
+      <li><strong class="feat-name">Skill folders</strong> - <a href="skills.html">skills</a> are folders on disk, not rows in the database. A backup records which skills each chat had loaded and which ones you switched off, so they fall back into place once the same skills are installed again - copy the <code>skills</code> folder across yourself.</li>
       <li><strong class="feat-name">Local models</strong> - they belong to Ollama, not Loach.</li>
     </ul>
-    <p>This is the canonical backup format. Keep one before you do anything risky - OS reinstall, machine swap, experimental settings. Backups are tagged <code>loach/v2</code>: Loach 1.5 and earlier refuse them, while older <code>loach/v1</code> backups still import here.</p>
+    <p>This is the canonical backup format. Keep one before you do anything risky - OS reinstall, machine swap, experimental settings. Backups are tagged <code>loach/v3</code>, the format that carries agents: Loach 1.7 and earlier refuse them, while older <code>loach/v2</code> (Loach 1.6 and 1.7) and <code>loach/v1</code> backups still import here.</p>
 
     <h2 id="import">Import data</h2>
-    <p><strong>Import data</strong> restores a file made by Export data. It <strong>replaces</strong> everything in the database - chats, Spaces, your Library (texts, files, links and datasets), memories, Snippets, MCP servers and settings - so Loach first shows a confirmation, asks for your current credentials if <a href="app-lock.html">app lock</a> is on, and only then opens the file picker. A backup made before the Library existed leaves it empty. Your stored OpenAI-compatible API key and the app lock aren&rsquo;t touched, and while a key is stored the backup can&rsquo;t change the OpenAI-compatible base URL either: the current one is kept, so your key is never sent to a server the backup names.</p>
-    <p>The file is checked before anything is written: it has to be a Loach backup, and every MCP server, message role and provider in it is re-validated, so a hand-edited file can&rsquo;t smuggle in a server pointing at a link-local address. Local (stdio) MCP servers arrive disabled - turning one on asks for your consent again - and so does any server whose host couldn&rsquo;t be resolved during the import. A server whose name breaks the naming rules is renamed rather than failing the import. Rows that point at something the file doesn&rsquo;t contain are settled: a chat whose Space or folder is missing comes back outside it, and rows that can&rsquo;t stand on their own are dropped. On success the panel lists what came in (chats, messages, Spaces, Snippets, Library items, datasets, variables, MCP servers) and Loach reloads.</p>
+    <p><strong>Import data</strong> restores a file made by Export data. It <strong>replaces</strong> everything in the database - chats, Spaces, your Library (texts, files, links and datasets), memories, Snippets, agents, MCP servers and settings - so Loach first shows an <strong>Import data</strong> confirmation, asks there for your current credentials if <a href="app-lock.html">app lock</a> is on, and only then, on <strong>Choose file&hellip;</strong>, opens the file picker. A backup made before the Library existed leaves it empty. Your stored OpenAI-compatible API key and the app lock aren&rsquo;t touched, and while a key is stored the backup can&rsquo;t change the OpenAI-compatible base URL either: the current one is kept, so your key is never sent to a server the backup names.</p>
+    <p>The file is checked before anything is written: it has to be a Loach backup in a format this version reads, and every MCP server and message role in it is re-validated. A server with malformed settings or a message with a role Loach doesn&rsquo;t write rejects the whole file. A rejected import changes nothing, and the error shows in the <strong>Import data</strong> confirmation, which stays open with what you typed so you can try again.</p>
+    <p>Other things are put right on the way in instead of failing the import:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">MCP servers that come back switched off</strong> - local (stdio) servers, because turning one on asks for your consent again; any server whose host couldn&rsquo;t be resolved during the import or that points at a link-local address; and any server whose URL or arguments hold a masked credential (<code>REDACTED</code>), until you enter it again. That covers every HTTP server whose address carried a user name, a password or a query value, since a backup masks all of those.</li>
+      <li><strong class="feat-name">MCP approvals</strong> - a server&rsquo;s <strong>Always allow</strong> answers and a switched-off <strong>Ask before each tool call</strong> are dropped unless this install already had that server, pointed at the same program or URL. A backup can&rsquo;t pre-approve tools for you.</li>
+      <li><strong class="feat-name">Names</strong> - a server whose name breaks the naming rules is renamed.</li>
+      <li><strong class="feat-name">Unknown providers</strong> - a chat that names a provider this version doesn&rsquo;t know is kept, and asks you for a model the next time you send in it.</li>
+      <li><strong class="feat-name">Missing pieces</strong> - a chat whose Space, folder or agent isn&rsquo;t in the file comes back without it, and rows that can&rsquo;t stand on their own are dropped.</li>
+    </ul>
+    <p>On success the panel lists what came in (chats, messages, Spaces, Snippets, agents, Library items, datasets, variables, MCP servers) and Loach reloads. If the import switched servers off, renamed any, or kept your base URL, an <strong>Imported, with changes</strong> toast names them after the reload and stays up for a minute. It doesn&rsquo;t list dropped approvals or anything else on the list above.</p>
 
     <h2 id="archive-all">Archive all chats</h2>
     <p>Moves every live chat to the <a href="chat-archive.html">archive</a> after a confirmation, unpinning them on the way. Replies still running in those chats are stopped, and the chat on screen is closed. Nothing is deleted - unarchive any of them later from <strong>Settings &rarr; Archive</strong>.</p>
 
     <h2 id="wipe">Remove my data</h2>
-    <p>In the <strong>Erase &amp; Reset</strong> card, click <strong>Erase&hellip;</strong> and pick <strong>Remove my data</strong>. It deletes all chats and folders, Spaces (with their sources and memories), your whole <a href="library.html">Library</a> (texts, files, links and datasets, with its search index), global memories, Snippets, snippet variables and saved fill-ins, and MCP servers. It <em>keeps</em> your settings, the stored OpenAI-compatible API key and the app lock, so the app remains usable immediately afterwards.</p>
+    <p>In the <strong>Erase &amp; Reset</strong> card, click <strong>Erase&hellip;</strong> and pick <strong>Remove my data</strong>. It deletes all chats and folders (with the record of which skills each chat had loaded), Spaces (with their sources and memories), your whole <a href="library.html">Library</a> (texts, files, links and datasets, with its search index), global memories, Snippets, snippet variables and saved fill-ins, your <a href="agents.html">agents</a>, and MCP servers. It <em>keeps</em> your settings, the stored OpenAI-compatible API key and the app lock, so the app remains usable immediately afterwards.</p>
     <p>Use this when you want a clean conversational slate but do not want to redo all your provider setup.</p>
 
     <h2 id="factory-reset">Factory reset</h2>
-    <p>The other option in the same dialog: everything Remove my data deletes, <em>plus</em> all settings, <em>plus</em> the OpenAI-compatible API key and the app lock from the credential store. Loach reloads straight into <a href="onboarding.html">onboarding</a>, like a fresh install. Irreversible.</p>
+    <p>The other option in the same dialog: everything Remove my data deletes, <em>plus</em> all settings, <em>plus</em> the OpenAI-compatible API key and the app lock from the credential store, <em>plus</em> what this device remembers outside the database - the saved layout and each model&rsquo;s Thinking default. Loach reloads straight into <a href="onboarding.html">onboarding</a>, like a fresh install. Irreversible.</p>
     <p>Use this when handing the machine to someone else, or as the last step in &ldquo;start completely over&rdquo;.</p>
+
+    <h2 id="compaction">What an erase or import does around the edges</h2>
+    <p><strong>Remove my data</strong>, <strong>Factory reset</strong> and <strong>Import data</strong> all work the same way around the data they replace:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Running replies stop first</strong> - once your credentials (and, for an import, the file) have passed, every reply still streaming and any memory extraction in progress is stopped, so nothing is written into the emptied or restored database.</li>
+      <li><strong class="feat-name">The database is compacted</strong> - afterwards Loach rebuilds the search index and compacts the database file. The file shrinks, and the deleted content no longer lingers in it where a recovery tool could find it.</li>
+      <li><strong class="feat-name">Files outside the database stay</strong> - skill folders (Loach&rsquo;s own <code>skills</code> folder and <code>~/.agents/skills</code>) and the scratch files <strong>Open in VS Code</strong> wrote to the cache folder aren&rsquo;t touched, even by a factory reset. Delete them by hand if you want them gone; see <a href="../privacy.html#where">where things live</a>.</li>
+    </ul>
 
     <div class="callout warn">
       <div class="callout-body">

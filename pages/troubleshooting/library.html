@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -273,10 +278,14 @@
     <p>Loach can&rsquo;t reach the embedding model, so it searches your sources by keyword until it can - nothing is lost. Hover the header button, or open <strong>Settings &rarr; Library</strong>, for the reason:</p>
     <ul>
       <li><strong>The model isn&rsquo;t found</strong> - it isn&rsquo;t installed in Ollama. Settings shows <em>&hellip; isn&rsquo;t installed in Ollama</em> with a <strong>Download it</strong> link, or pick a suggested model with <strong>Download &amp; use</strong>.</li>
-      <li><strong>A connection error</strong> (such as <em>error sending request</em>) - Ollama, or the OpenAI-compatible endpoint, isn&rsquo;t running or can&rsquo;t be reached. Start it, check its address under <strong>Settings &rarr; Providers</strong>, then click <strong>Retry</strong>.</li>
+      <li><strong>A connection error</strong> (such as <em>error sending request</em>) - Ollama, or the OpenAI-compatible endpoint (<strong>API</strong> in <strong>Settings &rarr; Library</strong>), isn&rsquo;t running or can&rsquo;t be reached. Start it, check its address under <strong>Settings &rarr; Providers</strong>, then click <strong>Retry</strong>.</li>
       <li><strong>The endpoint answers but rejects the model</strong> - pick one it serves for embeddings; a chat model won&rsquo;t do.</li>
     </ul>
     <p>Loach tries again by itself every minute, and straight away when you change the model or the server&rsquo;s address. Messages sent meanwhile don&rsquo;t wait on the model: once one couldn&rsquo;t reach it, those in the next minute go straight to keyword search.</p>
+
+    <h2 id="search-settings">The Library header says &ldquo;Search settings&rdquo;</h2>
+    <p class="problem-statement">The button in the Library&rsquo;s header reads <strong>Search settings</strong> instead of <strong>Search by meaning</strong>, and replies only get keyword matches.</p>
+    <p>No embedding model is set, so your sources are searched by keyword only. That&rsquo;s how the Library starts out, and where it returns after <strong>Turn off</strong> - or after you flip the <strong>Ollama</strong> / <strong>API</strong> switch in <strong>Settings &rarr; Library</strong>, which clears the model so that no text goes to the other side under the wrong model&rsquo;s name. Click the button, pick or type a model and click <strong>Use</strong>. See <a href="../features/library.html#search">Search by keyword and by meaning</a>.</p>
 
     <h2 id="indexing">Indexing never seems to finish</h2>
     <p class="problem-statement"><strong>Indexing n / m</strong> stays in the Library header, or items keep their <em>Indexing</em> badge.</p>
@@ -301,7 +310,7 @@
     <ul>
       <li><strong>Excerpts</strong> - only the passages most relevant to your message were sent. Name the topic in the message, set an embedding model so sources are also searched by meaning, or switch the chat&rsquo;s <strong>Sources</strong> chip to <strong>Full text</strong> if they fit.</li>
       <li><strong>Cut to fit</strong>, or a source named as left out - the sources didn&rsquo;t fit the context window. Raise the chat&rsquo;s context length, attach fewer sources, or switch to <strong>Excerpts</strong>. On an OpenAI-compatible chat Loach assumes a 32k window unless you set one; set the context length to your model&rsquo;s real window if it&rsquo;s larger. A Space made before Loach 1.6 stays on <strong>Full text</strong>, as it always worked - switch it to <strong>Auto</strong> on its <strong>Settings</strong> tab to have long sources searched once they don&rsquo;t fit.</li>
-      <li><strong>No chip at all</strong> - the source isn&rsquo;t reaching the chat. Check it&rsquo;s attached to this chat or linked to its Space, and switched on (a Space&rsquo;s <strong>Sources</strong> tab). Private Chat never uses sources.</li>
+      <li><strong>No chip at all</strong> - the source isn&rsquo;t reaching the chat. Check it&rsquo;s attached to this chat or linked to its Space, and switched on (a Space&rsquo;s <strong>Sources</strong> tab). Sources linked to an <a href="../features/library.html#in-an-agent">agent</a> are used only while the chat runs as that agent, and they don&rsquo;t show as chips above the message box. Private Chat never uses sources.</li>
     </ul>
     <p>Small local models sometimes overlook long context; a larger model helps. See <a href="../features/library.html#source-modes">How sources reach the model</a>.</p>
 

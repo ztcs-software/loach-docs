@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tech stack - Loach Docs</title>
-  <meta name="description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, MCP, updates and bundle targets." />
+  <meta name="description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, agents, skills and scripts, MCP, updates and bundle targets." />
   <link rel="icon" type="image/png" href="../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/tech-stack.html" />
   <meta property="og:title" content="Tech stack - Loach Docs" />
-  <meta property="og:description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, MCP, updates and bundle targets." />
+  <meta property="og:description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, agents, skills and scripts, MCP, updates and bundle targets." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tech stack - Loach Docs" />
-  <meta name="twitter:description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, MCP, updates and bundle targets." />
+  <meta name="twitter:description" content="The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, agents, skills and scripts, MCP, updates and bundle targets." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -45,7 +45,7 @@
     {
       "@type": "Article",
       "headline": "Tech stack",
-      "description": "The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, MCP, updates and bundle targets.",
+      "description": "The technology stack behind Loach - desktop shell, frontend, storage, Library search, secrets, HTTP, document parsing, tools, agents, skills and scripts, MCP, updates and bundle targets.",
       "url": "https://docs.loach.dev/pages/tech-stack.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -140,7 +140,8 @@
               <li><a class="sidebar-sublink" href="features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="features/markdown.html">Markdown rendering</a></li>
@@ -177,6 +178,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="features/temporal-awareness.html">Temporal awareness</a></li>
@@ -188,12 +190,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -243,6 +247,7 @@
           <li><a class="sidebar-sublink" href="troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/app-lock.html">App lock</a></li>
@@ -282,6 +287,10 @@
         <tr><td>Built-in tools</td><td>In-process Rust: <code>exmex</code> (calculator), <code>chrono-tz</code> (time zones), <code>sha2</code>, <code>similar</code> (text diff), <code>natord</code> (natural sort), <code>unicode-segmentation</code> (grapheme counts), <code>ipnet</code></td></tr>
         <tr><td>Work in folders</td><td><code>walkdir</code> + <code>glob</code> + <code>regex</code> (no backtracking); <code>encoding_rs</code> + <code>chardetng</code> to edit non-UTF-8 files in their own encoding</td></tr>
         <tr><td>MCP</td><td>Built-in client: Streamable HTTP over <code>reqwest</code>, or a local stdio process - on Windows in a job object, on macOS / Linux in its own process group, so stopping a server stops everything it started</td></tr>
+        <tr><td>Agents and tool use</td><td>One in-process Rust agent loop shared by both providers: tool rounds, the plan checklist, <a href="features/sub-agents.html">sub-agents</a> and the trimming of old tool results</td></tr>
+        <tr><td>Agent Skills</td><td>Folders in the open <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> format, read from disk on every message - no bundled runtime</td></tr>
+        <tr><td>Scripts</td><td>The Python, bash, Node.js or PowerShell already installed on your computer, started directly with no shell in between - on Windows in a job object, on macOS / Linux in its own process group, so nothing a script starts outlives it. Code the model writes is saved to a <code>tempfile</code> folder for the run</td></tr>
+        <tr><td>Speech</td><td>The web view&rsquo;s Web Speech API: speech recognition for <a href="features/voice-dictation.html">voice dictation</a>, the system&rsquo;s own voices for <a href="features/read-aloud.html">Read aloud</a></td></tr>
         <tr><td>Hardware detection</td><td><code>sysinfo</code> (RAM, free disk) + DXGI on Windows / <code>nvidia-smi</code> or amdgpu sysfs on Linux (VRAM), for the onboarding model recommendation</td></tr>
         <tr><td>HTML preview</td><td>A sandboxed frame served from its own <code>loach-sandbox</code> scheme, with its own content security policy: offline, with no access to the app or its commands</td></tr>
         <tr><td>Updates</td><td>Tauri updater plugin with Ed25519 (minisign) signature verification</td></tr>

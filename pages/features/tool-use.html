@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tool use - Loach Docs</title>
+  <meta name="description" content="How tool calling works in a Loach chat: which tools exist and where to switch them on, tool rounds and Continue, the plan checklist, how tool results carry over, and approval cards." />
+  <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
+  <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/features/tool-use.html" />
+  <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content="Loach Docs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://docs.loach.dev/pages/features/tool-use.html" />
+  <meta property="og:title" content="Tool use - Loach Docs" />
+  <meta property="og:description" content="How tool calling works in a Loach chat: which tools exist and where to switch them on, tool rounds and Continue, the plan checklist, how tool results carry over, and approval cards." />
+  <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tool use - Loach Docs" />
+  <meta name="twitter:description" content="How tool calling works in a Loach chat: which tools exist and where to switch them on, tool rounds and Continue, the plan checklist, how tool results carry over, and approval cards." />
+  <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://docs.loach.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://docs.loach.dev/pages/features.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool use",
+          "item": "https://docs.loach.dev/pages/features/tool-use.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Tool use",
+      "description": "How tool calling works in a Loach chat: which tools exist and where to switch them on, tool rounds and Continue, the plan checklist, how tool results carry over, and approval cards.",
+      "url": "https://docs.loach.dev/pages/features/tool-use.html",
+      "image": "https://docs.loach.dev/assets/img/loach-logo.png",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://docs.loach.dev/#website"
+      },
+      "mainEntityOfPage": "https://docs.loach.dev/pages/features/tool-use.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZTCS",
+        "url": "https://github.com/ztcs-software",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://docs.loach.dev/assets/img/loach-icon.png"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="brand" href="../../index.html" aria-label="Loach Docs home">
+      <span class="brand-mark">L</span>
+      <span class="brand-name"><span class="brand-name-prefix">Loach </span>Docs</span>
+    </a>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" placeholder="Search the docs…" aria-label="Search documentation" />
+      <span class="search-shortcut">Ctrl K</span>
+      <div class="search-results" role="listbox"></div>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/ztcs-software/loach" target="_blank" rel="noopener" aria-label="View Loach on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.92 5.31.92 11.58c0 4.89 3.17 9.04 7.57 10.51.55.1.75-.24.75-.53 0-.26-.01-.95-.01-1.86-3.08.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 2.77-.37c.94 0 1.89.13 2.77.37 2.11-1.43 3.04-1.13 3.04-1.13.6 1.53.22 2.66.11 2.94.71.77 1.14 1.76 1.14 2.97 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .29.2.64.76.53 4.4-1.47 7.56-5.62 7.56-10.51C23.08 5.31 18.27.5 12 .5z"/></svg>
+      </a>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-toggle-opt" data-theme-set="light" aria-label="Light theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="theme-toggle-opt" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting started</div>
+      <a class="sidebar-link" href="../../index.html">Introduction</a>
+      <a class="sidebar-link" href="../installation.html">Installation</a>
+      <a class="sidebar-link" href="../getting-started.html">Quick start</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Core concepts</div>
+      <a class="sidebar-link" href="../concepts.html">Overview</a>
+      <a class="sidebar-link" href="../providers.html">Providers</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <div class="sidebar-group" data-group="features">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-features"><span>Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu sidebar-submenu--categories" id="sb-features">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../features.html">All features</a></li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-chat-experience">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-chat-experience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Chat experience</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-chat-experience">
+              <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
+              <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
+              <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
+              <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
+              <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
+              <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
+              <li><a class="sidebar-sublink" href="math.html">LaTeX math</a></li>
+              <li><a class="sidebar-sublink" href="code-canvas.html">Code blocks &amp; canvas</a></li>
+              <li><a class="sidebar-sublink" href="slash-commands.html">Slash commands</a></li>
+              <li><a class="sidebar-sublink" href="context-compaction.html">Context &amp; compaction</a></li>
+              <li><a class="sidebar-sublink" href="pinned-responses.html">Pinned responses</a></li>
+              <li><a class="sidebar-sublink" href="concurrency.html">Concurrency &amp; queue</a></li>
+              <li><a class="sidebar-sublink" href="private-chat.html">Private Chat</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-organization">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Organization</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-organization">
+              <li><a class="sidebar-sublink" href="spaces.html">Spaces</a></li>
+              <li><a class="sidebar-sublink" href="memory.html">Memory</a></li>
+              <li><a class="sidebar-sublink" href="library.html">Library</a></li>
+              <li><a class="sidebar-sublink" href="snippets.html">Snippets</a></li>
+              <li><a class="sidebar-sublink" href="folders-labels.html">Chat folders &amp; labels</a></li>
+              <li><a class="sidebar-sublink" href="chat-archive.html">Chat archive</a></li>
+              <li><a class="sidebar-sublink" href="search.html">Search</a></li>
+              <li><a class="sidebar-sublink" href="import-export.html">Import and export context</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-input-output">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-input-output">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Input &amp; output</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-input-output">
+              <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
+              <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
+              <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
+              <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
+              <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-advanced">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-advanced">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Advanced</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
+              <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
+              <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
+              <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
+              <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
+              <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-security-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Security &amp; data</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-security-data">
+              <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
+              <li><a class="sidebar-sublink" href="data-management.html">Data management</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-appearance-updates">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-appearance-updates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Appearance &amp; updates</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-appearance-updates">
+              <li><a class="sidebar-sublink" href="themes.html">Themes</a></li>
+              <li><a class="sidebar-sublink" href="ota-updates.html">OTA updates</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-reference">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-reference">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Reference</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-reference">
+              <li><a class="sidebar-sublink" href="onboarding.html">Onboarding wizard</a></li>
+              <li><a class="sidebar-sublink" href="keyboard.html">Keyboard shortcuts</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <a class="sidebar-link" href="../privacy.html">Storage &amp; privacy</a>
+      <a class="sidebar-link" href="../tech-stack.html">Tech stack</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Help</div>
+      <a class="sidebar-link" href="../faq.html">FAQ</a>
+      <div class="sidebar-group" data-group="troubleshooting">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-troubleshooting"><span>Troubleshooting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu" id="sb-troubleshooting">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../troubleshooting.html">All topics</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/providers-connections.html">Providers &amp; connections</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/messages.html">Sending &amp; receiving messages</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/models-editor.html">Models editor</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/updates.html">Updates</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/data.html">Data, import &amp; export</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/appearance.html">Appearance &amp; window</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/search-palette.html">Search palette</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/platform.html">Platform</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+  <main class="content">
+    <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
+    <h1>Tool use</h1>
+    <p class="lead">Tools let the model do things mid-reply instead of guessing: calculate, work in a folder, call an MCP server, run a script, load a skill or hand a task to another agent. This page covers what they all share - how a reply with tools runs, how long it may go on, what it remembers afterwards, and when it stops to ask you.</p>
+
+    <h2 id="the-tools">The tools at a glance</h2>
+    <p>Every kind of tool has its own page. This table says where each is switched on and whether it asks before it runs.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tools</th><th>Switched on in</th><th>Asks first</th></tr></thead>
+      <tbody>
+        <tr><td><a href="built-in-tools.html">Built-in tools</a> - calculator, date &amp; time, count, hash, UUID, Base64, JSON, unit conversion, text diff, sort, IP / CIDR, PDF</td><td><strong>Settings &rarr; Tools</strong>, one switch each, all off by default</td><td>Never</td></tr>
+        <tr><td><a href="work-in-folders.html">File tools</a> - list, find, read, search, write, edit, move and delete in a chat&rsquo;s working folder</td><td><strong>Settings &rarr; Tools &rarr; Workspace files</strong>, which switches itself on when you pick a folder for a chat</td><td>Before each change, unless you allowed that tool for the chat</td></tr>
+        <tr><td><a href="run-scripts.html">Run scripts</a> - Python, bash, Node.js or PowerShell code</td><td><strong>Settings &rarr; Tools &rarr; Run scripts</strong>, off by default</td><td>Every run</td></tr>
+        <tr><td><a href="#plan">Plan checklist</a></td><td><strong>Settings &rarr; Tools &rarr; Plan checklist</strong>, on by default</td><td>Never</td></tr>
+        <tr><td><a href="sub-agents.html">Sub-agents</a> - hand a task to one of your agents</td><td><strong>Settings &rarr; Tools &rarr; Sub-agents</strong>, on by default, plus <strong>Sub-agent</strong> on the <a href="agents.html">agent</a> itself</td><td>Not for the handover; the sub-agent&rsquo;s own calls ask as usual</td></tr>
+        <tr><td><a href="skills.html">Agent Skills</a> - load a skill, read its files, run its scripts</td><td><strong>Agents &amp; Skills &rarr; Skills &rarr; Use skills</strong> and <strong>Let skills run scripts</strong>, both off by default</td><td>Every script run; loading and reading never</td></tr>
+        <tr><td><a href="mcp.html">MCP servers</a> - whatever tools your servers offer</td><td><strong>Settings &rarr; MCP</strong>, per server</td><td>Each call, unless you turned that off for the server or always allowed the tool</td></tr>
+      </tbody>
+    </table></div>
+    <p><a href="web-fetch.html">Web fetch</a> has a switch on the Tools tab too, but it isn&rsquo;t a tool the model calls: Loach fetches the links in your message before the request goes out, so it works with any model.</p>
+
+    <h3 id="settings-tools">Settings &rarr; Tools, in order</h3>
+    <p>The tab lists its switches in this order:</p>
+    <ol>
+      <li><strong>Web fetch</strong></li>
+      <li>The twelve utilities: <strong>Calculator</strong>, <strong>Date &amp; time</strong>, <strong>Count</strong>, <strong>Hash</strong>, <strong>UUID</strong>, <strong>Base64</strong>, <strong>JSON</strong>, <strong>Unit conversion</strong>, <strong>Text diff</strong>, <strong>Sort</strong>, <strong>IP / CIDR</strong> and <strong>PDF</strong></li>
+      <li><strong>Workspace files</strong>, with <strong>Use CLAUDE.md or AGENTS.md</strong> indented beneath it (see <a href="work-in-folders.html#loachfile">project instructions</a>)</li>
+      <li><strong>Run scripts</strong></li>
+      <li><strong>Plan checklist</strong></li>
+      <li><strong>Sub-agents</strong></li>
+    </ol>
+    <p>Everything is off until you turn it on, except <strong>Use CLAUDE.md or AGENTS.md</strong>, <strong>Plan checklist</strong> and <strong>Sub-agents</strong>. Those last two cost nothing while a chat has no other tools: the plan checklist is only ever offered beside other tools, and so is the sub-agent hand-off (unless the chat&rsquo;s own agent ticks a sub-agent in its tool list), which also needs an agent you have marked as one.</p>
+
+    <h2 id="models">Which models can use tools</h2>
+    <p>Tool use works the same with both <a href="../providers.html">providers</a>, Ollama and an OpenAI-compatible server. Loach doesn&rsquo;t check what a model can do: it sends the tools that are switched on to whichever model the chat uses, and the model decides when to call one.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The model has to support tool calling</strong> - many local models do, but not all. With Ollama, a model without it fails every request with an error ending in <a href="../troubleshooting/web-fetch-mcp.html#tools-unsupported">&ldquo;does not support tools&rdquo;</a>. Pick another model, or switch the tools off.</li>
+      <li><strong class="feat-name">An agent can narrow the list</strong> - a chat that runs as one of your <a href="agents.html#what-applies">agents</a> set to <strong>Only selected</strong> tools gets only the tools ticked in that agent&rsquo;s editor. It can only narrow: a tool that is off in Settings stays off.</li>
+      <li><strong class="feat-name">Only what was offered runs</strong> - a call naming a tool that isn&rsquo;t in the list for that message (one you switched off meanwhile, or a name the model made up) fails with an &ldquo;unknown tool&rdquo; error instead of running.</li>
+      <li><strong class="feat-name">Private Chat has no tools</strong> - <a href="private-chat.html#mcp-blocked">Private Chat</a> offers none of the above: no built-in tools, no MCP, no folder, no scripts, no skills, no plan and no sub-agents. Nor do Loach&rsquo;s own background requests, such as <a href="context-compaction.html">compaction</a> and <a href="memory.html">memory</a> extraction.</li>
+    </ul>
+
+    <h2 id="in-the-transcript">Tool calls in the transcript</h2>
+    <p>A reply that uses tools shows them in a collapsible block above its text. While it works the block reads <strong>&ldquo;Calling calculate tool&hellip;&rdquo;</strong> or <strong>&ldquo;Calling tools&hellip;&rdquo;</strong>, then <strong>&ldquo;Called calculate tool&rdquo;</strong> or <strong>&ldquo;Called N tools&rdquo;</strong>; it reads <strong>&ldquo;Waiting for your approval&hellip;&rdquo;</strong> while a card is waiting for you, and <strong>&ldquo;Working with <em>agent</em>&hellip;&rdquo;</strong> while a <a href="sub-agents.html#how-it-works">sub-agent</a> has the task.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">One row per call</strong> - expand the block and each call is a row with the tool&rsquo;s own name. Open a row for its <strong>Arguments</strong> and its <strong>Result</strong> (or <strong>Error</strong>, in red). File changes and scripts show the same preview their approval card had instead of raw arguments.</li>
+      <li><strong class="feat-name">What happened to it</strong> - a call you refused is tagged <strong>Denied</strong>, one whose card nobody answered <strong>No answer</strong>, and one cut short by Stop or by Loach closing <strong>Interrupted</strong>.</li>
+      <li><strong class="feat-name">Sub-agents nest</strong> - a handover reads <code>delegate</code> &rarr; <em>agent</em>, with the sub-agent&rsquo;s own calls listed inside it.</li>
+      <li><strong class="feat-name">Plan updates stay out</strong> - the model&rsquo;s plan shows as the <a href="#plan">checklist</a>, not as tool calls. Only a plan update that failed appears here, with its error.</li>
+      <li><strong class="feat-name">What is kept</strong> - the model gets at most 32&nbsp;KB of one result, with a note when it was cut so it can ask again more narrowly. The chat keeps, and the block shows, up to 32,768 characters of it.</li>
+    </ul>
+    <p>Tool definitions go out with every message, so they take room in the context window whether or not the model calls anything. The <a href="context-compaction.html#usage-bar">context usage</a> popover counts them in a <strong>Tools (N)</strong> row, and loaded skills in a <strong>Loaded skills</strong> row. With many tools on and a small window, switching off the ones you don&rsquo;t use frees real space.</p>
+
+    <h2 id="rounds">Tool rounds, pausing and Continue</h2>
+    <p>A reply with tools goes back and forth: the model asks for a tool, Loach runs it and sends the result back, and the model carries on until it answers. Each request to the model is one <em>round</em>.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">10 rounds per reply by default</strong> - enough for a real chain of steps, and short enough that a model stuck in a loop can&rsquo;t run forever.</li>
+      <li><strong class="feat-name">The last round has no tools</strong> - tools can run in every round but the last. That one goes out without them, with a note from Loach telling the model to answer with what it has: what it found or did, and what is still left.</li>
+      <li><strong class="feat-name">An agent sets its own limit</strong> - a chat that runs as one of your <a href="agents.html#create">agents</a> uses that agent&rsquo;s <strong>Max tool rounds</strong>, a whole number from 1 to 50 (at 1 there is no round left for tools). Chats without an agent, and the built-in agents, use 10. There is no other setting for it.</li>
+      <li><strong class="feat-name">Sub-agents share the count</strong> - the rounds a <a href="sub-agents.html#limits">sub-agent</a> takes come out of the same reply&rsquo;s limit.</li>
+    </ul>
+
+    <h3 id="continue">When a reply runs out of rounds</h3>
+    <p>A reply that uses up its rounds <strong>pauses</strong> rather than failing. It ends like any other reply and keeps everything: its text, its tool calls and their results. Under the text it says <em>Paused at this chat&rsquo;s limit of tool rounds - press Continue to let it carry on (an agent can raise the limit)</em>, and a <strong>Continue</strong> button appears below it.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Continue</strong> - sends <em>Continue where you left off.</em> as your next message. The paused reply&rsquo;s tool calls and results <a href="#carry-over">go back with it</a>, so the model picks up where it stopped instead of starting over, with a fresh set of rounds. Typing your own follow-up does the same.</li>
+      <li><strong class="feat-name">Where the button shows</strong> - on the paused reply while it is the last message in the chat and nothing is running there. It is still there after you restart Loach.</li>
+      <li><strong class="feat-name">Not always unfinished</strong> - Loach can&rsquo;t tell a model that happened to finish in its last round from one that was cut short, so any reply that answers in its final round is marked paused. If the answer is complete, there is nothing to continue.</li>
+      <li><strong class="feat-name">Pausing again on the same step</strong> - the model is probably stuck rather than short of rounds. See <a href="../troubleshooting/web-fetch-mcp.html#tool-turn-limit">the troubleshooting entry</a>.</li>
+    </ul>
+    <p>For work that regularly needs more than 10 rounds, make an agent with a higher <strong>Max tool rounds</strong> and run the chat as it.</p>
+
+    <h2 id="plan">The plan checklist</h2>
+    <p>For a task of several steps, the model can write its steps down and tick them off as it goes. Loach shows that plan as a card pinned <strong>above the message box</strong>, so you can see where the task stands, and a small local model is less likely to lose its thread across many rounds. It is on by default; the switch is <strong>Settings &rarr; Tools &rarr; Plan checklist</strong>.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">What the card shows</strong> - <strong>Plan</strong> with a count such as <em>2 of 5 done</em>, then the steps in order: an empty circle for a step still to do, a dot for the one in progress (it pulses while the reply runs), a check mark and struck-through text for a finished one. A plan holds up to 20 steps, and a long list scrolls.</li>
+      <li><strong class="feat-name">Hide or close it</strong> - the arrow folds the card down to its header; the <strong>&times;</strong> closes it. A closed plan stays closed until the model changes it.</li>
+      <li><strong class="feat-name">It follows the task</strong> - the card updates live, is saved with the reply, and is back after a restart or a <strong>Continue</strong>. It goes away once every step is done and the reply has ended, and an old plan disappears a few messages after the reply that made it.</li>
+      <li><strong class="feat-name">The model decides</strong> - it is told to keep a plan for work that takes several steps or tool calls and to skip it for a quick request, so most replies have none.</li>
+      <li><strong class="feat-name">Only beside other tools</strong> - a chat with no other tool on doesn&rsquo;t get it, so it never sends tool definitions to a model that can&rsquo;t take any. A chat running as an agent with <strong>Only selected</strong> tools gets it only when <code>update_plan</code> is ticked there. Sub-agents and Private Chat never get it.</li>
+    </ul>
+
+    <h2 id="carry-over">Tool results carry over</h2>
+    <p>A reply&rsquo;s tool calls and their results go back to the model with your later messages. A follow-up question can build on what a tool returned instead of running the same tool again or guessing, and <strong>Continue</strong> can resume a paused task.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The four latest replies that used tools</strong> - those send their calls back; older ones send only their text.</li>
+      <li><strong class="feat-name">The newest nearly whole</strong> - the most recent of the four sends up to 8,000 characters of each result, the other three 600 characters each. A cut result ends with a note saying how much was left out.</li>
+      <li><strong class="feat-name">Capped per reply</strong> - at most the last 24 calls of one reply go back, and long text inside a call&rsquo;s arguments (a whole file passed to <code>write_file</code>, say) is cut at 400 characters.</li>
+      <li><strong class="feat-name">The model&rsquo;s own calls only</strong> - its plan updates included. A sub-agent&rsquo;s own calls don&rsquo;t go back: only the handover and the answer it returned.</li>
+      <li><strong class="feat-name">Compacted messages stay out</strong> - once a stretch of the chat is <a href="context-compaction.html">compacted</a>, its tool results leave with it.</li>
+    </ul>
+    <p>These results count towards the <a href="context-compaction.html#usage-bar">context bar</a>. They are part of the conversation like any message: with a cloud provider they are sent to it, and sent again with later messages.</p>
+
+    <h2 id="trimming">Staying inside the context window</h2>
+    <p>Every round sends the whole conversation again, tool results included, so a long task grows with each one. Before each round Loach estimates the size of the request and compares it with the chat&rsquo;s context length, less room for the reply (<strong>Max Tokens</strong>, at most half the window; a quarter of it when unset) and for the tool definitions. It is an estimate from the length of the text, not an exact token count.</p>
+    <p>When the request doesn&rsquo;t fit, Loach makes room from the <strong>oldest tool results first</strong> and stops the moment it fits:</p>
+    <ol>
+      <li><strong>Shorten</strong> - an old result longer than about 1,700 characters keeps its first 1,500, followed by a note telling the model how much is missing and that it can call the tool again.</li>
+      <li><strong>Drop</strong> - if that isn&rsquo;t enough, old results are replaced, again oldest first, by a one-line note saying an earlier result was dropped to stay inside the context window.</li>
+    </ol>
+    <p>Some things are <strong>never touched</strong>: your instructions and the rest of the system prompt, anything you wrote, anything the model wrote, and the results of the round that just ran - the ones the model is about to read. If the request still doesn&rsquo;t fit without them, it goes out as it is and the provider&rsquo;s own limit applies: the reply may be cut off with a note that the context window is full. <a href="context-compaction.html#compact">Compacting</a> the chat or raising the context length is the way out then.</p>
+
+    <h3 id="context-length">Which context length counts</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Ollama</strong> - the chat&rsquo;s <strong>Context Length</strong>: its own setting, else its Space&rsquo;s, else the model&rsquo;s, else the <a href="parameters.html#default-context-length">default context length</a> from Settings. This is the window the model really runs with.</li>
+      <li><strong class="feat-name">OpenAI-compatible servers</strong> - Loach can&rsquo;t read the window such a server uses, so it <strong>assumes 32K</strong> (32,768 tokens) unless you set <strong>Context Length</strong> in the chat&rsquo;s <a href="parameters.html">Parameters</a>. The server ignores the value; Loach uses it for the context bar, for fitting <a href="library.html">Library</a> sources, and for this trimming.</li>
+    </ul>
+    <div class="callout tip">
+      <div class="callout-body">
+        <div class="callout-title">Set Context Length on an OpenAI-compatible chat</div>
+        <p>If your model&rsquo;s real window is larger than 32K, Loach starts shortening tool results long before it has to. Set the chat&rsquo;s <strong>Context Length</strong> to the model&rsquo;s real window and long tool tasks keep more of their results. If the window is smaller than 32K, set it too, so Loach trims in time instead of letting the server cut the conversation. See <a href="../providers.html#openai-context">Providers &rarr; Context window</a>.</p>
+      </div>
+    </div>
+
+    <h2 id="approvals">Approvals</h2>
+    <p>Some calls change things outside the chat, so they stop and ask first. The reply waits while an approval card sits above the tool-call block.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">MCP tool calls</strong> - each one asks, unless you turned off <strong>Ask before each tool call</strong> for that server or always allowed the tool. See <a href="mcp.html#approvals">MCP &rarr; Approvals</a>.</li>
+      <li><strong class="feat-name">File changes</strong> - <code>write_file</code>, <code>edit_file</code>, <code>move_file</code> and <code>delete_file</code> ask, unless you allowed that tool for the chat. See <a href="work-in-folders.html#approvals">Work in folders &rarr; Approving changes</a>.</li>
+      <li><strong class="feat-name">Scripts</strong> - every run of a <a href="run-scripts.html#approval">script</a> or a <a href="skills.html#scripts">skill&rsquo;s script</a> asks, with no way to switch that off.</li>
+    </ul>
+    <p>Everything else runs without asking: the utility tools, the file tools that only read, the plan checklist, loading a skill or reading its files, and handing a task to a sub-agent.</p>
+
+    <h3 id="approval-card">The approval card</h3>
+    <p>The card is amber, or red for a deletion, and asks a plain question with the details beneath it:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">An MCP tool</strong> - <em>Allow <strong>server</strong> to run <code>tool</code>?</em>, with the arguments as JSON.</li>
+      <li><strong class="feat-name">A file change</strong> - <em>Allow the model to write <code>path</code>?</em> (or edit, move, delete), with the new contents, a diff, the move or a deletion warning.</li>
+      <li><strong class="feat-name">A script</strong> - <em>Allow the model to run <code>python</code> code?</em> or <em>&hellip; to run <code>scripts/build.py</code>?</em>, with the code, the exact command and where it runs.</li>
+      <li><strong class="feat-name">A sub-agent&rsquo;s call</strong> - the same cards, naming the agent: <em>Allow the <strong>agent</strong> agent to &hellip;?</em>, or for an MCP tool <em>Allow <strong>server</strong> to run <code>tool</code> for the <strong>agent</strong> agent?</em></li>
+    </ul>
+    <p>The answers:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Allow once</strong> - run this call.</li>
+      <li><strong class="feat-name">Always allow <em>tool</em></strong> (MCP tools) - run it, and stop asking for that tool on that server. The choice is saved with the server until you clear it there.</li>
+      <li><strong class="feat-name">Allow <em>tool</em> for this chat</strong> (file tools) - run it, and stop asking for that tool in this chat. It is kept in memory only and ends when you quit Loach or change the chat&rsquo;s folder; see <a href="work-in-folders.html#allow-for-this-chat">how far it reaches</a>.</li>
+      <li><strong class="feat-name">Deny</strong> - the call isn&rsquo;t run; the model is told you declined and carries on without it.</li>
+    </ul>
+    <p>A script&rsquo;s card has only <strong>Allow once</strong> and <strong>Deny</strong>. A card left unanswered for 10 minutes counts as not run and the call is tagged <strong>No answer</strong>; <strong>Stop</strong> cancels the reply. Until you answer, replies in other chats <a href="concurrency.html#tool-approvals">wait in the queue</a>, and time spent on a card is left out of the reply&rsquo;s tokens-per-second figure. If a reply seems stuck, see <a href="../troubleshooting/web-fetch-mcp.html#approval-waiting">&ldquo;Waiting for your approval&hellip;&rdquo;</a>.</p>
+
+    <h3 id="hidden-characters">Hidden characters are shown</h3>
+    <p>Text can carry characters that display as nothing or reorder what is around them: zero-width spaces and joiners, text-direction marks, control characters and the like. On every approval card, and in the tool-call block afterwards, each one is drawn as a small amber tag such as <code>U+202E</code>, so what you approve reads the way it will be written or run. That covers MCP arguments, file paths and contents, diff lines, both ends of a move, and a script&rsquo;s code, command line and input.</p>
+
+    <h3 id="always-asks">What always asks</h3>
+    <p>A standing answer never covers these; each call gets its own card:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Scripts</strong> - a standing yes would cover any script with any arguments, so there is none.</li>
+      <li><strong class="feat-name">Anything git runs</strong> - a change inside a <code>.git</code>, <code>.husky</code> or <code>.githooks</code> folder, to a <code>.pre-commit-config.yaml</code> or a lefthook configuration, in the folder the repository names as its hooks path, or in a folder laid out as a bare repository. A hook or setting there runs commands the next time you use git.</li>
+      <li><strong class="feat-name">Instruction files</strong> - <code>LOACHFILE.md</code> at the root of the working folder, and a <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.local.md</code> or <code>AGENTS.override.md</code> anywhere in it. The model would otherwise be rewriting its own instructions.</li>
+      <li><strong class="feat-name">Skills folders</strong> - anything inside Loach&rsquo;s skills folder or the shared <code>~/.agents/skills</code>, since a new <a href="skills.html">skill</a> there would be offered to every chat.</li>
+    </ul>
+    <p>Always-allow answers also don&rsquo;t travel in a backup to a machine where you haven&rsquo;t approved that server: see <a href="mcp.html#backups">MCP &rarr; Backups</a>.</p>
+    <div class="page-nav">
+      <a href="temporal-awareness.html">
+        <span class="label">Previous</span>
+        <span class="title">&larr; Temporal awareness</span>
+      </a>
+      <a href="mcp.html" class="next">
+        <span class="label">Next</span>
+        <span class="title">MCP support &rarr;</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; <span class="footer-year"></span> <a href="https://github.com/ztcs-software" target="_blank" rel="noopener">ZTCS</a><br>Loach Docs <span class="footer-version"></span></p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/search.js"></script>
+</body>
+</html>

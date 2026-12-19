@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -275,8 +280,8 @@
     <p>Messages go to the Ollama server set in <strong>Settings &rarr; Providers</strong>. When that&rsquo;s this machine, the empty chat reads <em>Only local Ollama models can be used here.</em> When it&rsquo;s another machine, it says so: <em>Only Ollama models can be used here, and messages go to the Ollama server at</em> followed by its address.</p>
 
     <h2 id="mcp-blocked">No tools</h2>
-    <p>The model inside Private Chat gets no tools at all. Servers configured in <strong>Settings &rarr; MCP</strong> are not exposed: a tool call could side-channel the conversation out to a third party - that defeats the point. The <a href="built-in-tools.html">built-in tools</a> are left out too, even those you have switched on, because the overlay has nowhere to show a tool call, its result or a file one makes. And a Private Chat never gets a folder, so the file tools from <a href="work-in-folders.html">Work in folders</a> can&rsquo;t read or write files on disk. For anything that needs a tool, an MCP server or a folder, use a regular chat. See <a href="mcp.html">MCP support</a>.</p>
-    <p>Two other features that would send your words elsewhere stay out too: links in your message aren&rsquo;t fetched by <a href="web-fetch.html">web fetch</a>, and there is no <a href="voice-dictation.html">voice dictation</a> button, because dictation can send audio to an online speech service.</p>
+    <p>The model inside Private Chat gets no tools at all. Servers configured in <strong>Settings &rarr; MCP</strong> are not exposed: a tool call could side-channel the conversation out to a third party - that defeats the point. The <a href="built-in-tools.html">built-in tools</a> are left out too, even those you have switched on, because the overlay has nowhere to show a tool call, its result or a file one makes. And a Private Chat never gets a folder, so the file tools from <a href="work-in-folders.html">Work in folders</a> can&rsquo;t read or write files on disk. The same goes for everything built on tools: <a href="run-scripts.html">Run scripts</a>, <a href="skills.html">Agent Skills</a>, <a href="sub-agents.html">sub-agents</a> and the <a href="tool-use.html#plan">plan checklist</a> are never offered here. For anything that needs a tool, an MCP server or a folder, use a regular chat. See <a href="tool-use.html">Tool use</a>.</p>
+    <p>Two other features that would send your words elsewhere stay out too: links in your message aren&rsquo;t fetched by <a href="web-fetch.html">web fetch</a>, and there is no <a href="voice-dictation.html">voice dictation</a> button, because dictation can send audio to an online speech service. Messages here have no <code>&hellip;</code> menu either, so there is no <a href="read-aloud.html">Read aloud</a>, <strong>Share</strong> or <strong>Save to Library</strong>, and opening Private Chat stops a reply that was being read aloud in a regular chat.</p>
     <p>Code blocks in replies keep <strong>Copy</strong> and <strong>Export</strong>, but there is no <a href="code-canvas.html">code canvas</a>: <strong>Open</strong> and <strong>Preview</strong> aren&rsquo;t offered, because the canvas belongs to the main window and would outlive the overlay.</p>
 
     <h2 id="opening-and-closing">Opening and closing</h2>
@@ -287,18 +292,19 @@
     <p>Attach files with the <strong>+</strong> button in the composer. The same 20 MB per-file cap and handling apply as in a regular chat (see <a href="attachments.html">Attachments</a>): text is added to your message, and images go to the model, sized by the app-wide <a href="attachments.html#image-scaling">Image scaling</a> setting in <strong>Settings &rarr; Features</strong> - Private Chat has no setting of its own. The <strong>+</strong> button only attaches files: <a href="library.html">Library</a> sources can&rsquo;t be added here. Dropping files onto the overlay isn&rsquo;t supported - the cursor shows the drop won&rsquo;t be accepted - and a dropped file never lands in the regular chat behind it.</p>
 
     <h2 id="shaping-layers">Shaping layers</h2>
-    <p>Private Chat reuses the same prompt-shaping layers as a regular chat - just with a few deliberate omissions. Set them in the parameters panel (the sliders icon in the header); the active persona and tone show as chips above the composer, where you can remove them:</p>
+    <p>Private Chat shapes the prompt with a persona, a tone and your own instructions - a smaller set than a regular chat has. <a href="agents.html">Agents</a> can&rsquo;t be picked here: there is no <strong>Agent</strong> menu, <code>@</code> list or <code>/agent</code>. Set the layers in the parameters panel (the sliders icon in the header); the active persona and tone show as chips above the composer, where you can remove them:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Persona</strong> - any of the <a href="personas.html">personas</a>.</li>
+      <li><strong class="feat-name">Persona</strong> - <strong>None</strong>, or one of five roles: Code Reviewer, Writing Editor, Brainstorm Partner, Explain Like I&rsquo;m 5 and Translator. They are the roles regular chats offer as <a href="agents.html#built-in">built-in agents</a>; here they only add their instructions. Agents you made yourself aren&rsquo;t listed.</li>
       <li><strong class="feat-name">Tone</strong> - pick any tone, or leave it unset to fall back to the default tone from <strong>Settings &rarr; General</strong>.</li>
       <li><strong class="feat-name">Per-chat instructions</strong> - a free-form textarea, layered <em>persona &rarr; instructions &rarr; tone</em>.</li>
       <li><strong class="feat-name">No Custom instructions or Space context</strong> - your global <a href="custom-instructions.html">Custom instructions</a> aren&rsquo;t applied, and Private Chat is never attached to a <a href="spaces.html">Space</a>, so a Space&rsquo;s instructions, files and memory don&rsquo;t apply.</li>
       <li><strong class="feat-name">No <code>{{USER_NAME}}</code> substitution</strong> and <strong>no temporal preamble</strong> - those belong to persistent chats.</li>
     </ul>
-    <p>Slash commands aren&rsquo;t available in the Private Chat composer.</p>
+    <p>Slash commands aren&rsquo;t available in the Private Chat composer, and neither are the <code>#</code> Library list and the <code>@</code> agent list: all three are just text here.</p>
 
     <h2 id="parameters">Parameters panel</h2>
-    <p>A trimmed-down version of the regular <a href="parameters.html">parameters panel</a>: <strong>Thinking</strong> (for models that support it), <strong>Context Length</strong>, <strong>Low VRAM</strong> and a reset button, with no Advanced view. A note at the top says whether you are on the app defaults, the model&rsquo;s Modelfile defaults or your own changes. The request carries exactly what the panel shows - app defaults, then your global Thinking default and the model&rsquo;s Modelfile defaults, then your changes, with the global <a href="low-vram.html">Low VRAM</a> setting pinning that switch on. The panel closes and wipes along with the rest of the overlay - nothing about it survives the close.</p>
+    <p>A trimmed-down version of the regular <a href="parameters.html">parameters panel</a>: <strong>Thinking</strong> (for models that support it), <strong>Context Length</strong> and a reset button, with no Advanced view. A note at the top says whether you are on the app defaults, the model&rsquo;s Modelfile defaults or your own changes. The request carries exactly what the panel shows - app defaults, then your global Thinking default and the model&rsquo;s Modelfile defaults, then your changes. Context Length starts at the <a href="parameters.html#default-context-length">Default context length</a> from <strong>Settings &rarr; Features</strong>, or the most the model takes if that is less, unless the model&rsquo;s Modelfile sets its own. The panel closes and wipes along with the rest of the overlay - nothing about it survives the close.</p>
+    <p>A reply that runs into a limit says so, as in a regular chat: it ends with an italic <em>&#9888; Cut off at the Max Tokens limit</em> or <em>&#9888; Cut off: the context window is full</em> line. For the second, raise <strong>Context Length</strong> in this panel.</p>
 
     <div class="callout note">
       <div class="callout-body">

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Spaces - Loach Docs</title>
-  <meta name="description" content="A Space bundles instructions, reference sources, a memory and a default model around a project. Every chat created inside a Space inherits that context." />
+  <meta name="description" content="A Space bundles instructions, reference sources, a memory, a default model and a default agent around a project. Every chat in a Space inherits that context." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/spaces.html" />
   <meta property="og:title" content="Spaces - Loach Docs" />
-  <meta property="og:description" content="A Space bundles instructions, reference sources, a memory and a default model around a project. Every chat created inside a Space inherits that context." />
+  <meta property="og:description" content="A Space bundles instructions, reference sources, a memory, a default model and a default agent around a project. Every chat in a Space inherits that context." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spaces - Loach Docs" />
-  <meta name="twitter:description" content="A Space bundles instructions, reference sources, a memory and a default model around a project. Every chat created inside a Space inherits that context." />
+  <meta name="twitter:description" content="A Space bundles instructions, reference sources, a memory, a default model and a default agent around a project. Every chat in a Space inherits that context." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Spaces",
-      "description": "A Space bundles instructions, reference sources, a memory and a default model around a project. Every chat created inside a Space inherits that context.",
+      "description": "A Space bundles instructions, reference sources, a memory, a default model and a default agent around a project. Every chat in a Space inherits that context.",
       "url": "https://docs.loach.dev/pages/features/spaces.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,7 +270,7 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Spaces</h1>
-    <p class="lead">A <strong>Space</strong> is a long-lived workspace built around a project: a codebase, a research question, an ongoing piece of writing. It bundles instructions, reference sources, a memory and a default model. Every chat in a Space - started there or moved in later - inherits that context automatically.</p>
+    <p class="lead">A <strong>Space</strong> is a long-lived workspace built around a project: a codebase, a research question, an ongoing piece of writing. It bundles instructions, reference sources, a memory, a default model and a default agent. Every chat in a Space - started there or moved in later - inherits that context automatically.</p>
 
     <h2 id="what-a-space-holds">What a Space holds</h2>
     <ul class="feature-list">
@@ -273,32 +278,34 @@
       <li><strong class="feat-name">Reference sources</strong> - files uploaded to the Space, plus texts, files, links and datasets linked from your <a href="library.html">Library</a>. Every chat in the Space can use them: the model gets their full text or the most relevant excerpts, and images go along with each message so vision-capable models can see them. See <a href="#sources">Reference sources</a> below.</li>
       <li><strong class="feat-name">Memory</strong> - facts about you that Loach learns from the Space&rsquo;s chats. See <a href="memory.html">Memory</a>.</li>
       <li><strong class="feat-name">Default model</strong> - the provider and model new chats in the Space start with, so a &ldquo;code review&rdquo; Space can always start in a different model than a &ldquo;writing&rdquo; Space.</li>
+      <li><strong class="feat-name">Default agent</strong> - optionally, the <a href="agents.html">agent</a> new chats in the Space start as, so they open with its instructions, tools and tone, and its model if it has one.</li>
     </ul>
 
     <h2 id="lifecycle">Creating and editing</h2>
     <p>Open the <strong>Spaces</strong> tab in the sidebar and click <strong>New Space</strong>. Give it a <strong>Name</strong> (up to 60 characters) and an optional <strong>Description</strong>, then <strong>Create</strong> - Loach opens the new Space. <kbd>Enter</kbd> in the name creates it, and so does <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in the description; closing the dialog with something typed asks before discarding it.</p>
-    <p>The Spaces page shows every Space as a tile, most recently updated first, with its chat count, a <strong>New chat</strong> button and a <code>&hellip;</code> menu (<strong>Open</strong>, <strong>New chat</strong>, <strong>Delete</strong>). A <strong>Search Spaces</strong> box above the tiles filters them by name or description.</p>
-    <p>A Space&rsquo;s page shows its description, a row of chips summing it up (chats, sources, <em>Instructions on</em>, memories, model) and a composer: every message sent from it starts a new chat in the Space, even if one of the Space&rsquo;s chats was open before. Below it are five tabs, and each Space remembers the one you left it on until you quit Loach, so coming back from one of its chats lands you there again:</p>
+    <p>The Spaces page shows every Space as a tile, most recently updated first, with its chat count, a <strong>New chat</strong> button and a <code>&hellip;</code> menu (<strong>Open</strong>, <strong>New chat</strong>, <strong>Delete</strong>). A count above the tiles says how many Spaces you have. The page has no search box of its own: press <kbd>Ctrl</kbd> + <kbd>K</kbd> and add <code>in:spaces</code> to find a Space by name or description - see <a href="search.html#scoping">Search</a>.</p>
+    <p>A Space&rsquo;s page opens under a <strong>Spaces &rsaquo; name</strong> breadcrumb that leads back to the list. It shows the Space&rsquo;s description, a row of chips summing it up (chats, sources, <em>Instructions on</em>, memories, model) and a composer: every message sent from it starts a new chat in the Space, even if one of the Space&rsquo;s chats was open before. When the Space has a default agent, the composer shows its chip; pick another agent, or <strong>No agent</strong>, from <strong>+ &rarr; Agent</strong> to start that one chat differently. Below it are five tabs, and each Space remembers the one you left it on until you quit Loach, so coming back from one of its chats lands you there again:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Chats</strong> - the Space&rsquo;s chats, grouped by <em>Today</em>, <em>Yesterday</em>, <em>This week</em> and <em>Older</em>. Archived chats aren&rsquo;t listed. Each row&rsquo;s <code>&hellip;</code> menu (or a right-click) offers <em>Pin this chat</em> / <em>Unpin</em>, <em>Label</em>, <em>Move to Space</em>, <em>Rename</em>, <em>Move to archive</em> and <em>Delete</em>.</li>
+      <li><strong class="feat-name">Chats</strong> - the Space&rsquo;s chats, grouped by <em>Today</em>, <em>Yesterday</em>, <em>This week</em> and <em>Older</em>. Archived chats aren&rsquo;t listed. Each row&rsquo;s <code>&hellip;</code> menu (or a right-click) offers <em>Pin this chat</em> / <em>Unpin</em>, <em>Label</em>, <em>Move to Space</em>, <em>Rename</em>, <em>Move to archive</em> and <em>Delete</em> - the sidebar&rsquo;s menu without <em>Move to folder</em>.</li>
       <li><strong class="feat-name">Instructions</strong> - the Space&rsquo;s system prompt. As the hint under it says - <em>Saves when you click away</em> - it&rsquo;s saved when you click away from the field, and also when you leave the page some other way, such as a keyboard shortcut or the app lock.</li>
       <li><strong class="feat-name">Sources</strong> - the Space&rsquo;s uploads and Library sources. See <a href="#sources">Reference sources</a> below.</li>
       <li><strong class="feat-name">Memory</strong> - the Space&rsquo;s <a href="memory.html#editor">memory editor</a>, under a line saying whether auto-save is on, with a <strong>Change in Settings</strong> link.</li>
-      <li><strong class="feat-name">Settings</strong> - the Space&rsquo;s default model, memory switch, source mode and image scaling. See <a href="#settings">The Settings tab</a> below.</li>
+      <li><strong class="feat-name">Settings</strong> - the Space&rsquo;s default model, default agent, memory switch, source mode and image scaling. See <a href="#settings">The Settings tab</a> below.</li>
     </ul>
     <p>Rename the Space or change its description from the <code>&hellip;</code> menu next to its title &rarr; <strong>Edit details</strong>, which opens the <strong>Edit Space</strong> dialog; closing it with unsaved edits asks first. Changes to instructions, sources, memory and settings reach every chat in the Space with its next message.</p>
-    <p>Besides the composer on the Space&rsquo;s page and the <strong>New chat</strong> button on its tile, you can type <code>/space &lt;name&gt;</code> to make a Space active, then <code>/new</code> to start a chat in it. On a Space&rsquo;s page, <code>/new</code> starts the chat in that Space and opens it; commands that act on a chat, such as <code>/clear</code> or <code>/model</code>, need one of the Space&rsquo;s chats open.</p>
+    <p>Besides the composer on the Space&rsquo;s page and the <strong>New chat</strong> button on its tile, you can type <code>/space &lt;name&gt;</code> anywhere to open a Space&rsquo;s page, then <code>/new</code> to start a chat in it. On a Space&rsquo;s page, <code>/new</code> starts the chat in that Space and opens it, and so does <code>/new</code> typed in the chat you have just started from that page; commands that act on a chat, such as <code>/clear</code>, <code>/model</code> or <code>/agent</code>, need one of the Space&rsquo;s chats open. See <a href="slash-commands.html">Slash commands</a>.</p>
 
     <h3 id="settings">The Settings tab</h3>
     <ul class="feature-list">
       <li><strong class="feat-name">Default model</strong> - the model new chats in the Space start with. Pick <strong>Default model</strong> at the top of the list to use your <a href="default-model.html">default model</a> from <strong>Settings &rarr; General</strong>. Switching model inside a chat still wins.</li>
+      <li><strong class="feat-name">Default agent</strong> - the <a href="agents.html">agent</a> new chats in the Space start as: a built-in one or one of yours, or <strong>No agent</strong>. The chat gets the agent&rsquo;s instructions, tools and tool-round limit, and its model if it has one - which wins over the Space&rsquo;s default model above. Chats already in the Space, and chats moved in later, keep the agent they have, and any chat can still <a href="agents.html#pick">pick another agent</a>, or none. Deleting the agent sets the Space back to <strong>No agent</strong>. See <a href="agents.html#what-applies">what an agent sets and what wins</a>.</li>
       <li><strong class="feat-name">Memory</strong> - whether new facts from the Space&rsquo;s chats are saved. See <a href="#memory">Space memory</a>.</li>
       <li><strong class="feat-name">How sources reach the model</strong> - <strong>Auto</strong>, <strong>Full text</strong> or <strong>Excerpts</strong>. See <a href="#source-mode">below</a>.</li>
       <li><strong class="feat-name">Image scaling</strong> - <strong>Default</strong>, <strong>Scale down</strong> or <strong>Original</strong>: how images are scaled down before they reach the model in the Space&rsquo;s chats - attached ones, the Space&rsquo;s own and its Library images. On <strong>Default</strong>, images follow the app&rsquo;s setting and Library images the Library&rsquo;s; a chat can still set its own. See <a href="attachments.html#image-scaling">Image scaling</a>.</li>
     </ul>
 
     <h3 id="moving-chats">Moving chats in and out</h3>
-    <p>A chat can join a Space after it started: pick <strong>Move to Space</strong> in its <code>&hellip;</code> menu - in the sidebar, the chat header or a Space&rsquo;s <strong>Chats</strong> tab - and choose a Space (the current one has a check mark). <strong>Remove from Space</strong>, at the bottom of the same submenu, takes it out. From its next message the chat uses its new Space&rsquo;s instructions, sources and memory, or no Space&rsquo;s once it&rsquo;s out. Its messages and model stay as they are, and it keeps its place in the sidebar.</p>
+    <p>A chat can join a Space after it started: pick <strong>Move to Space</strong> in its <code>&hellip;</code> menu - in the sidebar, the chat header or a Space&rsquo;s <strong>Chats</strong> tab - and choose a Space (the current one has a check mark). <strong>Remove from Space</strong>, at the bottom of the same submenu, takes it out. From its next message the chat uses its new Space&rsquo;s instructions, sources and memory, or no Space&rsquo;s once it&rsquo;s out. Its messages, model and agent stay as they are, and it keeps its place in the sidebar.</p>
 
     <h3 id="deleting">Deleting a Space</h3>
     <p>Pick <strong>Delete Space</strong> from the <code>&hellip;</code> menu next to its title (or <strong>Delete</strong> in its tile&rsquo;s menu on the Spaces page). The Space&rsquo;s instructions, memories and uploaded files are deleted for good. Library sources stay in your Library, and its chats are kept: they leave the Space and carry on as regular chats.</p>
@@ -336,7 +343,7 @@
 
     <h2 id="memory">Space memory</h2>
     <p>Each Space has its own memory, on by default for a new Space. After every finished reply in the Space, Loach asks the chat&rsquo;s model to pick out lasting facts about you, saves them, and adds them to the system prompt of every chat in the Space as a <code>--- Space memory ---</code> list. A toast with an <strong>Undo</strong> button announces every change.</p>
-    <p>Turn memory off with the <strong>Memory</strong> switch on the Space&rsquo;s <strong>Settings</strong> tab: Loach stops saving new facts, but the ones already saved are still sent until you delete them. The <strong>Memory</strong> tab says which way it&rsquo;s set. How capture, updates, limits and <a href="memory.html#remember"><code>/remember</code></a> work - and how Space memory combines with global memories - is covered on the <a href="memory.html">Memory</a> page.</p>
+    <p>Turn memory off with the <strong>Memory</strong> switch on the Space&rsquo;s <strong>Settings</strong> tab: Loach stops saving new facts, but the ones already saved are still sent until you delete them. The <strong>Memory</strong> tab says which way it&rsquo;s set. A chat whose <a href="memory.html#agents">agent has memory switched off</a> stays out of it altogether: it gets no memory list, and nothing is learned from it. How capture, updates, limits and <a href="memory.html#remember"><code>/remember</code></a> work - and how Space memory combines with global memories - is covered on the <a href="memory.html">Memory</a> page.</p>
 
     <div class="callout tip">
       <div class="callout-body">

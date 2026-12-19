@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agents, skills & scripts - Troubleshooting - Loach Docs</title>
+  <meta name="description" content="Troubleshoot Loach agents, sub-agents, Agent Skills and scripts: a model that never delegates, agent settings that do not apply, imported agents, scripts that fail to start and skills the model ignores." />
+  <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
+  <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/troubleshooting/agents-skills.html" />
+  <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content="Loach Docs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/agents-skills.html" />
+  <meta property="og:title" content="Agents, skills &amp; scripts - Troubleshooting - Loach Docs" />
+  <meta property="og:description" content="Troubleshoot Loach agents, sub-agents, Agent Skills and scripts: a model that never delegates, agent settings that do not apply, imported agents, scripts that fail to start and skills the model ignores." />
+  <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agents, skills &amp; scripts - Troubleshooting - Loach Docs" />
+  <meta name="twitter:description" content="Troubleshoot Loach agents, sub-agents, Agent Skills and scripts: a model that never delegates, agent settings that do not apply, imported agents, scripts that fail to start and skills the model ignores." />
+  <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://docs.loach.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Troubleshooting",
+          "item": "https://docs.loach.dev/pages/troubleshooting.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agents, skills & scripts - Troubleshooting",
+          "item": "https://docs.loach.dev/pages/troubleshooting/agents-skills.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Agents, skills & scripts - Troubleshooting",
+      "description": "Troubleshoot Loach agents, sub-agents, Agent Skills and scripts: a model that never delegates, agent settings that do not apply, imported agents, scripts that fail to start and skills the model ignores.",
+      "url": "https://docs.loach.dev/pages/troubleshooting/agents-skills.html",
+      "image": "https://docs.loach.dev/assets/img/loach-logo.png",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://docs.loach.dev/#website"
+      },
+      "mainEntityOfPage": "https://docs.loach.dev/pages/troubleshooting/agents-skills.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZTCS",
+        "url": "https://github.com/ztcs-software",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://docs.loach.dev/assets/img/loach-icon.png"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="brand" href="../../index.html" aria-label="Loach Docs home">
+      <span class="brand-mark">L</span>
+      <span class="brand-name"><span class="brand-name-prefix">Loach </span>Docs</span>
+    </a>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" placeholder="Search the docs…" aria-label="Search documentation" />
+      <span class="search-shortcut">Ctrl K</span>
+      <div class="search-results" role="listbox"></div>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/ztcs-software/loach" target="_blank" rel="noopener" aria-label="View Loach on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.92 5.31.92 11.58c0 4.89 3.17 9.04 7.57 10.51.55.1.75-.24.75-.53 0-.26-.01-.95-.01-1.86-3.08.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 2.77-.37c.94 0 1.89.13 2.77.37 2.11-1.43 3.04-1.13 3.04-1.13.6 1.53.22 2.66.11 2.94.71.77 1.14 1.76 1.14 2.97 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .29.2.64.76.53 4.4-1.47 7.56-5.62 7.56-10.51C23.08 5.31 18.27.5 12 .5z"/></svg>
+      </a>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-toggle-opt" data-theme-set="light" aria-label="Light theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="theme-toggle-opt" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting started</div>
+      <a class="sidebar-link" href="../../index.html">Introduction</a>
+      <a class="sidebar-link" href="../installation.html">Installation</a>
+      <a class="sidebar-link" href="../getting-started.html">Quick start</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Core concepts</div>
+      <a class="sidebar-link" href="../concepts.html">Overview</a>
+      <a class="sidebar-link" href="../providers.html">Providers</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <div class="sidebar-group" data-group="features">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-features"><span>Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu sidebar-submenu--categories" id="sb-features">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../features.html">All features</a></li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-chat-experience">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-chat-experience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Chat experience</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-chat-experience">
+              <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
+              <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
+              <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
+              <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
+              <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
+              <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
+              <li><a class="sidebar-sublink" href="../features/math.html">LaTeX math</a></li>
+              <li><a class="sidebar-sublink" href="../features/code-canvas.html">Code blocks &amp; canvas</a></li>
+              <li><a class="sidebar-sublink" href="../features/slash-commands.html">Slash commands</a></li>
+              <li><a class="sidebar-sublink" href="../features/context-compaction.html">Context &amp; compaction</a></li>
+              <li><a class="sidebar-sublink" href="../features/pinned-responses.html">Pinned responses</a></li>
+              <li><a class="sidebar-sublink" href="../features/concurrency.html">Concurrency &amp; queue</a></li>
+              <li><a class="sidebar-sublink" href="../features/private-chat.html">Private Chat</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-organization">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Organization</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-organization">
+              <li><a class="sidebar-sublink" href="../features/spaces.html">Spaces</a></li>
+              <li><a class="sidebar-sublink" href="../features/memory.html">Memory</a></li>
+              <li><a class="sidebar-sublink" href="../features/library.html">Library</a></li>
+              <li><a class="sidebar-sublink" href="../features/snippets.html">Snippets</a></li>
+              <li><a class="sidebar-sublink" href="../features/folders-labels.html">Chat folders &amp; labels</a></li>
+              <li><a class="sidebar-sublink" href="../features/chat-archive.html">Chat archive</a></li>
+              <li><a class="sidebar-sublink" href="../features/search.html">Search</a></li>
+              <li><a class="sidebar-sublink" href="../features/import-export.html">Import and export context</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-input-output">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-input-output">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Input &amp; output</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-input-output">
+              <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
+              <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
+              <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
+              <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
+              <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-advanced">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-advanced">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Advanced</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
+              <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
+              <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
+              <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
+              <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
+              <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-security-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Security &amp; data</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-security-data">
+              <li><a class="sidebar-sublink" href="../features/app-lock.html">App lock</a></li>
+              <li><a class="sidebar-sublink" href="../features/data-management.html">Data management</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-appearance-updates">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-appearance-updates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Appearance &amp; updates</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-appearance-updates">
+              <li><a class="sidebar-sublink" href="../features/themes.html">Themes</a></li>
+              <li><a class="sidebar-sublink" href="../features/ota-updates.html">OTA updates</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-reference">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-reference">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Reference</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-reference">
+              <li><a class="sidebar-sublink" href="../features/onboarding.html">Onboarding wizard</a></li>
+              <li><a class="sidebar-sublink" href="../features/keyboard.html">Keyboard shortcuts</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <a class="sidebar-link" href="../privacy.html">Storage &amp; privacy</a>
+      <a class="sidebar-link" href="../tech-stack.html">Tech stack</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Help</div>
+      <a class="sidebar-link" href="../faq.html">FAQ</a>
+      <div class="sidebar-group" data-group="troubleshooting">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-troubleshooting"><span>Troubleshooting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu" id="sb-troubleshooting">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../troubleshooting.html">All topics</a></li>
+          <li><a class="sidebar-sublink" href="providers-connections.html">Providers &amp; connections</a></li>
+          <li><a class="sidebar-sublink" href="messages.html">Sending &amp; receiving messages</a></li>
+          <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
+          <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
+          <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
+          <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
+          <li><a class="sidebar-sublink" href="library.html">Library</a></li>
+          <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
+          <li><a class="sidebar-sublink" href="models-editor.html">Models editor</a></li>
+          <li><a class="sidebar-sublink" href="updates.html">Updates</a></li>
+          <li><a class="sidebar-sublink" href="data.html">Data, import &amp; export</a></li>
+          <li><a class="sidebar-sublink" href="appearance.html">Appearance &amp; window</a></li>
+          <li><a class="sidebar-sublink" href="search-palette.html">Search palette</a></li>
+          <li><a class="sidebar-sublink" href="platform.html">Platform</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <p class="breadcrumb"><a href="../troubleshooting.html">&larr; All troubleshooting topics</a></p>
+    <h1>Agents, skills &amp; scripts</h1>
+    <p class="lead">Agents, sub-agents, skills and scripts each have their own switch, and several only work together. Most surprises here come down to a switch that is off, a tool that isn&rsquo;t ticked, or a program that isn&rsquo;t installed. For a reply that stops with <strong>Continue</strong>, see <a href="web-fetch-mcp.html#tool-turn-limit">the limit of tool rounds</a>.</p>
+
+    <h2 id="no-delegation">The model doesn&rsquo;t delegate, or a sub-agent can&rsquo;t do the task</h2>
+    <p class="problem-statement">The model never hands a task to a <a href="../features/sub-agents.html">sub-agent</a>, or a sub-agent answers that it couldn&rsquo;t do something.</p>
+    <p>If the model never delegates:</p>
+    <ul>
+      <li><strong>Check the three conditions.</strong> The model is only offered delegation when <strong>Settings &rarr; Tools &rarr; Sub-agents</strong> is on (it is by default), one of your agents other than the chat&rsquo;s own has <strong>Sub-agent</strong> switched on in its editor (<strong>Agents &amp; Skills &rarr; Agents</strong>), and the chat already has at least one other tool. Built-in agents can&rsquo;t be sub-agents.</li>
+      <li><strong>A chat with a tool list.</strong> If the chat runs as an agent with <strong>Only selected</strong> tools, the sub-agent also has to be ticked under <strong>Sub-agents</strong> in that agent&rsquo;s editor.</li>
+      <li><strong>Describe it.</strong> The model picks a sub-agent by its <strong>Description</strong>. Give each one a line saying what it is for.</li>
+      <li><strong>Ask for it.</strong> The model has to support tool calling, and small models can be slow to delegate by themselves; naming the agent helps (&ldquo;have the Explorer agent find where X is defined&rdquo;). Or hand the task over yourself with <a href="../features/sub-agents.html#delegate-command"><code>/delegate &lt;agent&gt; &lt;task&gt;</code></a>, which needs no other tools in the chat; when it refuses, its message names what is missing.</li>
+      <li><strong>Private Chat</strong> has no agents and no sub-agents.</li>
+    </ul>
+    <p>If a sub-agent can&rsquo;t do the task:</p>
+    <ul>
+      <li><strong>Tools.</strong> A sub-agent gets only the tools this chat has <em>and</em> its own tool list allows - never more than the chat&rsquo;s own turn offers. So if the chat runs as an agent with no file tools ticked, its sub-agents have none either, whatever their own lists say. One meant to read files needs <strong>Workspace files</strong> on in <strong>Settings &rarr; Tools</strong>, a <a href="../features/work-in-folders.html">working folder</a> on the chat, and the file tools ticked in its editor. It works in the chat&rsquo;s folder, not in the folder set on its own agent - and a folder a chat got from its agent doesn&rsquo;t switch <strong>Workspace files</strong> on by itself: while the &ldquo;Working in&rdquo; notice says <strong>tools off</strong>, nobody in the chat has file tools.</li>
+      <li><strong>Context.</strong> It sees only the task it was handed, not the conversation, so everything it needs has to be in the task.</li>
+      <li><strong>Model.</strong> It always runs on the chat&rsquo;s model, whatever model its own agent names.</li>
+      <li><strong>Rounds.</strong> Its rounds come out of the reply&rsquo;s limit, and it gets at most its own <strong>Max tool rounds</strong> of them. If its answer says it ran out of rounds, raise <strong>Max tool rounds</strong> on the chat&rsquo;s agent (and on the sub-agent), or press <strong>Continue</strong> when the reply pauses. With too few rounds left for a sub-agent to use a tool and then answer, the model is told so instead of delegating. See <a href="../features/sub-agents.html#limits">Sub-agents &rarr; Limits</a>.</li>
+    </ul>
+
+    <h2 id="agent-settings">An agent&rsquo;s model or settings don&rsquo;t apply</h2>
+    <p class="problem-statement">You changed an agent&rsquo;s model, temperature or another model setting, but a chat that uses the agent carries on as before - or a chat isn&rsquo;t on the model its agent names.</p>
+    <p>An <a href="../features/agents.html#what-applies">agent</a> reaches a chat in two ways, and they update differently:</p>
+    <ul>
+      <li><strong>Copied when you pick the agent</strong> - its model and its <strong>Model settings</strong> (<strong>Temperature</strong>, <strong>Top P</strong>, <strong>Context length</strong>, <strong>Max tokens</strong>, <strong>Thinking</strong>). Editing the agent later doesn&rsquo;t touch chats that already run as it. Pick the agent again for that chat - <strong>+ &rarr; Agent</strong>, or <code>/agent &lt;name&gt;</code> - to apply the new values.</li>
+      <li><strong>Read on every message</strong> - its instructions, tone, tool list, <strong>Max tool rounds</strong>, preloaded skills, Library sources and <strong>Memory</strong> switch. An edit to these applies from the chat&rsquo;s next message.</li>
+    </ul>
+    <p>Other things that look like an agent being ignored:</p>
+    <ul>
+      <li>After the agent is picked, its model and settings are ordinary chat settings. Changing the model in the chat header or a value in the Parameters panel replaces them, and the agent doesn&rsquo;t put them back.</li>
+      <li>An agent set to <strong>Chat&rsquo;s model</strong>, or with a setting left empty, leaves the chat&rsquo;s own value alone.</li>
+      <li>A tone you picked for the chat wins over the agent&rsquo;s tone.</li>
+      <li>An agent&rsquo;s folder goes only to a chat that has none when the agent is picked, and doesn&rsquo;t switch <strong>Workspace files</strong> on.</li>
+      <li>Switching to another agent or to <strong>No agent</strong> doesn&rsquo;t undo the model, settings or folder the chat got.</li>
+    </ul>
+
+    <h2 id="agent-tools">An agent can&rsquo;t use a tool that is ticked</h2>
+    <p class="problem-statement">A tool is ticked in the agent&rsquo;s editor, but the model says it doesn&rsquo;t have it - or the agent lost the folder, MCP tools or skills other chats have.</p>
+    <p>An agent&rsquo;s tool list only narrows what a chat would get anyway; Settings has the last word.</p>
+    <ul>
+      <li>A built-in tool that is off in <strong>Settings &rarr; Tools</strong> stays off. The editor shows such tools dimmed.</li>
+      <li>The file tools also need a <a href="../features/work-in-folders.html">working folder</a> on the chat, an MCP tool needs its server enabled in <strong>Settings &rarr; MCP</strong>, and a skill needs <strong>Use skills</strong> and its own switch on.</li>
+      <li>With <strong>Only selected</strong>, anything not ticked is gone. An agent with none of the file tools ticked gets no folder at all - no file tools and no <a href="../features/work-in-folders.html#loachfile">project instructions</a> - and one with no MCP tool ticked doesn&rsquo;t use your MCP servers. Tick <code>update_plan</code> if you want the <a href="../features/tool-use.html#plan">plan checklist</a>.</li>
+      <li>Entries under <strong>Not available right now</strong> are ticked tools that don&rsquo;t exist on this install any more: a removed MCP server&rsquo;s tool, or a deleted sub-agent.</li>
+    </ul>
+
+    <h2 id="imported-agent">An imported agent lost its tools or its model</h2>
+    <p class="problem-statement">An agent imported from a file has fewer tools than the file lists, no model, or no folder and Library sources.</p>
+    <p>An import opens the agent in the editor with an amber <strong>Imported - check it before you save</strong> box listing what didn&rsquo;t come across. Nothing is saved until you click <strong>Create agent</strong>, so you can fix it first.</p>
+    <ul>
+      <li><strong>Tools Loach doesn&rsquo;t have.</strong> In an agent file written for Claude Code, the file tools are mapped to Loach&rsquo;s (<code>Read</code> to <code>read_file</code>, <code>Grep</code> to <code>search_files</code>, and so on). Anything else, such as <code>Bash</code>, is left out.</li>
+      <li><strong>An unreadable tool list.</strong> The agent starts with <em>no</em> tools rather than all of them. Tick what it needs on the <strong>Tools</strong> page.</li>
+      <li><strong>MCP tools and sub-agents from another computer.</strong> They are stored by ids that only mean something where the file was exported, so elsewhere they show under <strong>Not available right now</strong>. Tick the matching tools from your own servers.</li>
+      <li><strong>A model Loach doesn&rsquo;t know.</strong> A model that isn&rsquo;t written as <code>ollama/&lt;model&gt;</code> or <code>openai/&lt;model&gt;</code> (<code>sonnet</code>, say) is dropped and the agent uses the chat&rsquo;s model. Pick one on the <strong>Model</strong> page.</li>
+      <li><strong>Folder and Library sources.</strong> An exported agent file never contains them. Set them again on the <strong>Knowledge</strong> page.</li>
+      <li><strong>Skills.</strong> Preloaded skills that aren&rsquo;t installed here are kept and flagged; <a href="../features/skills.html#install">install</a> them and they work.</li>
+    </ul>
+    <p>See <a href="../features/agents.html#import-export">Agents &rarr; Import and export</a>.</p>
+
+    <h2 id="persona-command"><code>/persona</code> no longer works</h2>
+    <p class="problem-statement">Typing <code>/persona translator</code> sends the text to the model instead of switching persona, and the Persona pills are gone from the Parameters panel.</p>
+    <p>Personas became <a href="../features/agents.html#built-in">built-in agents</a>. <code>/persona</code> is no longer a command, so Loach sends it as an ordinary message. Use <code>/agent</code> instead - it takes the same names (<code>/agent translator</code>, <code>/agent code-reviewer</code>, <code>/agent none</code>) - or pick the agent from <strong>+ &rarr; Agent</strong>, or by typing <code>@</code> in the message box. <code>/list personas</code> is now <code>/list agents</code>. Only <a href="../features/private-chat.html">Private Chat</a> still has <strong>Persona</strong> pills, in its own parameters panel.</p>
+
+    <h2 id="script-wont-run">A script won&rsquo;t run</h2>
+    <p class="problem-statement">A <a href="../features/run-scripts.html">script</a> the model tried to run, or a <a href="../features/skills.html#scripts">skill&rsquo;s script</a>, ends with an error instead of its output - or the model says it can&rsquo;t run code at all.</p>
+    <p>If the model has no way to run code, <strong>Run scripts</strong> is off in <strong>Settings &rarr; Tools</strong> (it is by default), the chat&rsquo;s agent doesn&rsquo;t have <code>run_script</code> ticked, or you are in Private Chat, where scripts never run. Otherwise expand the tool-call block on the reply and open the failed call to read the reason:</p>
+    <ul>
+      <li><em>Couldn&rsquo;t start <code>&hellip;</code>: it isn&rsquo;t installed, or isn&rsquo;t on PATH.</em> - Loach picks the program from the language or the file&rsquo;s extension: <code>python</code> on Windows and <code>python3</code> elsewhere, <code>bash</code>, <code>node</code>, and <code>powershell</code> on Windows or <code>pwsh</code> (PowerShell 7) on macOS and Linux. Install it or add it to <code>PATH</code>, then restart Loach. On macOS and Linux, scripts get the <code>PATH</code> your login shell builds, so programs installed through Homebrew, nvm or pyenv are found even when Loach was started from the Dock or an app menu. If one still isn&rsquo;t, your shell took over 10&nbsp;s to start or sets <code>PATH</code> somewhere a login shell doesn&rsquo;t read.</li>
+      <li><em>Couldn&rsquo;t start <code>bash</code>: the only one here is WSL&rsquo;s &hellip;</em> - on Windows, the <code>bash.exe</code> in <code>System32</code> (and its alias in <code>WindowsApps</code>) belongs to WSL: it runs a script inside Linux, where the script&rsquo;s Windows path doesn&rsquo;t exist. Loach passes it over for another <code>bash.exe</code> on <code>PATH</code>, or for Git Bash next to the <code>git</code> on <code>PATH</code>. Install <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git for Windows</a>, or put another <code>bash.exe</code> on <code>PATH</code>, then restart Loach.</li>
+      <li><em>Stopped after 300 seconds, the most a script may run.</em> - a script gets 5 minutes. Ask for a faster approach, or split the work.</li>
+      <li><em>Running scripts is switched off in Loach&rsquo;s settings.</em> - <strong>Run scripts</strong> was switched off while the reply was running; turn it back on in <strong>Settings &rarr; Tools</strong>. For a skill&rsquo;s script the message is <em>Running skill scripts is switched off&hellip;</em>; turn on <strong>Let skills run scripts</strong> in <strong>Agents &amp; Skills &rarr; Skills</strong>.</li>
+      <li><em>This chat has no workspace folder, so there&rsquo;s no script file to run.</em> - a script file can only come from the chat&rsquo;s working folder, and only while <strong>Workspace files</strong> is on. Choose <strong>Work in directory</strong> in the <strong>+</strong> menu next to the message box, or let the model send the code instead.</li>
+      <li><em>Loach runs .py, .sh, .js, .mjs, .cjs and .ps1 scripts &hellip;</em> - a file with any other extension can&rsquo;t be run.</li>
+      <li><em>&hellip; has non-ASCII text but no byte-order mark &hellip;</em> - on Windows, a <code>.ps1</code> file with accented or other non-ASCII characters has to be saved as UTF-8 with a byte-order mark, or Windows PowerShell would read it differently from what the approval card shows.</li>
+      <li><em>Exit code 1.</em> (or another number) - the program started and the script itself failed. Its error output follows in the same entry.</li>
+      <li>Tagged <strong>No answer</strong> - the approval card went unanswered for 10 minutes, so the script wasn&rsquo;t run.</li>
+    </ul>
+    <p>The <strong>Run scripts</strong> button in the code canvas&rsquo;s <a href="../features/code-canvas.html#html-preview">HTML preview</a> is unrelated: it only runs a previewed page&rsquo;s own scripts.</p>
+
+    <h2 id="skill-not-used">A skill isn&rsquo;t used, or <code>/skill</code> refuses</h2>
+    <p class="problem-statement">The model ignores a <a href="../features/skills.html">skill</a> you installed, or <code>/skill</code> answers with an error.</p>
+    <ul>
+      <li><strong>Switch it on.</strong> Turn on <strong>Use skills</strong> in <strong>Agents &amp; Skills &rarr; Skills</strong>, and the skill&rsquo;s own switch on its card. <code>/skill</code> says <em>Skills are off. Turn them on in Agents &amp; Skills &rarr; Skills.</em> while the first is off, and <em>No enabled skill matches &hellip; Type /skill to list them.</em> when no enabled skill has that name.</li>
+      <li><strong>Look under Not loaded.</strong> A skill missing from the list may be in the amber <strong>Not loaded</strong> box below it, with the reason - for example <em>Skipped: SKILL.md has no <code>description</code>, so the model couldn&rsquo;t tell when to use it.</em> Fix its <code>SKILL.md</code> (the <a href="../features/skills.html#rules">rules</a>); the folders are read again on every message.</li>
+      <li><strong>The same name twice.</strong> When Loach&rsquo;s skills folder and <code>~/.agents/skills</code> both hold a skill of one name, Loach&rsquo;s is the one used.</li>
+      <li><strong>The model has to call tools.</strong> Skills reach the model as tools, so the chat needs a model with tool calling. If the model supports tools but doesn&rsquo;t reach for the skill, load it yourself with <code>/skill &lt;name&gt;</code>, or make its <code>description</code> say more plainly when to use it.</li>
+      <li><strong>On a Space&rsquo;s page</strong>, <code>/skill &lt;name&gt;</code> answers <em>This works on a chat.</em> - there is no chat yet to load it into. Send the first message, then load the skill in the chat that opens.</li>
+      <li><strong>The chat&rsquo;s agent.</strong> An agent with <strong>Only selected</strong> tools offers only the skills ticked in its editor.</li>
+      <li><strong>Private Chat</strong> has no skills.</li>
+      <li><strong>After restoring a backup</strong> on another computer, a chat&rsquo;s skills come back once a skill of the same name is installed and switched on there. A backup records which skills each chat had loaded and which you switched off, not the skill folders themselves.</li>
+    </ul>
+    <p>If a skill&rsquo;s instructions call for a script and the model says it can&rsquo;t run one, turn on <strong>Let skills run scripts</strong> on the same tab; see <a href="#script-wont-run">A script won&rsquo;t run</a> for the errors a run can end with.</p>
+
+    <div class="page-nav">
+      <a href="web-fetch-mcp.html">
+        <span class="label">Previous</span>
+        <span class="title">&larr; Tools, MCP &amp; folders</span>
+      </a>
+      <a href="spaces-memory.html" class="next">
+        <span class="label">Next</span>
+        <span class="title">Spaces &amp; memory &rarr;</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; <span class="footer-year"></span> <a href="https://github.com/ztcs-software" target="_blank" rel="noopener">ZTCS</a><br>Loach Docs <span class="footer-version"></span></p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/search.js"></script>
+</body>
+</html>

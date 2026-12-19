@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,10 +270,10 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Share a message</h1>
-    <p class="lead"><strong>Share</strong> in any message&rsquo;s <code>&hellip;</code> menu - your prompts and the model&rsquo;s replies alike - opens a dialog with two tabs: the message as text, or the message drawn as a chat-bubble image. Loach uploads nothing itself: sharing hands text to your browser or leaves an image on your clipboard.</p>
+    <p class="lead"><strong>Share</strong> in any message&rsquo;s <code>&hellip;</code> menu - your prompts and the model&rsquo;s replies alike - opens a dialog with two tabs: the message as text, or the message drawn as a chat-bubble image. Loach uploads nothing itself: sharing hands text to your browser or leaves an image on your clipboard. On a reply that is still streaming, <strong>Share</strong> is greyed out until it finishes.</p>
 
     <h2 id="as-text">As text</h2>
-    <p>The message as written, markdown and all. <strong>Copy</strong> puts it on the clipboard, or hand it to <strong>Facebook</strong>, <strong>X</strong>, <strong>Reddit</strong> or <strong>LinkedIn</strong>: Loach opens that network&rsquo;s composer in your browser with the text pre-filled, trimmed to the length each one accepts (about 270 characters on X). <strong>Copy</strong> always takes the full text; the network buttons don&rsquo;t touch the clipboard.</p>
+    <p>The message as written, markdown and all. <strong>Copy</strong> puts it on the clipboard, or hand it to <strong>Facebook</strong>, <strong>X</strong>, <strong>Reddit</strong> or <strong>LinkedIn</strong>: Loach opens that network&rsquo;s composer in your browser with the text pre-filled, trimmed to the length each one accepts (about 270 characters on X). <strong>Copy</strong> always takes the full text. When a message is too long for the network you pick, Loach copies the full text to the clipboard before opening the post and tells you so (<em>Full text copied</em>), so you can paste what was trimmed; a message that fits leaves the clipboard alone.</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Facebook</strong> - its share link needs a web address, so it carries Loach&rsquo;s GitHub page with your text in a separate quote field.</li>
       <li><strong class="feat-name">Reddit</strong> - the first line of the message becomes the post title.</li>

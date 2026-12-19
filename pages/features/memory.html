@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -281,10 +286,10 @@
     <p>A chat in a Space gets both lists when global memories are on: the global facts, then the Space&rsquo;s, with a note to the model that the Space facts win when the two disagree. Space chats never write to the global list - their extractor sees the global facts as read-only, so it doesn&rsquo;t copy them into the Space.</p>
 
     <h2 id="how-facts-are-captured">How facts are captured</h2>
-    <p>After each finished reply, Loach makes a second, hidden call to the same provider and model you&rsquo;re chatting with and asks it to pick out durable facts about you - things that would still be true, and worth knowing, in an unrelated chat a month from now. It runs in the background once the model is free: while another message is queued or about to be sent, the turn waits. Whenever a reply finishes with the model free - in any chat - the extractor works through every chat with turns waiting, the one that has waited longest first, reading the latest three turns of each. If you send another message while it&rsquo;s still working, it stops so your reply isn&rsquo;t slowed down, and the turns it was reading wait for the next run.</p>
+    <p>After each finished reply, Loach makes a second, hidden call to the same provider and model you&rsquo;re chatting with and asks it to pick out durable facts about you - things that would still be true, and worth knowing, in an unrelated chat a month from now. On Ollama the call uses the chat&rsquo;s own context length and GPU layers, so Ollama keeps the model loaded instead of reloading it for the extractor and again for your next message. It runs in the background once the model is free: while another message is queued or about to be sent, the turn waits. Whenever a reply finishes with the model free - in any chat - the extractor works through every chat with turns waiting, the one that has waited longest first, reading the latest three turns of each. If you send another message while it&rsquo;s still working, it stops so your reply isn&rsquo;t slowed down, and the turns it was reading wait for the next run.</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Which chats</strong> - a chat in a Space whose memory is on writes to that Space; a chat outside any Space writes to global memories when they&rsquo;re on. <a href="private-chat.html">Private Chat</a> never does. Where a turn&rsquo;s facts go is settled when you send it, so <a href="spaces.html#moving-chats">moving the chat</a> to another Space afterwards doesn&rsquo;t redirect them. Switching that memory off while a turn waits, or while it&rsquo;s being read, saves nothing from it.</li>
-      <li><strong class="feat-name">Only complete replies</strong> - a reply you stopped, or one that ended in an error, is skipped. Turns still waiting to be read survive a restart: Loach notes which messages they are (not their text) and picks them up at the next launch, dropping any whose chat was deleted or whose memory is now off.</li>
+      <li><strong class="feat-name">Which chats</strong> - a chat in a Space whose memory is on writes to that Space; a chat outside any Space writes to global memories when they&rsquo;re on. <a href="private-chat.html">Private Chat</a> never does, and neither does a chat whose <a href="#agents">agent has memory switched off</a>. Where a turn&rsquo;s facts go is settled when you send it, so <a href="spaces.html#moving-chats">moving the chat</a> to another Space afterwards doesn&rsquo;t redirect them. Switching that memory off while a turn waits, or while it&rsquo;s being read, saves nothing from it.</li>
+      <li><strong class="feat-name">Only complete replies</strong> - a reply you stopped, one that ended in an error, and one cut off at a limit (<strong>Max Tokens</strong>, a full context window or the limit of <a href="tool-use.html#rounds">tool rounds</a>) are skipped. Turns still waiting to be read survive a restart: Loach notes which messages they are (not their text) and picks them up at the next launch, dropping any whose chat was deleted or whose memory is now off.</li>
       <li><strong class="feat-name">Only what you typed</strong> - the extractor reads your message and the reply, not the files you attached or the pages Loach fetched for the turn. Text you didn&rsquo;t write isn&rsquo;t a fact about you, and it&rsquo;s exactly where an injected &ldquo;remember that I…&rdquo; would hide.</li>
       <li><strong class="feat-name">Facts, not requests</strong> - what you ask for (&ldquo;write me a Python script&rdquo;) is a task, not a fact about you. The extractor is told to leave tasks out, and Loach also drops any fact that just reports a request (&ldquo;User requested a config file…&rdquo;). Most turns produce nothing, and that&rsquo;s expected.</li>
       <li><strong class="feat-name">No duplicates</strong> - a new fact that only rephrases one you already have is dropped. Word order counts, so &ldquo;prefers A over B&rdquo; isn&rsquo;t mistaken for &ldquo;prefers B over A&rdquo;, and a negated fact is never treated as a copy of the positive one.</li>
@@ -310,20 +315,28 @@
     <ul class="feature-list">
       <li><strong class="feat-name">Add a memory</strong> - type a fact and press <kbd>Enter</kbd> or click <strong>Add</strong>. Unavailable while that memory is switched off.</li>
       <li><strong class="feat-name">Edit</strong> - click a fact&rsquo;s text. <kbd>Enter</kbd> or clicking away saves; <kbd>Esc</kbd> cancels the edit (in the <strong>Global memories</strong> dialog too, without closing it).</li>
-      <li><strong class="feat-name">Delete</strong> - hover a row and click its trash icon. This is immediate, with no undo.</li>
+      <li><strong class="feat-name">Delete</strong> - hover a row (or <kbd>Tab</kbd> to it) and click its trash icon. This is immediate, with no undo.</li>
       <li><strong class="feat-name">Search</strong> - filter by text. The list shows the newest facts first.</li>
       <li><strong class="feat-name">Saved date and source chat</strong> - each row shows when the fact was saved and, if it came from a chat that still exists, that chat&rsquo;s title. Click it to open the chat.</li>
-      <li><strong class="feat-name">Clear all</strong> - deletes every fact after a confirmation. With a search typed, the button reads <strong>Clear <em>N</em> shown</strong> and deletes only the matches. This can&rsquo;t be undone.</li>
+      <li><strong class="feat-name">Clear all</strong> - deletes every fact after a confirmation, all of them or - if something goes wrong - none. With a search typed, the button reads <strong>Clear <em>N</em> shown</strong> and deletes only the matches. This can&rsquo;t be undone.</li>
     </ul>
     <p>Deleting a chat doesn&rsquo;t delete the facts learned from it; the row just loses its link.</p>
 
     <h2 id="remember">Saving a fact yourself: <code>/remember</code></h2>
-    <p>Type <code>/remember &lt;fact&gt;</code> in the composer to save a fact directly. In a chat inside a Space it goes to that Space&rsquo;s memory, and so it does while a Space is active - one you&rsquo;re viewing or picked with <code>/space</code>; anywhere else it goes to global memories. It follows the same switches: if that Space&rsquo;s memory is off, or global memories are off, Loach tells you so - and where to turn it on - and saves nothing.</p>
+    <p>Type <code>/remember &lt;fact&gt;</code> in the composer to save a fact directly. On a Space&rsquo;s page, or in a chat inside a Space, it goes to that Space&rsquo;s memory; anywhere else it goes to global memories. It follows the same switches: if that Space&rsquo;s memory is off, or global memories are off, Loach tells you so - and where to turn it on - and saves nothing.</p>
     <p>Two related commands work on the same scope: <code>/list memories</code> shows the facts with a short id each, and <code>/forget &lt;id|query&gt;</code> removes one by its id or by matching text - when several facts match, it lists them so you can re-run it with an id. See <a href="slash-commands.html">Slash commands</a>.</p>
 
     <h2 id="what-the-model-sees">What the model sees</h2>
-    <p>Facts go into the system prompt of each message as short bulleted lists: a <code>--- Global memory ---</code> block and, in a Space, a <code>--- Space memory ---</code> block, after your instructions. Each list sends the newest facts that fit within <strong>60 facts</strong> and about <strong>6,000 characters</strong> (roughly 1,500 tokens), so a long list can&rsquo;t crowd a small context window. Older facts stay in the editor, marked <em>not sent</em>, until newer ones are removed. The extractor is shown the same facts, so anything the model is told can still be corrected.</p>
+    <p>Facts go into the system prompt of each message as short bulleted lists: a <code>--- Global memory ---</code> block and, in a Space, a <code>--- Space memory ---</code> block, after your instructions and any full-text <a href="library.html#source-modes">sources</a>. Each list sends the newest facts that fit within <strong>60 facts</strong> and about <strong>6,000 characters</strong> (roughly 1,500 tokens), so a long list can&rsquo;t crowd a small context window. Older facts stay in the editor, marked <em>not sent</em>, until newer ones are removed. The extractor is shown the same facts, so anything the model is told can still be corrected.</p>
     <p>The <a href="context-compaction.html">context-usage bar</a> counts the facts in its <strong>Memories</strong> row.</p>
+
+    <h2 id="agents">Agents and memory</h2>
+    <p>Each of your <a href="agents.html">agents</a> has a <strong>Memory</strong> switch, on the <strong>Knowledge</strong> page of its editor (<strong>Agents &amp; Skills &rarr; Agents</strong>). It&rsquo;s on by default, and the built-in agents always have it on. Switch it off for an agent that should work without knowing you - a translator or a proofreader, say - and the chats that run as it:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Get no memories</strong> - neither the global list nor the Space&rsquo;s goes into the prompt, and the context-usage bar shows no <strong>Memories</strong> row.</li>
+      <li><strong class="feat-name">Teach none</strong> - their turns are never read for facts. This is settled when you send a message, like the Space a turn&rsquo;s facts go to.</li>
+    </ul>
+    <p>The switch can only take memory away. With it on, the usual switches still decide: a Space&rsquo;s <strong>Memory</strong> switch and <strong>Settings &rarr; Features &rarr; Global memories</strong>. <code>/remember</code> isn&rsquo;t affected: a fact you save in such a chat still lands in the Space&rsquo;s or the global list - that chat just doesn&rsquo;t get it.</p>
 
     <h2 id="privacy">Privacy</h2>
     <ul class="feature-list">

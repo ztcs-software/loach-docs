@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Spaces & memory - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, and instruction overrides." />
+  <meta name="description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, instruction overrides, and new chats that start as an agent." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/spaces-memory.html" />
   <meta property="og:title" content="Spaces &amp; memory - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, and instruction overrides." />
+  <meta property="og:description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, instruction overrides, and new chats that start as an agent." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Spaces &amp; memory - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, and instruction overrides." />
+  <meta name="twitter:description" content="Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, instruction overrides, and new chats that start as an agent." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Spaces & memory - Troubleshooting",
-      "description": "Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, and instruction overrides.",
+      "description": "Troubleshoot Loach Spaces and memory: facts not saved, wrong facts, /remember saying memory is off, memories marked not sent, Space uploads that are refused or ignored, instruction overrides, and new chats that start as an agent.",
       "url": "https://docs.loach.dev/pages/troubleshooting/spaces-memory.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -271,11 +276,12 @@
     <h2 id="memory-not-saved">Memories aren&rsquo;t being saved</h2>
     <p class="problem-statement">You expect memory to pick up facts, but nothing appears in the Space&rsquo;s Memory tab or the global memories list.</p>
     <ul>
-  <li>Memory extraction only runs <strong>after a complete assistant reply</strong>. Cancelled or errored turns are skipped. It also waits until the model is free - no other reply running or queued - so facts can turn up a little later; turns still waiting are kept if you quit, and picked up on the next launch.</li>
+  <li>Memory extraction only runs <strong>after a complete assistant reply</strong>. Cancelled or errored turns are skipped, and so is a reply cut off at a limit - <strong>Max Tokens</strong>, a full context window or the limit of tool rounds. It also waits until the model is free - no other reply running or queued - so facts can turn up a little later; turns still waiting are kept if you quit, and picked up on the next launch.</li>
   <li>In a Space, <strong>Memory</strong> must be on in the Space&rsquo;s <strong>Settings</strong> tab. Outside a Space, nothing is saved until you turn on <strong>Settings &rarr; Features &rarr; Global memories</strong>. Space chats never write to global memories, and <a href="../features/private-chat.html">Private Chat</a> never saves anything.</li>
+      <li>The chat&rsquo;s <a href="../features/agents.html">agent</a> may have memory switched off. Open the agent on <strong>Agents &amp; Skills</strong> and check <strong>Memory</strong> on its <strong>Knowledge</strong> page: with it off, the agent&rsquo;s chats are never read for facts and don&rsquo;t get your memories either. See <a href="../features/memory.html#agents">Agents and memory</a>.</li>
   <li>Only what you typed counts. Facts in attached files or fetched web pages are ignored, and so are requests (&ldquo;write me a script&rdquo;) - most turns produce nothing, and that&rsquo;s normal. To save something specific, use <code>/remember &lt;fact&gt;</code>.</li>
   <li>Passwords, PINs, API keys and other credentials are never saved, even ones you share about yourself - memory is stored as plain text and sent to models. Facts you add yourself aren&rsquo;t filtered.</li>
-  <li>A fact that repeats one you already have is dropped, and each fact the extractor saves must be <strong>at most 280 characters</strong>.</li>
+  <li>A fact that repeats one you already have is dropped, each fact the extractor saves must be <strong>at most 280 characters</strong>, and one run saves at most five new facts.</li>
   <li>Memory uses the same provider and model the chat is using, and gives up after a minute. Tiny or slow models often return empty extractions; try a larger one.</li>
 </ul>
 
@@ -291,6 +297,7 @@
     <h2 id="not-sent">A memory is marked &ldquo;not sent&rdquo;</h2>
     <p class="problem-statement">The memory editor tags some older facts <em>not sent</em>, and the model doesn&rsquo;t seem to know them.</p>
     <p>Each memory list sends only its newest facts, up to <strong>60 facts</strong> and about <strong>6,000 characters</strong>, so it can&rsquo;t crowd a small context window. Older facts are kept but not sent. Delete facts you no longer need (or shorten long ones you typed yourself) and the older ones move back into the prompt.</p>
+    <p>If a chat seems to know none of your memories, look at its agent: an agent with <strong>Memory</strong> switched off gets no memory list at all. Global memories also stop being sent while <strong>Settings &rarr; Features &rarr; Global memories</strong> is off.</p>
 
     <h2 id="reference-cap">Reference sources won&rsquo;t add to a Space</h2>
     <p class="problem-statement">Adding a source to a Space fails or silently does nothing.</p>
@@ -298,13 +305,17 @@
     <p>Each file is read on its own, so one that fails doesn&rsquo;t stop the rest, and the error lists each failed file on its own line. A scanned PDF, an empty Word document or an empty text file is refused with <em>&hellip; no readable text</em> (<em>- it may be a scanned PDF</em> for a scan): add its pages as images instead, or a text version.</p>
     <p>If a source was added but the model ignores it: a source switched off on the Sources tab isn&rsquo;t sent, and formats Loach can&rsquo;t read (spreadsheets, archives, legacy <code>.doc</code> files) are kept but marked <strong>unreadable</strong> and never sent - see <a href="library.html#unreadable-upload">A Space upload says &ldquo;unreadable&rdquo;</a>. A long source may reach the model only as excerpts - see <a href="library.html#source-ignored">The model ignored my source</a>.</p>
 
+    <h2 id="space-default-agent">New chats in a Space start as an agent, or on the wrong model</h2>
+    <p class="problem-statement">A chat started in a Space shows an agent chip you didn&rsquo;t pick, or opens on a different model than the Space&rsquo;s <strong>Default model</strong>.</p>
+    <p>The Space has a default agent. On the Space&rsquo;s <strong>Settings</strong> tab, <strong>Default agent</strong> names the agent every new chat there starts as, and when that agent has a model of its own, it wins over the Space&rsquo;s <strong>Default model</strong>. Set it to <strong>No agent</strong>, or pick another agent - or <strong>No agent</strong> - for one chat from <strong>+ &rarr; Agent</strong> before you send the first message. A chat that already runs as the agent keeps it until you click the &times; on its agent chip. See <a href="../features/spaces.html#settings">Spaces: the Settings tab</a>.</p>
+
     <h2 id="space-instructions">Space instructions seem to override my custom instructions</h2>
     <p class="problem-statement">Your global Custom Instructions, or a chat&rsquo;s own instructions, don&rsquo;t appear to apply in chats inside a Space.</p>
     <p>This is by design. When a Space has its own instructions, they replace both the global ones and the chat&rsquo;s own <strong>Additional instructions</strong> for chats in that Space. Either clear the Space&rsquo;s instructions, or repeat the relevant parts in them. See <a href="../features/custom-instructions.html#precedence">Custom instructions: precedence</a>.</p>
     <div class="page-nav">
-      <a href="web-fetch-mcp.html">
+      <a href="agents-skills.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Tools, MCP &amp; folders</span>
+        <span class="title">&larr; Agents, skills &amp; scripts</span>
       </a>
       <a href="library.html" class="next">
         <span class="label">Next</span>

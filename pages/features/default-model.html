@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -269,25 +274,27 @@
 
     <h2 id="modes">The three modes</h2>
     <ul class="feature-list">
-      <li><strong class="feat-name">Use most recent</strong> (default) - pick up wherever you left off. New chats open in the last model you picked from a chat&rsquo;s model dropdown (or the one you chose during setup).</li>
-      <li><strong class="feat-name">Pin to provider</strong> - <strong>Use last Ollama model</strong> or <strong>Use last OpenAI model</strong>: the model of your most recently active chat on that provider. Useful if you bounce between Ollama and a hosted endpoint but always want one of them for new chats. With no chats on that provider yet, it falls back to your most recent model if that one is on the same provider; otherwise a new chat opens with no model selected until you pick one from the header.</li>
+      <li><strong class="feat-name">Use most recent</strong> (default) - pick up wherever you left off. New chats open in the last model you chose: one you switched a chat to from its model dropdown or with <code>/model</code>, one you started a chat on with <strong>New chat</strong> on the Models page, the pinned model of a <a href="snippets.html">Snippet</a> you ran, or the one you chose during setup. A model a chat got from its Space&rsquo;s default or from an agent doesn&rsquo;t count.</li>
+      <li><strong class="feat-name">Pin to provider</strong> - <strong>Use last Ollama model</strong> or <strong>Use last OpenAI model</strong>: the model of your most recently active chat on that provider, passing over chats whose model is no longer installed. Useful if you bounce between Ollama and a hosted endpoint but always want one of them for new chats. With no chats on that provider yet, it falls back to your most recent model if that one is on the same provider; otherwise a new chat opens with no model selected until you pick one from the header.</li>
       <li><strong class="feat-name">A specific model</strong> - choose one from the <strong>Ollama models</strong> or <strong>OpenAI models</strong> lists in the same menu to always start in that exact model, regardless of what you used last. The lists show the models Loach last loaded - at launch, or when you open or refresh the <a href="model-management.html">Models page</a> - so if a section is missing, start Ollama or save your API key, then open the Models page to load them.</li>
     </ul>
-    <p>Deleting a model on the <a href="model-management.html">Models page</a> unpins it: a specific-model setting goes back to <strong>Use most recent</strong>, and if it was also your most recent model, new chats open with no model selected until you pick one.</p>
+    <p>Deleting a model on the <a href="model-management.html">Models page</a> unpins it: a specific-model setting goes back to <strong>Use most recent</strong>, and if it was also your most recent model, new chats open with no model selected until you pick one. A specific model removed outside Loach (with <code>ollama rm</code>, say) stays pinned, so pick another here.</p>
+    <p>A new chat that ends up with no model says so under its greeting - <em>No model yet - pick one above, download one, or connect a provider.</em> - with a <strong>Get a model</strong> button that opens the Models page and a <strong>Connect a provider</strong> button that opens <strong>Settings &rarr; Providers</strong>.</p>
     <p>The <a href="model-preloading.html">Preload on startup</a> switch sits right under the picker and warms the model this setting resolves to, when that is an Ollama model.</p>
 
     <h2 id="overrides">What can override it</h2>
     <p>The global default is the last word for plain new chats. But:</p>
     <ul class="feature-list">
+      <li>A chat that starts with an <a href="agents.html#what-applies">agent</a> uses the agent&rsquo;s model when the agent has one, ahead of a Space&rsquo;s. Picking an agent for an existing chat switches it to that model too.</li>
       <li>Chats started inside a <a href="spaces.html">Space</a> use the Space&rsquo;s own model when one is set - the <strong>Default model</strong> card on the Space&rsquo;s <strong>Settings</strong> tab. Its picker (the same one Snippets use) starts with a <strong>Default model</strong> entry, &ldquo;from Settings&rdquo;, which unpins it so the Space follows this setting. Deleting the pinned model also unpins it.</li>
-      <li>Chats started by <em>Run</em> on a <a href="snippets.html">Snippet</a> - from the Snippets library or the search palette - use that Snippet&rsquo;s pinned model when set. <strong>Run in Space</strong> starts the chat in a Space you choose, and the Snippet&rsquo;s pinned model still beats that Space&rsquo;s.</li>
+      <li>Chats started by <em>Run</em> on a <a href="snippets.html">Snippet</a> - from the Snippets library or the search palette - use that Snippet&rsquo;s pinned model when set. <strong>Run in Space</strong> starts the chat in a Space you choose, and the Snippet&rsquo;s pinned model still beats that Space&rsquo;s, and an agent&rsquo;s.</li>
       <li><strong>New chat</strong> on a model&rsquo;s tile or in the Models editor opens a chat in that model.</li>
       <li>Switching the model in the chat header always wins for that conversation onwards.</li>
     </ul>
     <div class="page-nav">
-      <a href="work-in-folders.html">
+      <a href="skills.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Work in folders</span>
+        <span class="title">&larr; Agent Skills</span>
       </a>
       <a href="model-preloading.html" class="next">
         <span class="label">Next</span>

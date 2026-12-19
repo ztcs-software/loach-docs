@@ -18,14 +18,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "index.html",
     "heading": "Highlights",
     "anchor": "highlights",
-    "body": "Two providers, side-by-side Switch between a local Ollama server and any OpenAI-compatible endpoint right from the chat header - and start Ollama from Loach when it isn't running. Work in folders Add a folder to a chat and the model can list, find, read, search and edit its files - sandboxed, with no shell, and…"
+    "body": "Two providers, side-by-side Switch between a local Ollama server and any OpenAI-compatible endpoint right from the chat header - and start Ollama from Loach when it isn't running. Agents Save a setup for a kind of work - instructions, a model, the tools it may use - and pick it for a chat by typing @. Code Reviewer…"
   },
   {
     "title": "Introduction",
     "url": "index.html",
     "heading": "Where to next?",
     "anchor": "next",
-    "body": "Installation - pre-built packages for Windows, Linux & macOS, or build from source. Quick start - your first chat with a local model in two minutes. Core concepts - providers, chats, Spaces, the Library, Snippets, parameters. Features - the full feature reference. FAQ - the questions people ask first. Troubleshooting…"
+    "body": "Installation - pre-built packages for Windows, Linux & macOS, or build from source. Quick start - your first chat with a local model in two minutes. Core concepts - providers, chats, Spaces, the Library, Snippets, parameters, agents and tools. Features - the full feature reference. FAQ - the questions people ask…"
   },
   {
     "title": "Installation",
@@ -39,21 +39,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/installation.html",
     "heading": "System requirements",
     "anchor": "requirements",
-    "body": "Platform Supported Packages Windows Windows 10 or 11, x86_64 .exe (NSIS installer) Linux x86_64 with glibc 2.35 or newer - Ubuntu 22.04, Debian 12 or later .deb, .rpm and .AppImage macOS macOS 11 (Big Sur) or later with Safari 16.4 or later, Apple Silicon only .dmg Loach itself is light. What your machine needs…"
+    "body": "Platform Supported Packages Windows Windows 10 or 11, 64-bit (x86_64) .exe (NSIS installer) Linux x86_64 with glibc 2.35 or newer - Ubuntu 22.04, Debian 12 or later .deb, .rpm and .AppImage macOS macOS 11 (Big Sur) or later with Safari 16.4 or later, Apple Silicon only .dmg Loach itself is light. What your machine…"
   },
   {
     "title": "Installation",
     "url": "pages/installation.html",
     "heading": "Install from a pre-built package",
     "anchor": "prebuilt",
-    "body": "With every stable release the project publishes ready-to-install packages for each supported operating system. Head over to the GitHub releases page and download the file that matches your platform. Download the latest release → Heads up To use local models, make sure Ollama is installed. If it isn't running, the…"
+    "body": "With every stable release the project publishes ready-to-install packages for each supported operating system. Head over to the GitHub releases page and download the file that matches your platform. Download the latest release → Each file carries the version in its name. For Loach 1.8.0 the release lists: Platform…"
   },
   {
     "title": "Installation",
     "url": "pages/installation.html",
     "heading": "Windows",
     "anchor": "windows",
-    "body": "Download the .exe from the latest release. Run the installer and follow the prompts. It installs for your user account, so it doesn’t need administrator rights. Launch Loach from the Start menu. WebView2 is required and is pre-installed on Windows 11. On Windows 10 the installer will pull it in if it's missing."
+    "body": "Loach needs Windows 10 or 11, 64-bit (x86_64). Download Loach_*_x64-setup.exe from the latest release. Run it. The installer isn’t code-signed, so Windows SmartScreen may stop it with a “Windows protected your PC” warning: click More info, then Run anyway. Follow the installer’s prompts. It installs for your user…"
   },
   {
     "title": "Installation",
@@ -67,7 +67,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/installation.html",
     "heading": "macOS",
     "anchor": "macos",
-    "body": "Download the .dmg from the latest release. Open it and drag Loach into Applications. On first launch macOS will block the app with a “Loach is damaged and can’t be opened” or “Apple cannot verify…” warning, because the build is not Apple-notarized. Bypass it once and the app runs normally (see below). For “Apple…"
+    "body": "Download Loach_*_aarch64.dmg from the latest release. Open it and drag Loach into Applications. On first launch macOS will block the app with a “Loach is damaged and can’t be opened” or “Apple cannot verify…” warning, because the build is not Apple-notarized. Bypass it once and the app runs normally (see below). For…"
   },
   {
     "title": "Installation",
@@ -137,7 +137,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/getting-started.html",
     "heading": "Using with Ollama (local, recommended)",
     "anchor": "ollama",
-    "body": "Install Ollama and start the server, then pull at least one model: ollama serve ollama pull gemma4:e4b # or any other tag Loach probes http://localhost:11434 on launch. Pulled models appear in the chat header dropdown automatically. The Models library tab also lets you pull new tags and customize existing ones from…"
+    "body": "Install Ollama and start the server, then pull at least one model: ollama serve ollama pull gemma4:e4b # or any other tag Loach probes http://localhost:11434 on launch. Pulled models appear in the chat header dropdown automatically. The Models page, opened from the sidebar, also lets you pull new tags and customize…"
   },
   {
     "title": "Quick start",
@@ -158,7 +158,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/getting-started.html",
     "heading": "Next steps",
     "anchor": "next-steps",
-    "body": "Read Core concepts to understand chats, Spaces, the Library, Snippets and parameters. Skim Features to see what else is available - built-in tools, MCP servers, web fetch, code canvas, LaTeX math and more. Let the model work in a folder - add one from the + menu next to the message box. Save notes, documents and web…"
+    "body": "Read Core concepts to understand chats, Spaces, the Library, Snippets, parameters, agents and tools. Skim Features to see what else is available - built-in tools, MCP servers, web fetch, code canvas, LaTeX math and more. Pick an agent for a chat - type @ in the message box, or use + → Agent - and make your own on the…"
   },
   {
     "title": "Core concepts",
@@ -186,7 +186,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/concepts.html",
     "heading": "Chats",
     "anchor": "chats",
-    "body": "A chat is a single conversation. Chats appear in the sidebar and are persisted locally. Each chat remembers: The provider and model used. Its parameter overrides (see below) and its own instructions. Its messages, with their attachments and tool calls. The Library sources attached to it, and how they reach the model.…"
+    "body": "A chat is a single conversation. Chats appear in the sidebar and are persisted locally. Each chat remembers: The provider and model used. Its parameter overrides (see below) and its own instructions. The agent it runs as, if you picked one, and the skills loaded into it. Its messages, with their attachments and tool…"
   },
   {
     "title": "Core concepts",
@@ -226,9 +226,16 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Core concepts",
     "url": "pages/concepts.html",
-    "heading": "Personas and tones",
-    "anchor": "personas-tones",
-    "body": "A persona is a role the model takes on - Code Reviewer, Writing Editor, Translator, Explain Like I’m 5, and so on. A tone is the delivery style - Direct, Detailed, Casual, Formal, Playful, Skeptical, Socratic, and more. Both wrap around your instructions: the persona goes before them, the tone after. A persona is…"
+    "heading": "Agents and tones",
+    "anchor": "agents-tones",
+    "body": "An agent is a saved setup for a kind of work: instructions, and optionally a model and its settings, the tools it may use, how many tool rounds a reply may take, a tone, starter prompts, Library sources, a folder and whether memory is used. Five come built in - Code Reviewer, Writing Editor, Brainstorm Partner…"
+  },
+  {
+    "title": "Core concepts",
+    "url": "pages/concepts.html",
+    "heading": "Sub-agents",
+    "anchor": "sub-agents",
+    "body": "Switch on Sub-agent for one of your agents and a chat’s model can hand it a self-contained task - exploring a folder, or reading a lot to answer one question. The sub-agent works in a fresh conversation, on the chat’s model, and only its answer comes back, so what it read along the way doesn’t fill the chat’s context…"
   },
   {
     "title": "Core concepts",
@@ -242,21 +249,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/concepts.html",
     "heading": "Context",
     "anchor": "context",
-    "body": "The “context” is what Loach sends to the model on each turn: the system prompt, the message history and any sources the chat uses. A context usage bar just below the message box shows how full the model’s window is. You can: Attach Library sources, which reach the model in full or as the excerpts most relevant to…"
+    "body": "The “context” is what Loach sends to the model on each turn: the system prompt, the message history with the tool calls and results of earlier replies, any sources the chat uses, and the definitions of the tools on offer. A context usage bar just below the message box shows how full the model’s window is. You can…"
   },
   {
     "title": "Core concepts",
     "url": "pages/concepts.html",
     "heading": "Slash commands",
     "anchor": "slash-commands",
-    "body": "Type / at the start of the composer to open a command palette: /fork, /regenerate, /compact, /model, /persona, /snippet, /remember and more. Tab completes, Enter runs, and destructive commands ask first. /help lists them all. See Slash commands."
+    "body": "Type / at the start of the composer to open a command palette: /fork, /regenerate, /compact, /model, /agent, /snippet, /remember and more. Tab completes, Enter runs, and destructive commands ask first. /help lists them all. See Slash commands. Two more lists open as you type in the message box: @ picks an agent, and…"
   },
   {
     "title": "Core concepts",
     "url": "pages/concepts.html",
     "heading": "Tools and MCP",
     "anchor": "tools",
-    "body": "Models that support tool calls can use tools mid-answer; each call shows up in the reply. Tools come from three places: Built-in tools - calculator, date/time, hashing, JSON, unit conversion, text diff, PDF generation and more. They run locally with no network access, and each is off until you switch it on in…"
+    "body": "Models that support tool calls can use tools mid-answer; each call shows up in the reply. Tools come from these places: Built-in tools - calculator, date/time, hashing, JSON, unit conversion, text diff, PDF generation and more. They run locally with no network access, and each is off until you switch it on in…"
   },
   {
     "title": "Core concepts",
@@ -291,7 +298,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/providers.html",
     "heading": "The Models library",
     "anchor": "ollama-library",
-    "body": "The Models tab inside Loach is a full UI on top of the Ollama HTTP API. From there you can: Pull new tags by name. Duplicate a model under a new tag. Customize an existing model - system prompt, prompt template, parameters - and save the result as a new model. Delete models you no longer need. See Local model…"
+    "body": "The Models page, opened from the sidebar, is a full UI on top of the Ollama HTTP API. From there you can: Pull new tags by name. Duplicate a model under a new tag. Customize an existing model - system prompt, prompt template, parameters - and save the result as a new model. Delete models you no longer need. See Local…"
   },
   {
     "title": "Providers",
@@ -305,21 +312,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/providers.html",
     "heading": "Pointing at a remote Ollama",
     "anchor": "ollama-remote",
-    "body": "If Ollama is running on another machine on your network, change the Ollama base URL in Settings → Providers. Make sure the remote server is reachable from your machine and listening on a routable interface (OLLAMA_HOST=0.0.0.0 on the server). Test connection under the field queries the server and reports how many…"
+    "body": "If Ollama is running on another machine on your network, change the Ollama base URL in Settings → Providers. The field saves when you pause typing, click away or close Settings; see below for what it refuses. Make sure the remote server is reachable from your machine and listening on a routable interface…"
   },
   {
     "title": "Providers",
     "url": "pages/providers.html",
     "heading": "OpenAI-compatible endpoints",
     "anchor": "openai",
-    "body": "Anything that speaks the OpenAI Chat Completions protocol works - the real OpenAI API, llama.cpp’s llama-server, LM Studio, vLLM, LiteLLM, OpenRouter, Groq and other proxies. Configure it in Settings → Providers: Set the API base URL, or pick one from the presets dropdown at the end of the field. It’s saved as you…"
+    "body": "Anything that speaks the OpenAI Chat Completions protocol works - the real OpenAI API, llama.cpp’s llama-server, LM Studio, vLLM, LiteLLM, OpenRouter, Groq and other proxies. Configure it in Settings → Providers: Set the API base URL, or pick one from the presets dropdown at the end of the field. It’s saved when you…"
   },
   {
     "title": "Providers",
     "url": "pages/providers.html",
     "heading": "Common base URLs",
     "anchor": "endpoints",
-    "body": "Provider Base URL OpenAI https://api.openai.com/v1 (default) vLLM http://localhost:8000/v1 LM Studio http://localhost:1234/v1 LiteLLM http://localhost:4000 llama.cpp llama-server http://localhost:8080/v1 Groq https://api.groq.com/openai/v1 OpenRouter https://openrouter.ai/api/v1 Together https://api.together.xyz/v1…"
+    "body": "Provider Base URL OpenAI https://api.openai.com/v1 (default) vLLM http://localhost:8000/v1 LM Studio http://localhost:1234/v1 LiteLLM http://localhost:4000 llama.cpp llama-server http://localhost:9931/v1 Groq https://api.groq.com/openai/v1 OpenRouter https://openrouter.ai/api/v1 Together https://api.together.xyz/v1…"
   },
   {
     "title": "Providers",
@@ -333,7 +340,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/providers.html",
     "heading": "Context window",
     "anchor": "openai-context",
-    "body": "An OpenAI-compatible server decides the context window itself, so Loach never sends one. To size the context bar and how much of your Library sources fits, it assumes 32k (32,768 tokens) unless the chat sets a Context Length in its parameters panel. Set it to your model’s real window for an accurate bar."
+    "body": "An OpenAI-compatible server decides the context window itself, so Loach never sends one. But Loach still needs a figure for three things of its own: the context bar, how much of your Library sources fits, and how much of a reply’s earlier tool results it keeps while a long tool task runs (see Tool use ). It assumes…"
   },
   {
     "title": "Providers",
@@ -352,16 +359,16 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Providers",
     "url": "pages/providers.html",
-    "heading": "Preloading and Low VRAM",
+    "heading": "Preloading and context length",
     "anchor": "preload",
-    "body": "Two settings worth knowing about for local providers: Model preloading - Preload on startup, under the default-model picker, warms your default Ollama model into VRAM at launch so the first message streams faster. Low VRAM mode - a global or per-chat toggle that sends Ollama’s low_vram flag with every request. Useful…"
+    "body": "Two settings worth knowing about for local providers: Model preloading - Preload on startup, under the default-model picker, warms your default Ollama model into VRAM at launch so the first message streams faster. With or without it, Loach starts loading a chat’s Ollama model as you begin typing. Default context…"
   },
   {
     "title": "Features",
     "url": "pages/features.html",
     "heading": "Features",
     "anchor": "",
-    "body": "A reference for the features Loach ships with today. We’re continuously extending this list - including new agentic capabilities. Pick a category below, or open any feature for the full description."
+    "body": "A reference for the features Loach ships with today. It runs from everyday chat to agents, sub-agents, skills and longer tool tasks. Pick a category below, or open any feature for the full description."
   },
   {
     "title": "Features",
@@ -375,7 +382,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features.html",
     "heading": "Organization",
     "anchor": "organization",
-    "body": "Spaces Group chats around a project, with shared instructions, reference sources - uploads or Library items - memory and a default model. Every chat inside the Space inherits the context. Memory Space memory and opt-in Global memories note lasting facts about you after each reply, update or drop ones that changed…"
+    "body": "Spaces Group chats around a project, with shared instructions, reference sources - uploads or Library items - memory, a default model and a default agent. Every chat inside the Space inherits the context. Memory Space memory and opt-in Global memories note lasting facts about you after each reply, update or drop ones…"
   },
   {
     "title": "Features",
@@ -389,14 +396,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features.html",
     "heading": "Advanced",
     "anchor": "advanced",
-    "body": "MCP support Register Model Context Protocol servers over Streamable HTTP or as local programs (npx, uvx, node …), test the handshake and inspect their tools. A native dialog asks before any local program starts, and each tool call waits for your Allow once, Always allow or Deny unless you trust the server. Built-in…"
+    "body": "Tool use How tools run inside a reply: up to 10 rounds with the model (an agent can set 1 to 50), a pause with Continue when they run out, a plan checklist pinned above the message box, tool results that carry over to your next messages, and approval cards before anything risky runs. MCP support Register Model…"
   },
   {
     "title": "Features",
     "url": "pages/features.html",
     "heading": "Security & data",
     "anchor": "security-data",
-    "body": "App lock Optional PIN, password or PIN + password gate at launch, with opt-in auto-lock after inactivity or on minimize and a lock-now shortcut. Credentials are hashed with Argon2id and stored in the OS credential manager. Data management Back up your data to a JSON file (MCP headers, environment variables, secrets…"
+    "body": "App lock Optional PIN, password or PIN + password gate at launch, with opt-in auto-lock after inactivity or on minimize and a lock-now shortcut. Credentials are hashed with Argon2id and stored in the OS credential manager. The lock guards Loach’s window; it doesn’t encrypt the database file. Data management Back up…"
   },
   {
     "title": "Features",
@@ -438,7 +445,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/provider-selection.html",
     "heading": "Cloud or self-hosted: OpenAI-compatible",
     "anchor": "cloud-openai",
-    "body": "Any endpoint that implements the OpenAI /chat/completions API works. That includes the real OpenAI API, plus vLLM, LM Studio, LiteLLM, OpenRouter, Groq and other proxies. Set the API base URL and OpenAI API key in Settings → Providers; the key is optional for local servers such as llama.cpp, LM Studio and vLLM. A…"
+    "body": "Any endpoint that implements the OpenAI /chat/completions API works. That includes the real OpenAI API, plus vLLM, LM Studio, LiteLLM, OpenRouter, Groq and other proxies. Set the API base URL and OpenAI API key in Settings → Providers; the key is optional for local servers such as llama.cpp, LM Studio and vLLM. Both…"
   },
   {
     "title": "Provider selection",
@@ -466,28 +473,49 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/model-management.html",
     "heading": "Local model management",
     "anchor": "",
-    "body": "The Models sidebar tab is a full management surface for the local Ollama catalog, plus a read-only listing of the catalog reachable through your OpenAI-compatible endpoint."
+    "body": "The Models page, opened from the sidebar, is a full management surface for the local Ollama catalog, plus a read-only listing of the catalog reachable through your OpenAI-compatible endpoint."
   },
   {
     "title": "Local model management",
     "url": "pages/features/model-management.html",
     "heading": "The library",
     "anchor": "library",
-    "body": "Every installed Ollama model gets a tile showing its name, family and on-disk size. Click a tile to open it in the Models editor, or use New chat on the tile to start a chat in that model. The header and each tile’s ⋯ menu offer: Pull model - type a tag (browse them at ollama.com/library) and press Pull or Enter.…"
+    "body": "Every installed Ollama model gets a tile showing its name, family and on-disk size. Click a tile to open it in the Models editor, or use New chat on the tile to start a chat in that model. The page header, laid out like the Spaces, Snippets and Library pages, and each tile’s ⋯ menu offer: Pull model - type a tag…"
+  },
+  {
+    "title": "Local model management",
+    "url": "pages/features/model-management.html",
+    "heading": "Bare names and :latest",
+    "anchor": "latest-tag",
+    "body": "Ollama lists a model you pulled as llama3.2 under its full tag, llama3.2:latest. Loach treats the two spellings as one model everywhere: a pull or a duplicate under either name is the same model, a default typed without a tag is unpinned when you delete the tagged model, and a chat stores the full tag, so it finds…"
   },
   {
     "title": "Local model management",
     "url": "pages/features/model-management.html",
     "heading": "The Models editor",
     "anchor": "editor",
-    "body": "Opening a model loads its configuration from Ollama into a form. The header shows its family, size, parameter count, quantization and format next to New chat and Delete buttons; the Models › tag breadcrumb above it takes you back. You can: Inspect and edit the System prompt (baked in as SYSTEM; per-chat instructions…"
+    "body": "Opening a model loads its configuration from Ollama into a form. The header shows the tag with a row of chips under it - family, parameter count, quantization, format and size on disk - next to a New chat button and a ⋯ menu that holds Delete model; the Models › tag breadcrumb above it takes you back. You can…"
+  },
+  {
+    "title": "Local model management",
+    "url": "pages/features/model-management.html",
+    "heading": "Parameters",
+    "anchor": "editor-parameters",
+    "body": "Each parameter is a row with its name, its Modelfile key, a line saying what it does and a value field. A value becomes a PARAMETER line in the Modelfile; an empty field, shown as Inherited, keeps the base model’s value, and the ✕ beside a value clears it back to that. The rows are grouped into Sampling, Length…"
+  },
+  {
+    "title": "Local model management",
+    "url": "pages/features/model-management.html",
+    "heading": "Stop sequences",
+    "anchor": "stop-sequences",
+    "body": "The reply ends when the model writes one of these. Type one into the field under Stop sequences and press Enter or Add; each is a chip you can remove, and each becomes a PARAMETER stop line. Newlines, tabs, carriage returns and backslashes show as \\n, \\t, \\r and \\\\, and you type them the same way, so the common…"
   },
   {
     "title": "Local model management",
     "url": "pages/features/model-management.html",
     "heading": "Modelfile safety",
     "anchor": "modelfile-safety",
-    "body": "Save as new model refuses to compile a Modelfile that would smuggle in extra directives via a malicious base tag, system block or template block. The base tag may use letters, digits,., _ and - in any number of / -separated segments, plus one optional :tag - so llama3.1:8b and hf.co/user/repo:Q4_K_M both pass, while…"
+    "body": "Save as new model refuses to compile a Modelfile that would smuggle in extra directives via a malicious base tag, system block or template block. The base tag may use letters, digits,., _ and - in any number of / -separated segments, plus one optional :tag, after an optional host:port/ for a private registry - so…"
   },
   {
     "title": "Per-chat parameters",
@@ -501,14 +529,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/parameters.html",
     "heading": "Simple and Advanced modes",
     "anchor": "simple-advanced",
-    "body": "The panel has two views: Simple - the Thinking toggle, Context Length, the Low VRAM toggle, image scaling, persona, tone and the per-chat Additional instructions box. Deliberately terse so the common knobs are reachable without scrolling. Advanced - adds Temperature, Top-P, Top-K, Min-P, Max Tokens, Repeat Penalty…"
+    "body": "The panel has two views: Simple - the Thinking toggle, Context Length, image scaling, tone and the per-chat Additional instructions box. Deliberately terse so the common knobs are reachable without scrolling. Advanced - adds Temperature, Top-P, Top-K, Min-P, Max Tokens, Repeat Penalty, Frequency and Presence Penalty…"
   },
   {
     "title": "Per-chat parameters",
     "url": "pages/features/parameters.html",
     "heading": "How the values cascade",
     "anchor": "cascade",
-    "body": "What a chat actually sends to the model is a merge of several layers. From broadest to narrowest, with later layers winning: App defaults - a universal fallback: temperature 0.7, top-p 0.95, top-k 40, min-p 0.05, max tokens 4096, context length 8K, repeat penalty 1.1, no frequency or presence penalty, and a random…"
+    "body": "What a chat actually sends to the model is a merge of several layers. From broadest to narrowest, with later layers winning: App defaults - a universal fallback: temperature 0.7, top-p 0.95, top-k 40, min-p 0.05, max tokens 4096, repeat penalty 1.1, no frequency or presence penalty, and a random seed. The context…"
   },
   {
     "title": "Per-chat parameters",
@@ -536,7 +564,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/parameters.html",
     "heading": "Length",
     "anchor": "ref-length",
-    "body": "Context Length (num_ctx) - how much conversation history the model can see at once. Larger windows remember more but use more VRAM. Snaps to power-of-two stops (4K → 1M); a Modelfile value off the stops, such as 2048, still reads as is. Not sent to OpenAI providers - the server decides - but Loach sizes Library…"
+    "body": "Context Length (num_ctx) - how much conversation history the model can see at once. Larger windows remember more but use more VRAM. Snaps to power-of-two stops (4K → 1M); a Modelfile value off the stops, such as 2048, still reads as is. An Ollama chat that hasn’t set its own uses the model’s Modelfile value, or else…"
   },
   {
     "title": "Per-chat parameters",
@@ -550,7 +578,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/parameters.html",
     "heading": "Performance",
     "anchor": "ref-performance",
-    "body": "GPU Layers (num_gpu) - how many model layers to offload to the GPU. Blank = the model’s default when its Modelfile sets one, otherwise Ollama auto-detects; 0 = CPU only; a positive integer = explicit layer count (useful when a model almost fits but its KV cache spills off the GPU). The clear button next to the field…"
+    "body": "GPU Layers (num_gpu) - how many model layers to offload to the GPU. Blank = the model’s default when its Modelfile sets one, otherwise Ollama auto-detects; 0 = CPU only; a positive whole number = explicit layer count (useful when a model almost fits but its KV cache spills off the GPU). The clear button next to the…"
   },
   {
     "title": "Per-chat parameters",
@@ -571,7 +599,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/parameters.html",
     "heading": "Prompt layering",
     "anchor": "ref-prompt-layering",
-    "body": "Persona - defines the assistant’s role (e.g. Code Reviewer, Writing Editor ). Layered into the system prompt at send time. See Personas and tones. Tone - style modifier appended after the system prompt. Falls back to the global default (Settings → General) when not set per chat. Additional instructions (this chat)…"
+    "body": "Tone - style modifier appended after the system prompt. When not set per chat, it falls back to the tone of the chat’s agent, if that sets one, and then to the global default (Settings → General ). The row highlights the tone in effect. See Tones. Additional instructions (this chat) - free-form instructions for this…"
   },
   {
     "title": "Per-chat parameters",
@@ -583,9 +611,9 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Per-chat parameters",
     "url": "pages/features/parameters.html",
-    "heading": "Low VRAM toggle",
-    "anchor": "low-vram",
-    "body": "Ollama-only. Forces smaller batches and a leaner KV cache - useful when you are tight on GPU memory. The per-chat toggle is overridden if Settings → Features → Low VRAM mode is enabled globally; in that case the panel shows the toggle pinned on and disabled with a pointer back to the global setting. See Low VRAM mode."
+    "heading": "Default context length",
+    "anchor": "default-context-length",
+    "body": "Settings → Features → Default context length sets the context window an Ollama chat gets when nothing more specific sets one. Pick 4K, 8K, 16K, 32K, 64K or 128K; it starts at 16K (16,384 tokens), and the onboarding wizard offers the same choice. A bigger window remembers more of the conversation but uses more VRAM…"
   },
   {
     "title": "Per-chat parameters",
@@ -595,32 +623,249 @@ window.LOACH_SEARCH_INDEX = [
     "body": "The Additional instructions (this chat) box at the bottom of the panel holds instructions for this chat only; it saves when you click away. They replace your global custom instructions for this chat. A new chat starts with a copy of the global instructions in this box, so editing the global ones later only reaches…"
   },
   {
-    "title": "Personas and tones",
-    "url": "pages/features/personas.html",
-    "heading": "Personas and tones",
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Agents and tones",
     "anchor": "",
-    "body": "Personas and tones are two thin style layers that compose with the chat’s system prompt at send time. A persona sets the role the model plays; a tone tweaks how it speaks. They’re curated presets that play nicely with your own custom instructions rather than replacing them."
+    "body": "An agent is a saved setup for a kind of work: instructions, optionally a model and its settings, the tools it may use and how many tool rounds a reply gets, plus a tone, starter prompts, a memory switch, a folder and Library sources. Pick one for a chat and the chat works that way until you pick another. A tone is a…"
   },
   {
-    "title": "Personas and tones",
-    "url": "pages/features/personas.html",
-    "heading": "Personas (role)",
-    "anchor": "personas",
-    "body": "Pick one from the Persona row of the chat’s Parameters panel (Ctrl + Shift + P ), or type /persona <name> - for example /persona translator, or /persona none to clear it. A bare /persona tells you which one is on, and the command palette completes the persona ids (code-reviewer, eli5 and so on). The selected persona…"
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "The Agents & Skills page",
+    "anchor": "agents-page",
+    "body": "Agents live on the Agents & Skills page: the robot icon in the sidebar, between Snippets and Models. The page has two tabs, Agents and Skills (see Agent Skills ), and reopens on the one you used last. The Agents tab lists Your agents, sorted by name, then the five Built-in ones, with Import and New agent in the page…"
   },
   {
-    "title": "Personas and tones",
-    "url": "pages/features/personas.html",
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Built-in agents",
+    "anchor": "built-in",
+    "body": "Five agents come with Loach. They are the former personas: a fixed set of instructions each, picked like any other agent. Code Reviewer - bug hunts, security checks, blunt PR feedback. Writing Editor - tightens prose and emails without flattening voice. Brainstorm Partner - diverges first, converges later, pushes…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Making and editing agents",
+    "anchor": "create",
+    "body": "Click New agent - or Create your first agent while you have none - to open the editor, a dialog with five pages listed down its left side. Only the name is required; everything else has a default that leaves the chat as it is. Click one of your agents’ cards to edit it in the same dialog."
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "General",
+    "anchor": "editor-general",
+    "body": "Icon and Name - click the icon to pick one of 21. The name can be up to 80 characters and doesn’t have to be unique. Description - one line of up to 200 characters on what the agent is for. It shows on the card and in the + menu, and it is what other chats’ models are told about a sub-agent. Sub-agent - off by…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Instructions",
+    "anchor": "editor-instructions",
+    "body": "The instructions box - what the agent is for and how it works, up to 50,000 characters. The text is sent ahead of your own instructions with every message, and template variables such as {{USER_NAME}} and {{CURRENT_DATE}} work in it. Tone - Chat’s tone (the default) sets none; pick one of the nine tones and the…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Model",
+    "anchor": "editor-model",
+    "body": "The model picker starts on Chat’s model, which leaves each chat on the model it has. Pick a model from either provider and a chat switches to it when it picks the agent. Under it, Model settings holds four number fields - leave one empty to keep the chat’s own value - followed by a Thinking choice. Setting Accepts…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Tools",
+    "anchor": "editor-tools",
+    "body": "Two choices decide what the agent may use: All tools (the default) is everything the chat would get anyway, and Only selected is just the ones you tick. With Only selected a list of groups appears, each with a Select all link that turns into Clear; nothing ticked means no tools at all. Built-in tools - the built-in…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Knowledge",
+    "anchor": "editor-knowledge",
+    "body": "Library sources - Add from Library links datasets, texts, files and links from your Library. Every chat with the agent draws on them, beside the chat’s own sources and its Space’s. A saved link has a switch, so you can turn a source off without removing it. Folder - Choose… picks a folder in the system dialog, with…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Saving",
+    "anchor": "saving",
+    "body": "Nothing is stored until you press Create agent (Save for an existing agent), the folder and Library sources included - so a new agent can have both from the start. The bottom bar shows Unsaved changes while there are any. If a value is out of range, the save stops, the editor jumps to the page with the problem and…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Duplicating and deleting",
+    "anchor": "duplicate-delete",
+    "body": "Duplicate - opens the new-agent editor with every field copied and the name Name (copy). The copy also starts with the Library sources that are switched on for the original, listed on the Knowledge page so you can take some off first. The folder isn’t copied. Nothing exists until you press Create agent. Delete - asks…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Picking an agent for a chat",
+    "anchor": "pick",
+    "body": "There are four ways to run a chat as an agent: The + menu - click + next to the message box and open Agent, the last entry, which shows the current agent’s name. Its submenu lists No agent, Your agents and the Built-in ones, each with its description and a check mark on the current one, and ends with Manage agents……"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "The agent chip",
+    "anchor": "agent-chip",
+    "body": "The chat’s agent shows as an accent-tinted chip above the message box, first in the row: after it come the tone chip, the chips of any skills the agent preloads or the chat has loaded, any Library source chips and, past a divider, attachments. Hover the chip for the agent’s description; click its × to go back to no…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "A Space’s default agent",
+    "anchor": "space-default",
+    "body": "A Space can name the agent its new chats start as: open the Space’s Settings tab and choose one under Default agent. The message box on the Space’s page then already shows that agent’s chip. Pick another agent, or No agent, before your first message to start that one chat differently. Chats that already exist, and…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Starter prompts",
+    "anchor": "starter-prompts",
+    "body": "An empty chat that runs as one of your agents with starter prompts shows them as the pills under the message box, in place of the usual new-chat pills. Click one to put its text in the message box; it isn’t sent until you send it. Built-in agents have no starter prompts, so they keep the usual pills."
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "What an agent sets and what wins",
+    "anchor": "what-applies",
+    "body": "Some of an agent is read fresh with every message, and some is copied onto the chat at the moment you pick it. The difference decides what you can still change in the chat and what an edit to the agent reaches. Part What happens in the chat Instructions Sent first with every message, ahead of your own instructions.…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "When edits reach existing chats",
+    "anchor": "edits-reach",
+    "body": "From the next message - instructions, tone, the memory switch, Library sources, the tool list, preloaded skills and the round limit. Every chat using the agent follows an edit to these with its next message. Only when picked again - the model and the model settings. Chats that already run as the agent stay as they…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Import and export",
+    "anchor": "import-export",
+    "body": "Export in the … menu of one of your agents saves it as a Markdown file named after the agent: a --- header with its settings, then its instructions. --- name: \"Code Reader\" description: \"Finds where things are in a project folder\" icon: search model: \"ollama/qwen3:8b\" tools: builtin:list_directory…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Claude Code agent files",
+    "anchor": "claude-code-files",
+    "body": "Agent files written for Claude Code import too, as far as Loach has the same things: Name, description and instructions - come across as they are. Tools - Claude Code’s tool names are mapped to the file tools: Read to read_file, Grep to search_files, Glob to find_files, LS to list_directory, Write to write_file, and…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Backups",
+    "anchor": "backups",
+    "body": "A full backup includes your agents and their Library links, and chats and Spaces keep their agent through a restore. An agent’s folder is left out, as a chat’s is: a path means nothing on another machine. Because backups now hold agents, Loach 1.7 and older refuse to restore one made by 1.8 or later."
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
     "heading": "Tones (style)",
     "anchor": "tones",
-    "body": "A tone is appended after the persona and your instructions, biasing the delivery without changing the role. Default - the model’s natural voice, no override. Direct - leads with the point; drops hedges and preamble. Detailed - thorough coverage with caveats and reasoning. Casual - plain English, conversational.…"
+    "body": "A tone is appended after the agent’s instructions and yours, biasing the delivery without changing the role. Default - the model’s natural voice, no override. Direct - leads with the point; drops hedges and preamble. Detailed - thorough coverage with caveats and reasoning. Casual - plain English, conversational.…"
   },
   {
-    "title": "Personas and tones",
-    "url": "pages/features/personas.html",
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
     "heading": "How they stack",
     "anchor": "how-they-stack",
-    "body": "At send time the system prompt is assembled in this order: Persona - the role, first. Your instructions - whichever applies: the Space’s instructions, else the chat’s own, else your global ones (see precedence ), with the date preamble, any full-text sources and memory around them. Tone - the style modifier, last.…"
+    "body": "At send time the system prompt is assembled in this order: Folder note and project instructions - when the chat has a working folder and its agent allows a file tool. Loaded skills - the instructions of the skills loaded in the chat, the agent’s preloaded ones included. The agent’s instructions - the role. Your…"
+  },
+  {
+    "title": "Agents and tones",
+    "url": "pages/features/agents.html",
+    "heading": "Private Chat",
+    "anchor": "private-chat",
+    "body": "Private Chat has no agents: no Agent menu, no @ list, no slash commands, no tools and no sub-agents, and your own agents can’t be used there. Its panel still has a Persona row of pills instead - None and the same five roles as the built-in agents - next to a Tone row with the nine tones. It layers them the same way…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Sub-agents",
+    "anchor": "",
+    "body": "A sub-agent is one of your agents that a chat’s model can hand a self-contained task to. It works on the task in a fresh conversation of its own, with its own instructions and tools, and only its final answer comes back - so the files and search results it went through never fill the chat’s context window."
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "What they are for",
+    "anchor": "why",
+    "body": "Exploring a folder, searching, or reading a lot to answer one question fills a context window with material the model needs only long enough to reach the answer. A small local model runs out of room fast. Hand that reading to a sub-agent and the chat’s model gets back a few paragraphs - the findings, file paths or…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Turning sub-agents on",
+    "anchor": "enable",
+    "body": "Two switches have to be on, and one of them already is: Settings → Tools → Sub-agents - the app-wide switch, on by default. It is the last row of the Tools tab: “Lets the model hand a task to one of your agents with Sub-agent on. Only its answer comes back, saving context.” Sub-agent, per agent - off by default. Open…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Who may hand tasks to whom",
+    "anchor": "allow-lists",
+    "body": "A chat with no agent, or a built-in one - may hand tasks to every agent that has Sub-agent on. A chat running as one of your agents - the same, if that agent’s tools are set to All tools. If they are set to Only selected, only the agents ticked under Sub-agents on its Tools page. Never itself - a chat’s own agent is…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "When the model is offered it",
+    "anchor": "when-offered",
+    "body": "The model can only delegate in a reply where all of this holds: the Sub-agents switch is on; there is at least one sub-agent the chat may hand tasks to; the chat has at least one other tool for that reply - a built-in tool, the file tools, an MCP tool or skills - or its agent ticks a sub-agent in its tool list. So…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "How a hand-off works",
+    "anchor": "how-it-works",
+    "body": "The model calls a built-in tool named delegate with two things: the sub-agent’s name and the task. The sub-agent can’t see the chat, so the task has to carry everything it needs - what to find out or do, any paths or names, and what to put in the answer. The call itself never asks for approval. The sub-agent then…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "What the sub-agent gets, and doesn’t",
+    "anchor": "what-it-gets",
+    "body": "Part For a hand-off Instructions Its own agent’s instructions, with template variables filled in and the date line when that is on. Loach adds a note that it is working for another assistant, which sees only its final reply, so it should answer completely and not ask questions back. The conversation None of it. It…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Following its work",
+    "anchor": "live-cards",
+    "body": "While it works - the reply’s tool line reads Working with agent … and, while collapsed, shows the last two lines of what the sub-agent is writing or thinking. The delegate card - expand the tool-call block and the hand-off is a card titled delegate → agent. Open it for its arguments (the agent and the task), a…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Approvals",
+    "anchor": "approvals",
+    "body": "A sub-agent’s tool calls ask for approval exactly as the chat’s own do, and the card names the agent: “Allow the agent agent to …?” for a file change or a script, or “Allow server to run tool for the agent agent?” for an MCP tool. The buttons are the usual ones. It runs in the same chat, so an Allow tool for this…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Handing off a task yourself: /delegate",
+    "anchor": "delegate-command",
+    "body": "You don’t have to wait for the model to decide. Type /delegate <agent> <task> and the task is sent as your message, handed to that sub-agent first, and the chat’s model then reads the sub-agent’s answer and replies with it. /delegate Code Reader: find where login is handled and list the files involved The name comes…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Rounds and other limits",
+    "anchor": "limits",
+    "body": "A sub-agent’s rounds come out of the reply’s own tool rounds - 10 by default, or the Max tool rounds of the chat’s agent. The reply keeps one round back to answer with, and the sub-agent gets at most its own agent’s Max tool rounds of the rest. Reply’s limit When it delegates Sub-agent’s own limit Rounds the…"
+  },
+  {
+    "title": "Sub-agents",
+    "url": "pages/features/sub-agents.html",
+    "heading": "Providers and Private Chat",
+    "anchor": "providers-private-chat",
+    "body": "Sub-agents work the same with Ollama and with an OpenAI-compatible server. Private Chat never has them: it has no tools, no agents and no slash commands."
   },
   {
     "title": "Custom instructions",
@@ -648,7 +893,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/custom-instructions.html",
     "heading": "What else goes into the system prompt",
     "anchor": "other-layers",
-    "body": "The winning instructions are the core of the system prompt, but not all of it. Around them, Loach adds: Persona and tone - the persona goes first (after the folder note and project instructions, when the chat has a working folder) and the tone last. See Personas and tones. Date preamble - a one-line date, weekday and…"
+    "body": "The winning instructions are the core of the system prompt, but not all of it. Around them, Loach adds: Agent and tone - when the chat runs as an agent, the agent’s instructions go in front of yours. The tone goes last: the chat’s own, else its agent’s, else your default. See what an agent sets and Tones. Folder note…"
   },
   {
     "title": "Custom instructions",
@@ -662,14 +907,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/custom-instructions.html",
     "heading": "Project instructions (LOACHFILE.md)",
     "anchor": "loachfile",
-    "body": "When a chat works in a folder (with Settings → Tools → Workspace files on), a LOACHFILE.md at the folder’s root is added to every message: how to run the tests, what not to touch, house style. It’s read fresh each time, so an edit applies to your next message, and only its first 32 KB is used. It’s added at the very…"
+    "body": "When a chat works in a folder (with Settings → Tools → Workspace files on), a LOACHFILE.md at the folder’s root is added to every message: how to run the tests, what not to touch, house style. A folder without one uses the CLAUDE.md or AGENTS.md it may already keep for another coding agent, unless you switch Use…"
   },
   {
     "title": "Custom instructions",
     "url": "pages/features/custom-instructions.html",
     "heading": "Template variables",
     "anchor": "template-variables",
-    "body": "Global instructions, Space instructions and per-chat instructions can use these placeholders; Loach substitutes them each time it sends a message. Snippet bodies can use them too - there they’re filled in when the snippet runs. Placeholders typed into an ordinary message, or inside a source, are sent as written. The…"
+    "body": "Global instructions, Space instructions, per-chat instructions and an agent’s instructions can use these placeholders; Loach substitutes them each time it sends a message. Snippet bodies can use them too - there they’re filled in when the snippet runs. Placeholders typed into an ordinary message, or inside a source…"
   },
   {
     "title": "Custom instructions",
@@ -690,7 +935,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/generation-stats.html",
     "heading": "What you see",
     "anchor": "what-you-see",
-    "body": "The chip reads like ⏱ 42.3 tok/s · 512 tok · 12.10s: Tokens per second - how fast the reply was generated. Useful for comparing models on your hardware at a glance. Tokens - the completion tokens of this reply; the prompt isn’t counted. When the model used tools, every round of the reply is added up. Elapsed time…"
+    "body": "The chip reads like ⏱ 42.3 tok/s · 512 tok · 12.10s: Tokens per second - how fast the reply was generated. Useful for comparing models on your hardware at a glance. Tokens - the completion tokens of this reply; the prompt isn’t counted. When the model used tools, every round of the reply is added up, along with what…"
   },
   {
     "title": "Generation stats",
@@ -704,7 +949,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/generation-stats.html",
     "heading": "Stopped and failed replies",
     "anchor": "cancelled-replies",
-    "body": "The numbers arrive only when a reply completes. A reply you stop, one that Respond now pre-empts, and one that ends in an error - including one the server cuts off mid-reply - keep their partial text but get no chip. See Concurrency & queue for details on how partial output is preserved."
+    "body": "The numbers arrive only when a reply completes. A reply you stop, one that Respond now pre-empts, and one that ends in an error - including one the server cuts off mid-reply - keep their partial text but get no chip. See Concurrency & queue for details on how partial output is preserved. A reply that ran into a limit…"
   },
   {
     "title": "Generation stats",
@@ -746,7 +991,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/markdown.html",
     "heading": "Regenerate the last reply",
     "anchor": "regenerate",
-    "body": "The last assistant message in a chat carries a Regenerate action, and the /regenerate slash command does the same. Triggering it drops the existing reply, re-sends the preceding user turn - images included - and streams a fresh answer in its place. Useful when the model wanders off, hallucinates, or you just want a…"
+    "body": "The last assistant message in a chat carries a Regenerate action, and the /regenerate slash command does the same. Triggering it re-sends the preceding user turn - images included - and streams a fresh answer in place of the old one. The old reply stays until the new one starts, so a regenerate you cancel while it…"
   },
   {
     "title": "Markdown rendering",
@@ -760,7 +1005,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/markdown.html",
     "heading": "Tool-call blocks",
     "anchor": "tool-calls",
-    "body": "When the model calls tools - whether a built-in tool or one served by an MCP server - the calls collapse into a single header above the answer, styled like the thinking block: “Called tool tool” for one call, “Called N tools” for more, “Calling tool tool…” or “Calling tools…” while they run, and “Waiting for your…"
+    "body": "When the model calls tools - a built-in tool, a file tool in the chat’s working folder, a script, a skill or one served by an MCP server - the calls collapse into a single header above the answer, styled like the thinking block: “Called tool tool” for one call, “Called N tools” for more, “Calling tool tool…” or…"
+  },
+  {
+    "title": "Markdown rendering",
+    "url": "pages/features/markdown.html",
+    "heading": "Notes at the end of a reply",
+    "anchor": "reply-notes",
+    "body": "When a reply ends for a reason other than the model finishing, Loach says so in an italic ⚠ line under whatever text arrived. These lines are for you: they stay in the transcript but are left out of what goes back to the model with your next message. An error - the provider failed or dropped the connection. See…"
   },
   {
     "title": "LaTeX math",
@@ -823,7 +1075,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/slash-commands.html",
     "heading": "Slash commands",
     "anchor": "",
-    "body": "Type / as the first character in the composer to open the command palette - a floating list that filters as you type. It is the fastest way to run chat actions, switch model or persona, manage memory, fetch a URL and more without lifting your hands off the keyboard."
+    "body": "Type / as the first character in the composer to open the command palette - a floating list that filters as you type. It is the fastest way to run chat actions, switch model or agent, load a skill, manage memory, fetch a URL and more without lifting your hands off the keyboard."
   },
   {
     "title": "Slash commands",
@@ -851,13 +1103,13 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/slash-commands.html",
     "heading": "Chat",
     "anchor": "cmd-chat",
-    "body": "Command What it does /new Start a new chat. It lands in the active Space when there is one (the Space you’re viewing, or one picked with /space ). Typed on a Space’s page, it opens the new chat and takes along any Library sources you picked in that page’s composer. /clear Delete every message in the current chat…"
+    "body": "Command What it does /new Start a new chat. Typed on a Space’s page, it creates the chat in that Space, opens it and takes along any Library sources you picked in that page’s composer. A chat you’ve just started from a Space’s page counts too, until you open another chat or page. Anywhere else the new chat is outside…"
   },
   {
     "title": "Slash commands",
     "url": "pages/features/slash-commands.html",
-    "heading": "Model & persona",
-    "anchor": "cmd-model-persona",
+    "heading": "Model & agent",
+    "anchor": "cmd-model-agent",
     "body": "Command What it does /model [name] Switch the current chat’s model. An exact model id or display name wins; otherwise every model whose id or name contains what you typed matches, and several matches are listed so you can be more specific. When Ollama and an OpenAI-compatible server both have a model with the same…"
   },
   {
@@ -865,7 +1117,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/slash-commands.html",
     "heading": "Listings",
     "anchor": "cmd-listings",
-    "body": "Command What it lists /list models Every model from both providers, with its provider. /list personas The built-in personas and what each does. /list spaces Your Spaces, marking the active one. /list snippets Your Snippets, with any pinned model and the start of the prompt. /list mcp Your MCP servers, enabled or…"
+    "body": "Command What it lists /list models Every model from both providers, with its provider. /list agents The built-in agents, then your own with the model each one sets, and what each does. /list spaces Your Spaces. The one whose page is open - or whose page you started the current chat from - is marked active. /list…"
   },
   {
     "title": "Slash commands",
@@ -879,7 +1131,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/slash-commands.html",
     "heading": "Memory & Spaces",
     "anchor": "cmd-memory-spaces",
-    "body": "The memory commands work on one list: on a Space’s page, that Space’s; otherwise the open chat’s Space; for a chat outside any Space, the active Space if there is one; otherwise your global memories. See Spaces and Memory. Command What it does /remember <fact> Save a fact to that list. Refused when the Space’s memory…"
+    "body": "The memory commands work on one list: on a Space’s page, that Space’s; in a chat that belongs to a Space, that Space’s; anywhere else, your global memories. See Spaces and Memory. Command What it does /remember <fact> Save a fact to that list. Refused when the Space’s memory is switched off - or, outside a Space…"
   },
   {
     "title": "Slash commands",
@@ -919,6 +1171,13 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Context & compaction",
     "url": "pages/features/context-compaction.html",
+    "heading": "When the window fills up",
+    "anchor": "cut-off",
+    "body": "The prompt and the reply share the window. If they fill it while the model is still answering, the reply stops and ends with an italic line: ⚠ Cut off: the context window is full. That is a different limit from Max Tokens, which caps the reply alone and ends it with ⚠ Cut off at the Max Tokens limit - raising Max…"
+  },
+  {
+    "title": "Context & compaction",
+    "url": "pages/features/context-compaction.html",
     "heading": "Compact context",
     "anchor": "compact",
     "body": "Press Compact context in the bar’s popover, or use the /compact slash command. Loach asks the chat’s own model to summarise the older turns as short bullet points - your goals, decisions, key facts and open threads - and keeps that summary with the chat’s instructions. The four most recent messages stay as they are…"
@@ -928,7 +1187,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/context-compaction.html",
     "heading": "When you can compact",
     "anchor": "when-available",
-    "body": "The popover button - enabled once the chat has at least six messages that haven’t been compacted yet and at least a quarter of the window is in use. /compact - only needs the six messages. Not while busy - a chat whose reply is streaming or waiting in the queue can’t be compacted, and only one chat compacts at a…"
+    "body": "The popover button - enabled once the chat has at least six messages that haven’t been compacted yet and at least a quarter of the window is in use. /compact - only needs the six messages. Not while a reply is running - the summary is written by the model, so compaction is refused while a reply is streaming, waiting…"
   },
   {
     "title": "Context & compaction",
@@ -998,7 +1257,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/concurrency.html",
     "heading": "Replies waiting for your approval",
     "anchor": "tool-approvals",
-    "body": "When a reply pauses on a tool approval card - an MCP tool call, or a change to a file in the chat’s folder - it keeps its turn, so other chats queue behind it until you answer - or until the card times out unanswered after 10 minutes. If the card is in a chat you aren’t looking at, Loach shows a notice with an Open…"
+    "body": "When a reply pauses on a tool approval card - an MCP tool call, a script the model wants to run, or a change to a file in the chat’s folder - it keeps its turn, so other chats queue behind it until you answer - or until the card times out unanswered after 10 minutes. If the card is in a chat you aren’t looking at…"
   },
   {
     "title": "Concurrency & queue",
@@ -1061,21 +1320,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/private-chat.html",
     "heading": "Shaping layers",
     "anchor": "shaping-layers",
-    "body": "Private Chat reuses the same prompt-shaping layers as a regular chat - just with a few deliberate omissions. Set them in the parameters panel (the sliders icon in the header); the active persona and tone show as chips above the composer, where you can remove them: Persona - any of the personas. Tone - pick any tone…"
+    "body": "Private Chat shapes the prompt with a persona, a tone and your own instructions - a smaller set than a regular chat has. Agents can’t be picked here: there is no Agent menu, @ list or /agent. Set the layers in the parameters panel (the sliders icon in the header); the active persona and tone show as chips above the…"
   },
   {
     "title": "Private Chat",
     "url": "pages/features/private-chat.html",
     "heading": "Parameters panel",
     "anchor": "parameters",
-    "body": "A trimmed-down version of the regular parameters panel: Thinking (for models that support it), Context Length, Low VRAM and a reset button, with no Advanced view. A note at the top says whether you are on the app defaults, the model’s Modelfile defaults or your own changes. The request carries exactly what the panel…"
+    "body": "A trimmed-down version of the regular parameters panel: Thinking (for models that support it), Context Length and a reset button, with no Advanced view. A note at the top says whether you are on the app defaults, the model’s Modelfile defaults or your own changes. The request carries exactly what the panel shows…"
   },
   {
     "title": "Spaces",
     "url": "pages/features/spaces.html",
     "heading": "Spaces",
     "anchor": "",
-    "body": "A Space is a long-lived workspace built around a project: a codebase, a research question, an ongoing piece of writing. It bundles instructions, reference sources, a memory and a default model. Every chat in a Space - started there or moved in later - inherits that context automatically."
+    "body": "A Space is a long-lived workspace built around a project: a codebase, a research question, an ongoing piece of writing. It bundles instructions, reference sources, a memory, a default model and a default agent. Every chat in a Space - started there or moved in later - inherits that context automatically."
   },
   {
     "title": "Spaces",
@@ -1096,7 +1355,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/spaces.html",
     "heading": "The Settings tab",
     "anchor": "settings",
-    "body": "Default model - the model new chats in the Space start with. Pick Default model at the top of the list to use your default model from Settings → General. Switching model inside a chat still wins. Memory - whether new facts from the Space’s chats are saved. See Space memory. How sources reach the model - Auto, Full…"
+    "body": "Default model - the model new chats in the Space start with. Pick Default model at the top of the list to use your default model from Settings → General. Switching model inside a chat still wins. Default agent - the agent new chats in the Space start as: a built-in one or one of yours, or No agent. The chat gets the…"
   },
   {
     "title": "Spaces",
@@ -1152,7 +1411,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/memory.html",
     "heading": "How facts are captured",
     "anchor": "how-facts-are-captured",
-    "body": "After each finished reply, Loach makes a second, hidden call to the same provider and model you’re chatting with and asks it to pick out durable facts about you - things that would still be true, and worth knowing, in an unrelated chat a month from now. It runs in the background once the model is free: while another…"
+    "body": "After each finished reply, Loach makes a second, hidden call to the same provider and model you’re chatting with and asks it to pick out durable facts about you - things that would still be true, and worth knowing, in an unrelated chat a month from now. On Ollama the call uses the chat’s own context length and GPU…"
   },
   {
     "title": "Memory",
@@ -1180,14 +1439,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/memory.html",
     "heading": "Saving a fact yourself: /remember",
     "anchor": "remember",
-    "body": "Type /remember <fact> in the composer to save a fact directly. In a chat inside a Space it goes to that Space’s memory, and so it does while a Space is active - one you’re viewing or picked with /space; anywhere else it goes to global memories. It follows the same switches: if that Space’s memory is off, or global…"
+    "body": "Type /remember <fact> in the composer to save a fact directly. On a Space’s page, or in a chat inside a Space, it goes to that Space’s memory; anywhere else it goes to global memories. It follows the same switches: if that Space’s memory is off, or global memories are off, Loach tells you so - and where to turn it on…"
   },
   {
     "title": "Memory",
     "url": "pages/features/memory.html",
     "heading": "What the model sees",
     "anchor": "what-the-model-sees",
-    "body": "Facts go into the system prompt of each message as short bulleted lists: a --- Global memory --- block and, in a Space, a --- Space memory --- block, after your instructions. Each list sends the newest facts that fit within 60 facts and about 6,000 characters (roughly 1,500 tokens), so a long list can’t crowd a small…"
+    "body": "Facts go into the system prompt of each message as short bulleted lists: a --- Global memory --- block and, in a Space, a --- Space memory --- block, after your instructions and any full-text sources. Each list sends the newest facts that fit within 60 facts and about 6,000 characters (roughly 1,500 tokens), so a…"
+  },
+  {
+    "title": "Memory",
+    "url": "pages/features/memory.html",
+    "heading": "Agents and memory",
+    "anchor": "agents",
+    "body": "Each of your agents has a Memory switch, on the Knowledge page of its editor (Agents & Skills → Agents ). It’s on by default, and the built-in agents always have it on. Switch it off for an agent that should work without knowing you - a translator or a proofreader, say - and the chats that run as it: Get no memories…"
   },
   {
     "title": "Memory",
@@ -1201,7 +1467,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/library.html",
     "heading": "Library",
     "anchor": "",
-    "body": "The Library keeps the texts, files and links you give your models in one place - saved once, used in any chat or Space. Sources are linked, not copied: edit an item in the Library and every chat and Space using it gets the new version with its next message."
+    "body": "The Library keeps the texts, files and links you give your models in one place - saved once, used in any chat, Space or agent. Sources are linked, not copied: edit an item in the Library and every chat, Space and agent using it gets the new version with its next message."
   },
   {
     "title": "Library",
@@ -1236,7 +1502,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/library.html",
     "heading": "Using sources in a chat",
     "anchor": "using-sources",
-    "body": "+ → From Library - opens a picker with the same four tabs and a search box. Tick datasets and items, then Add to chat. The footer estimates the tokens and says how they’ll reach the model: Fits in full, Will be searched or Will be cut short (see How sources reach the model ). Sources the chat already has are marked…"
+    "body": "+ → Add from Library - opens the Add from Library picker, with the same four tabs and a search box. Tick datasets and items, then Add to chat. The footer estimates the tokens and says how they’ll reach the model: Fits in full, Will be searched or Will be cut short (see How sources reach the model ). Sources the chat…"
   },
   {
     "title": "Library",
@@ -1244,6 +1510,13 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "In a Space",
     "anchor": "in-a-space",
     "body": "On a Space’s Sources tab, From Library links datasets and items to the Space, next to the files uploaded to it. Every chat in the Space can use them, and each source has a switch to keep it in the Space without using it. Library sources don’t count toward the Space’s 200 MB upload limit, and deleting the Space leaves…"
+  },
+  {
+    "title": "Library",
+    "url": "pages/features/library.html",
+    "heading": "In an agent",
+    "anchor": "in-an-agent",
+    "body": "An agent you made can bring sources of its own. On the Knowledge page of its editor (Agents & Skills → Agents ), Library sources has an Add from Library button that links datasets and items to the agent; each one has a button to remove it and, once the agent is saved, a switch to keep it linked without using it.…"
   },
   {
     "title": "Library",
@@ -1278,7 +1551,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/library.html",
     "heading": "Where your sources go",
     "anchor": "privacy",
-    "body": "The Library lives in Loach’s local database and works offline - fetching a link and a remote embedding model are the only parts that need the network. With an Ollama embedding model, indexing and search stay on your machine (or the Ollama server you’ve set). With an OpenAI-compatible embedding model, the text of your…"
+    "body": "The Library lives in Loach’s local database and works offline - fetching a link and a remote embedding model are the only parts that need the network. With an Ollama embedding model, indexing and search stay on your machine (or the Ollama server you’ve set). With an API embedding model, the text of your sources - and…"
   },
   {
     "title": "Snippets",
@@ -1313,7 +1586,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/snippets.html",
     "heading": "The Snippets page",
     "anchor": "library",
-    "body": "The Snippets tab shows a tile grid, most recently created or edited first. Each tile shows the start of the prompt, the pinned model (or Default model) and when it was last changed. Click a tile to edit it; its … menu has Run, Run in Space, Edit and Delete. Deleting asks for confirmation and can’t be undone. A Search…"
+    "body": "At the top of the page sit two buttons - New-chat pills and New snippet - and, under the description, the Variables panel. Below them, a count says how many snippets you have, above a tile grid with the most recently created or edited first. Each tile shows the start of the prompt, the pinned model (or Default model)…"
+  },
+  {
+    "title": "Snippets",
+    "url": "pages/features/snippets.html",
+    "heading": "New-chat pills",
+    "anchor": "new-chat-pills",
+    "body": "A new, empty chat shows four pills under the message box. Out of the box they are suggestions - starter prompts such as Explain a concept, Draft an email, Debug an error or Weigh pros and cons. Loach has five sets of four, each with one pill for learning, one for writing, one for code and one for thinking, and it…"
   },
   {
     "title": "Snippets",
@@ -1348,14 +1628,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/folders-labels.html",
     "heading": "How the sidebar is organised",
     "anchor": "sidebar-groups",
-    "body": "Chats are grouped by recency - Pinned, Today, Yesterday, This week, Older - with a Folders section between Pinned and the date groups whenever a folder exists. Each row can carry a few markers: Icons - a pin on pinned chats, a fork on forked chats, and the Spaces icon on chats that belong to a Space (shown only when…"
+    "body": "Chats are grouped by recency - Pinned, Today, Yesterday, This week, Older chats - with a Folders section between Pinned and the date groups whenever a folder exists. As you scroll, the heading of the group at the top of the list stays in view, so you can always tell which group the rows under it belong to. Each row…"
   },
   {
     "title": "Chat folders & labels",
     "url": "pages/features/folders-labels.html",
     "heading": "Folders",
     "anchor": "folders",
-    "body": "Drag one chat row onto another. Loach asks for a folder name and files both chats into it; if the chat you drop onto is already in a folder, the dragged chat simply joins that folder. Folders are flat - they never nest. A new folder opens expanded, each folder shows how many chats it holds, and Loach remembers which…"
+    "body": "Drag one chat row onto another. Loach asks for a folder name and files both chats into it; if the chat you drop onto is already in a folder, the dragged chat simply joins that folder. Or skip the dragging: Move to folder in a chat’s row menu lists every folder, with a check mark on the one the chat is in, followed by…"
   },
   {
     "title": "Chat folders & labels",
@@ -1453,7 +1733,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/import-export.html",
     "heading": "Fork a chat",
     "anchor": "fork",
-    "body": "Fork this chat clones a conversation into a brand-new chat - same title, model, Space, sidebar folder, working folder, instructions and parameters, plus its Library sources, how those sources reach the model and its image scaling - so you can branch a tangent without disturbing the original. Fork it from the chat…"
+    "body": "Fork this chat clones a conversation into a brand-new chat - same title, model, agent, Space, sidebar folder, working folder, instructions and parameters, plus its Library sources, how those sources reach the model, the skills loaded in it and its image scaling - so you can branch a tangent without disturbing the…"
   },
   {
     "title": "Attachments",
@@ -1467,7 +1747,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/attachments.html",
     "heading": "Adding files",
     "anchor": "adding-files",
-    "body": "+ menu - Add files opens the native file picker; pick as many files as you like. Ctrl + U opens the same picker. Drag and drop - drop files anywhere in the window while a message box is on screen. The box reads Drop files here to attach while you drag. Drops are refused while a dialog such as Settings is open over…"
+    "body": "+ menu - Attach files opens the native file picker; pick as many files as you like. Ctrl + U opens the same picker. Drag and drop - drop files anywhere in the window while a message box is on screen. The box reads Drop files here to attach while you drag. Drops are refused while a dialog such as Settings is open over…"
   },
   {
     "title": "Attachments",
@@ -1481,7 +1761,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/attachments.html",
     "heading": "How attachments enter the prompt",
     "anchor": "how-it-works",
-    "body": "When you send, your typed prompt comes first, followed by one block per text file or document, in the order you added them. Each block opens with a header naming the file (“Attached file”, “Attached PDF” or “Attached Word document”), so the model knows what it is looking at. Pages pulled in by web fetch come after…"
+    "body": "When you send, your typed prompt comes first, followed by one block per text file or document, in the order you added them. Each block opens with a header naming the file (“Attached file”, “Attached PDF” or “Attached Word document”), so the model knows what it is looking at, and a line telling it that the contents…"
   },
   {
     "title": "Attachments",
@@ -1509,7 +1789,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/attachments.html",
     "heading": "Previews",
     "anchor": "previews",
-    "body": "Click a chip - in the message box or on a sent message - to preview it without leaving the chat. This covers files you attached, images returned by MCP tools and PDFs produced by the built-in pdf tool alike. Loach picks the viewer based on what the file is: Images - open in a lightbox with a Save button. Click the…"
+    "body": "Click a chip - in the message box or on a sent message - to preview it without leaving the chat. This covers files you attached, images returned by MCP tools and PDFs produced by the built-in pdf tool alike. When you reopen a chat, its attachments load as their messages come into view, so a thumbnail can stay grey…"
   },
   {
     "title": "Voice dictation",
@@ -1540,6 +1820,34 @@ window.LOACH_SEARCH_INDEX = [
     "body": "The mic button only appears when the system web view exposes the Web Speech API. Where it doesn’t, the button is hidden rather than showing a button that does nothing. In practice: Windows - WebView2 exposes the API, so the button shows. Linux - usually hidden: most WebKitGTK builds don’t provide the API. macOS…"
   },
   {
+    "title": "Read aloud",
+    "url": "pages/features/read-aloud.html",
+    "heading": "Read aloud",
+    "anchor": "",
+    "body": "Read aloud in an assistant reply’s … menu speaks the reply with your system’s own voices. There is nothing to set up and no model involved: Loach hands the text to the speech engine your system already has."
+  },
+  {
+    "title": "Read aloud",
+    "url": "pages/features/read-aloud.html",
+    "heading": "Reading a reply",
+    "anchor": "use",
+    "body": "Open the … menu below an assistant reply and pick Read aloud. While the reply is being read, the menu button shows a pulsing speaker and the item reads Stop reading. One reply at a time - starting another reply stops the one being read. Finished replies only - the item is greyed out while that reply is still…"
+  },
+  {
+    "title": "Read aloud",
+    "url": "pages/features/read-aloud.html",
+    "heading": "What is read, and what is skipped",
+    "anchor": "what-is-read",
+    "body": "Loach reads the answer the way you would read it out, not the Markdown behind it. The thinking trace and tool-call blocks above the answer aren’t part of it. Read - paragraphs, headings, list items and quotes, with a pause between them, and tables row by row. Inline code and inline formulas are read as their text. A…"
+  },
+  {
+    "title": "Read aloud",
+    "url": "pages/features/read-aloud.html",
+    "heading": "Voices and where it works",
+    "anchor": "voices",
+    "body": "Read aloud uses the speech engine and voices of your operating system, through the web view Loach runs in. Loach has no voice, speed or language setting of its own: it reads with your system’s default voice, whatever language the reply is in. To change the voice or its speed, use your system’s text-to-speech…"
+  },
+  {
     "title": "Web fetch",
     "url": "pages/features/web-fetch.html",
     "heading": "Web fetch",
@@ -1551,14 +1859,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/web-fetch.html",
     "heading": "Off by default",
     "anchor": "opt-in",
-    "body": "Loach is offline-first. Web fetch is the only switch in Settings → Tools that reaches out to the network on your behalf, so it ships off. Turn it on there when you want it - or type /web-fetch on (and /web-fetch off) in the composer - or leave it off if you would rather everything stay strictly local. The onboarding…"
+    "body": "Loach is offline-first, and web fetch reaches out to the network on your behalf, so it ships off. Turn it on in Settings → Tools when you want it - or type /web-fetch on (and /web-fetch off) in the composer - or leave it off if you would rather everything stay strictly local. The onboarding wizard ’s Tools step…"
   },
   {
     "title": "Web fetch",
     "url": "pages/features/web-fetch.html",
     "heading": "How it works",
     "anchor": "how-it-works",
-    "body": "When you send a message, Loach scans the text you typed for URLs. Only those are fetched: the model can’t ask Loach to fetch a page on its own. Punctuation right after a link, such as a full stop or the bracket closing an aside, is left off the URL, but a bracket that is part of it stays - (see…"
+    "body": "When you send a message, Loach scans the text you typed for URLs. Only those are fetched: the model can’t ask Loach to fetch a page on its own. Since it isn’t a tool the model calls, web fetch works with any model, and an agent’s tool list doesn’t affect it. Punctuation right after a link, such as a full stop or the…"
   },
   {
     "title": "Web fetch",
@@ -1586,14 +1894,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/share-message.html",
     "heading": "Share a message",
     "anchor": "",
-    "body": "Share in any message’s … menu - your prompts and the model’s replies alike - opens a dialog with two tabs: the message as text, or the message drawn as a chat-bubble image. Loach uploads nothing itself: sharing hands text to your browser or leaves an image on your clipboard."
+    "body": "Share in any message’s … menu - your prompts and the model’s replies alike - opens a dialog with two tabs: the message as text, or the message drawn as a chat-bubble image. Loach uploads nothing itself: sharing hands text to your browser or leaves an image on your clipboard. On a reply that is still streaming, Share…"
   },
   {
     "title": "Share a message",
     "url": "pages/features/share-message.html",
     "heading": "As text",
     "anchor": "as-text",
-    "body": "The message as written, markdown and all. Copy puts it on the clipboard, or hand it to Facebook, X, Reddit or LinkedIn: Loach opens that network’s composer in your browser with the text pre-filled, trimmed to the length each one accepts (about 270 characters on X). Copy always takes the full text; the network buttons…"
+    "body": "The message as written, markdown and all. Copy puts it on the clipboard, or hand it to Facebook, X, Reddit or LinkedIn: Loach opens that network’s composer in your browser with the text pre-filled, trimmed to the length each one accepts (about 270 characters on X). Copy always takes the full text. When a message is…"
   },
   {
     "title": "Share a message",
@@ -1621,14 +1929,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/temporal-awareness.html",
     "heading": "How it decides to fire",
     "anchor": "how-it-fires",
-    "body": "Before each message, Loach checks your instructions - global, Space or per-chat - for the {{CURRENT_*}} placeholders. Memories and sources are left alone: a placeholder inside one of them is sent as plain text and doesn’t count. The placeholders are: {{CURRENT_DATE}}, {{CURRENT_TIME}}, {{CURRENT_WEEKDAY}}…"
+    "body": "Before each message, Loach checks your instructions - global, Space or per-chat - and the instructions of the chat’s agent, if it has one, for the {{CURRENT_*}} placeholders. Memories and sources are left alone: a placeholder inside one of them is sent as plain text and doesn’t count. The placeholders are…"
   },
   {
     "title": "Temporal awareness",
     "url": "pages/features/temporal-awareness.html",
     "heading": "Why the time isn’t included",
     "anchor": "no-time",
-    "body": "The automatic line carries the date, weekday and timezone, but not the time of day. It sits at the very start of the system prompt, and Ollama reuses the start of a prompt it has already processed to answer follow-ups faster. A clock that changed every minute would break that on almost every message and force the…"
+    "body": "The automatic line carries the date, weekday and timezone, but not the time of day. It sits near the very start of the system prompt, and Ollama reuses the start of a prompt it has already processed to answer follow-ups faster. A clock that changed every minute would break that on almost every message and force the…"
   },
   {
     "title": "Temporal awareness",
@@ -1636,6 +1944,111 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "Why it matters",
     "anchor": "why",
     "body": "Many factual queries depend on “today”: meeting scheduling, deadlines, age calculations, news cut-offs. Without temporal awareness the model relies on whatever date it was trained around, which is almost certainly wrong by the time you are talking to it. Tip If you only want the date in some chats (or formatted…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Tool use",
+    "anchor": "",
+    "body": "Tools let the model do things mid-reply instead of guessing: calculate, work in a folder, call an MCP server, run a script, load a skill or hand a task to another agent. This page covers what they all share - how a reply with tools runs, how long it may go on, what it remembers afterwards, and when it stops to ask you."
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "The tools at a glance",
+    "anchor": "the-tools",
+    "body": "Every kind of tool has its own page. This table says where each is switched on and whether it asks before it runs. Tools Switched on in Asks first Built-in tools - calculator, date & time, count, hash, UUID, Base64, JSON, unit conversion, text diff, sort, IP / CIDR, PDF Settings → Tools, one switch each, all off by…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Settings → Tools, in order",
+    "anchor": "settings-tools",
+    "body": "The tab lists its switches in this order: Web fetch The twelve utilities: Calculator, Date & time, Count, Hash, UUID, Base64, JSON, Unit conversion, Text diff, Sort, IP / CIDR and PDF Workspace files, with Use CLAUDE.md or AGENTS.md indented beneath it (see project instructions) Run scripts Plan checklist Sub-agents…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Which models can use tools",
+    "anchor": "models",
+    "body": "Tool use works the same with both providers, Ollama and an OpenAI-compatible server. Loach doesn’t check what a model can do: it sends the tools that are switched on to whichever model the chat uses, and the model decides when to call one. The model has to support tool calling - many local models do, but not all.…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Tool calls in the transcript",
+    "anchor": "in-the-transcript",
+    "body": "A reply that uses tools shows them in a collapsible block above its text. While it works the block reads “Calling calculate tool…” or “Calling tools…”, then “Called calculate tool” or “Called N tools”; it reads “Waiting for your approval…” while a card is waiting for you, and “Working with agent …” while a sub-agent…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Tool rounds, pausing and Continue",
+    "anchor": "rounds",
+    "body": "A reply with tools goes back and forth: the model asks for a tool, Loach runs it and sends the result back, and the model carries on until it answers. Each request to the model is one round. 10 rounds per reply by default - enough for a real chain of steps, and short enough that a model stuck in a loop can’t run…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "When a reply runs out of rounds",
+    "anchor": "continue",
+    "body": "A reply that uses up its rounds pauses rather than failing. It ends like any other reply and keeps everything: its text, its tool calls and their results. Under the text it says Paused at this chat’s limit of tool rounds - press Continue to let it carry on (an agent can raise the limit), and a Continue button appears…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "The plan checklist",
+    "anchor": "plan",
+    "body": "For a task of several steps, the model can write its steps down and tick them off as it goes. Loach shows that plan as a card pinned above the message box, so you can see where the task stands, and a small local model is less likely to lose its thread across many rounds. It is on by default; the switch is Settings →…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Tool results carry over",
+    "anchor": "carry-over",
+    "body": "A reply’s tool calls and their results go back to the model with your later messages. A follow-up question can build on what a tool returned instead of running the same tool again or guessing, and Continue can resume a paused task. The four latest replies that used tools - those send their calls back; older ones send…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Staying inside the context window",
+    "anchor": "trimming",
+    "body": "Every round sends the whole conversation again, tool results included, so a long task grows with each one. Before each round Loach estimates the size of the request and compares it with the chat’s context length, less room for the reply (Max Tokens, at most half the window; a quarter of it when unset) and for the…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Which context length counts",
+    "anchor": "context-length",
+    "body": "Ollama - the chat’s Context Length: its own setting, else its Space’s, else the model’s, else the default context length from Settings. This is the window the model really runs with. OpenAI-compatible servers - Loach can’t read the window such a server uses, so it assumes 32K (32,768 tokens) unless you set Context…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Approvals",
+    "anchor": "approvals",
+    "body": "Some calls change things outside the chat, so they stop and ask first. The reply waits while an approval card sits above the tool-call block. MCP tool calls - each one asks, unless you turned off Ask before each tool call for that server or always allowed the tool. See MCP → Approvals. File changes - write_file…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "The approval card",
+    "anchor": "approval-card",
+    "body": "The card is amber, or red for a deletion, and asks a plain question with the details beneath it: An MCP tool - Allow server to run tool?, with the arguments as JSON. A file change - Allow the model to write path? (or edit, move, delete), with the new contents, a diff, the move or a deletion warning. A script - Allow…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "Hidden characters are shown",
+    "anchor": "hidden-characters",
+    "body": "Text can carry characters that display as nothing or reorder what is around them: zero-width spaces and joiners, text-direction marks, control characters and the like. On every approval card, and in the tool-call block afterwards, each one is drawn as a small amber tag such as U+202E, so what you approve reads the…"
+  },
+  {
+    "title": "Tool use",
+    "url": "pages/features/tool-use.html",
+    "heading": "What always asks",
+    "anchor": "always-asks",
+    "body": "A standing answer never covers these; each call gets its own card: Scripts - a standing yes would cover any script with any arguments, so there is none. Anything git runs - a change inside a .git, .husky or .githooks folder, to a .pre-commit-config.yaml or a lefthook configuration, in the folder the repository names…"
   },
   {
     "title": "MCP support",
@@ -1670,7 +2083,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/mcp.html",
     "heading": "Local process (stdio)",
     "anchor": "stdio",
-    "body": "Command - a program on your PATH (npx, uvx, node) or a full path to one. Arguments - one per line, with no shell quoting: each line is passed as one argument, spaces included; only the ends of a line are trimmed. Environment variables - optional NAME=value lines layered over Loach’s own environment. This is where…"
+    "body": "Command - a program on your PATH (npx, uvx, node) or a full path to one. Arguments - one per line, with no shell quoting: each line is passed as one argument, spaces included; only the ends of a line are trimmed. Servers take secrets here too - a database URL with its password, an --api-key - so the field has the…"
   },
   {
     "title": "MCP support",
@@ -1684,7 +2097,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/mcp.html",
     "heading": "Approving tool calls",
     "anchor": "approvals",
-    "body": "With Ask before each tool call on, every call from that server pauses the reply and shows a card - “Allow server to run tool ?” - with the arguments the model wants to pass, and three answers: Allow once - run it this time. Always allow tool - run it, and stop asking for this tool on this server. The choice is saved…"
+    "body": "With Ask before each tool call on, every call from that server pauses the reply and shows a card - “Allow server to run tool ?” - with the arguments the model wants to pass, and three answers. Characters in the arguments that would display as nothing or reorder the text around them - zero-width spaces, text-direction…"
   },
   {
     "title": "MCP support",
@@ -1712,14 +2125,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/built-in-tools.html",
     "heading": "Built-in tools",
     "anchor": "",
-    "body": "A set of small, local utilities the model can call mid-answer through the same tool-call loop as MCP. They run entirely in Rust on your machine - no network, and apart from the file tools, nothing that touches your files."
+    "body": "A set of small, local utilities the model can call mid-answer, through the same tool loop as MCP tools. They run inside Loach on your machine - no network, and nothing that touches your files. The same Settings tab also switches on the tools that do more - the file tools, scripts, the plan checklist and sub-agents…"
   },
   {
     "title": "Built-in tools",
     "url": "pages/features/built-in-tools.html",
     "heading": "How they work",
     "anchor": "how-it-works",
-    "body": "Each tool has its own switch in Settings → Tools, and every one is off by default - turn on only what you want a given model to reach for. The onboarding wizard ’s Tools step proposes a Recommended set (everything except the four developer-only tools - Hash, UUID, Base64 and IP / CIDR - and Workspace files, which…"
+    "body": "Each tool has its own switch in Settings → Tools. The twelve utilities, Workspace files and Run scripts are off by default - turn on only what you want a given model to reach for. Plan checklist and Sub-agents are on, but they are only offered beside other tools (sub-agents also when the chat’s own agent ticks one in…"
   },
   {
     "title": "Built-in tools",
@@ -1731,30 +2144,37 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Built-in tools",
     "url": "pages/features/built-in-tools.html",
+    "heading": "The other switches on the tab",
+    "anchor": "more-tools",
+    "body": "Four more switches follow the utilities in Settings → Tools. They do more than compute an answer, so each is covered on its own page. Workspace files - one switch for eight file tools (list_directory, read_file, write_file and the rest) that let the model work in a folder you pick for a chat, and nowhere outside it.…"
+  },
+  {
+    "title": "Built-in tools",
+    "url": "pages/features/built-in-tools.html",
     "heading": "PDF generation",
     "anchor": "pdf",
-    "body": "The pdf tool turns a structured spec - headings, paragraphs, bulleted and numbered lists, simple tables, horizontal rules and page breaks - into a real A4 PDF. The result lands in the chat as a previewable, savable attachment, so you can ask the model to draft a document and pull it straight out. The bundled font…"
+    "body": "The pdf tool turns a structured spec - headings, paragraphs, bulleted and numbered lists, simple tables of up to 16 columns, horizontal rules and page breaks - into a real A4 PDF. The result lands in the chat as a previewable, savable attachment, so you can ask the model to draft a document and pull it straight out.…"
   },
   {
     "title": "Built-in tools",
     "url": "pages/features/built-in-tools.html",
     "heading": "Limits",
     "anchor": "limits",
-    "body": "20 seconds per call - a built-in tool that runs longer is stopped and the model is told to try smaller input. The file tools that change files are the exception: they always run to the end. 32 KB back to the model - a longer result is cut, with a note telling the model so; the tool-call block still shows the whole…"
+    "body": "20 seconds per call - a built-in tool that runs longer is stopped and the model is told to try smaller input. The file tools that change files are the exception: they always run to the end. 32 KB back to the model - a longer result is cut, with a note telling the model so. The chat keeps, and the tool-call block…"
   },
   {
     "title": "Work in folders",
     "url": "pages/features/work-in-folders.html",
     "heading": "Work in folders",
     "anchor": "",
-    "body": "Give a chat a folder and the model can work in it the way a coding assistant does - list, find, read and search the files, and, once you approve each change, write, edit, move and delete them. Everything stays inside that folder, and there is no shell."
+    "body": "Give a chat a folder and the model can work in it the way a coding assistant does - list, find, read and search the files, and, once you approve each change, write, edit, move and delete them. The file tools stay inside that folder and have no shell; running code is a separate, opt-in feature, Run scripts, that asks…"
   },
   {
     "title": "Work in folders",
     "url": "pages/features/work-in-folders.html",
     "heading": "Adding a folder",
     "anchor": "adding-a-folder",
-    "body": "Click the + button next to the message box and choose Add directory, then pick a folder in the system dialog. The same menu’s Add files is something else: it attaches file contents to one message (see Attachments ), while a directory gives the model tools over a folder for the rest of the chat. Start the chat first…"
+    "body": "Click the + button next to the message box and choose Work in directory, then pick a folder in the system dialog. The same menu’s Attach files is something else: it attaches file contents to one message (see Attachments ), while a directory gives the model tools over a folder for the rest of the chat. Start the chat…"
   },
   {
     "title": "Work in folders",
@@ -1775,14 +2195,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/work-in-folders.html",
     "heading": "Approving changes",
     "anchor": "approvals",
-    "body": "Listing, finding, reading and searching never ask. The four tools that change files - write_file, edit_file, move_file and delete_file - pause the reply and ask first, unless you’ve allowed that tool for the chat. The card asks “Allow the model to …?” with the file’s path inside the folder written out in full, and…"
+    "body": "Listing, finding, reading and searching never ask. The four tools that change files - write_file, edit_file, move_file and delete_file - pause the reply and ask first, unless you’ve allowed that tool for the chat. The card asks “Allow the model to …?” - or “Allow the name agent to …?” when a sub-agent wants the…"
   },
   {
     "title": "Work in folders",
     "url": "pages/features/work-in-folders.html",
     "heading": "How far “for this chat” reaches",
     "anchor": "allow-for-this-chat",
-    "body": "The answer is kept in memory, never saved, and is tied to the folder it was given for. It ends when you change or remove the chat’s folder, delete the chat, switch Workspace files off, or quit Loach. It covers only Loach’s own tool - never an MCP server’s tool of the same name - and never anything git takes commands…"
+    "body": "The answer is kept in memory, never saved, and is tied to the folder it was given for. It ends when you change or remove the chat’s folder, delete the chat, switch Workspace files off, import or erase data, or quit Loach. It covers only Loach’s own tool - never an MCP server’s tool of the same name - and it never…"
   },
   {
     "title": "Work in folders",
@@ -1803,14 +2223,161 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/work-in-folders.html",
     "heading": "Project instructions (LOACHFILE.md)",
     "anchor": "loachfile",
-    "body": "If the folder has a LOACHFILE.md at its root, its contents are added to the system prompt on every turn - the same idea as a CLAUDE.md or AGENTS.md: the project’s own notes on how to work in it, such as how to run the tests, what not to touch and the house style. A sample is available to start from. Read fresh each…"
+    "body": "If the folder has a LOACHFILE.md at its root, its contents are added to the system prompt on every turn: the project’s own notes on how to work in it, such as how to run the tests, what not to touch and the house style. It is the same idea as the CLAUDE.md or AGENTS.md other coding assistants read, and a folder…"
+  },
+  {
+    "title": "Work in folders",
+    "url": "pages/features/work-in-folders.html",
+    "heading": "Using a CLAUDE.md or AGENTS.md",
+    "anchor": "other-agents-files",
+    "body": "A project that already keeps a CLAUDE.md or an AGENTS.md for another coding assistant doesn’t need a third copy. When the folder has no LOACHFILE.md, Loach sends one of those as the project instructions instead, under the same rules as above. Precedence - Loach looks at the folder’s root for LOACHFILE.md, then…"
   },
   {
     "title": "Work in folders",
     "url": "pages/features/work-in-folders.html",
     "heading": "Privacy and Private Chat",
     "anchor": "privacy",
-    "body": "The tools run inside Loach, but what they read becomes part of the conversation: with a cloud provider, those file contents are sent to it like any other message. The model is also told the folder’s full path, so it knows which project it is working in. Private Chat never gets a folder or the file tools. Choosing a…"
+    "body": "The tools run inside Loach, but what they read becomes part of the conversation: with a cloud provider, those file contents are sent to it like any other message - and again with your later messages, since tool results carry over. The same goes for whatever a script prints. The model is also told the folder’s full…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "Run scripts",
+    "anchor": "",
+    "body": "With Run scripts on, the model can run code on your computer: a script it writes on the spot, or a script file from the chat’s working folder. It uses the Python, bash, Node.js or PowerShell you already have installed, and every run shows you the code and the exact command, then waits for your answer."
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "Turning it on",
+    "anchor": "enable",
+    "body": "Open Settings → Tools and switch on Run scripts. It is off by default. The onboarding Tools step has a Run scripts row as well; the All OFF / Recommended / All ON presets there leave it alone. Every regular chat - while the switch is on, the model is offered one more tool, run_script, in every chat. No folder is…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "What the model can run",
+    "anchor": "what-runs",
+    "body": "Code it writes - in Python, bash, Node.js or PowerShell, up to 1 MB. Loach saves it to a temporary file, runs it, and deletes the file when the run ends, however it ends. A script file from the working folder - a .py, .sh, .js, .mjs, .cjs or .ps1 file, named by its path inside the folder. This needs a working folder…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "The approval card",
+    "anchor": "approval",
+    "body": "Every run asks. The reply waits on a card that reads Allow the model to run python code? for code the model wrote, or Allow the model to run scripts/build.py? for a script file, and shows: The code - what the model wrote, headed Code with its line count, or the contents of the script file, headed Script file. A long…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "Which program runs it",
+    "anchor": "interpreters",
+    "body": "Loach bundles no interpreter. It picks the program from the language, or from the script file’s extension, and that program has to be installed and on your PATH. Script Windows macOS and Linux Python (.py) python python3 bash (.sh) bash - Git Bash or another bash.exe, never WSL’s bash Node.js (.js, .mjs, .cjs) node…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "The run and its limits",
+    "anchor": "limits",
+    "body": "Working directory - the chat’s working folder when it has one and Workspace files is on, so relative paths point there. Otherwise a temporary folder that is deleted when the run ends, taking any files the script wrote there with it - the model is told to print what you need instead. Project imports work - code the…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "Safety and privacy",
+    "anchor": "safety",
+    "body": "No sandbox - the working folder’s sandbox only decides which script file may be named. A running script can read, change or delete anything your account can, use the network and start other programs. The card is the check - it shows the code and the command as Loach will run them. A web page, a project’s instructions…"
+  },
+  {
+    "title": "Run scripts",
+    "url": "pages/features/run-scripts.html",
+    "heading": "When a run fails",
+    "anchor": "errors",
+    "body": "A failed run shows as a red entry in the reply’s tool-call block; open it to read the reason. The common ones: “Couldn’t start python: it isn’t installed, or isn’t on PATH.” - install the program or fix PATH, then restart Loach. “Couldn’t start bash: the only one here is WSL’s …” - install Git for Windows, or put…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Agent Skills",
+    "anchor": "",
+    "body": "A skill is a folder that teaches the model one kind of task: instructions in a SKILL.md, plus any reference files, templates and scripts they point to. Loach reads the open Agent Skills format, so a skill written for another agent works here unchanged. The model loads the skill that fits your request, or you load one…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "What a skill is",
+    "anchor": "what-is-a-skill",
+    "body": "A skill’s folder holds a SKILL.md that starts with a short header - a name and a description between two --- lines - followed by the instructions in Markdown: --- name: release-notes description: Writes release notes from a list of merged changes. Use when the user asks for a changelog. --- # Release notes 1. Group…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Turning skills on",
+    "anchor": "enable",
+    "body": "Open Agents & Skills in the sidebar and choose the Skills tab. The card at the top has two switches, both off by default: Use skills - The model loads one when your request fits, or type /skill. While it is off, no skill is offered or sent, whatever the switches below say. Let skills run scripts - indented beneath…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Installing and removing skills",
+    "anchor": "install",
+    "body": "The Skills tab has two buttons in the page header: Import skill - pick a skill’s folder in the system dialog and Loach copies it into its own skills folder, under the skill’s name. A skill is installed from a folder; there is no install from a zip file or a URL, so unpack or clone it first. Open folder - opens…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "The Installed list",
+    "anchor": "skill-cards",
+    "body": "Under Installed, each skill has a card: Name and source - the skill’s name (hover it for the folder’s path) and a badge saying where it was found: Loach for Loach’s own skills folder, ~/.agents for the shared one. Its own switch - a new skill starts on. A skill you switch off is dimmed and isn’t offered to the model.…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "What a skill has to get right",
+    "anchor": "rules",
+    "body": "Problem Result SKILL.md doesn’t start with a --- header, or the header is never closed Not loaded No description Not loaded - the model couldn’t tell when to use it A name with anything but lowercase letters, digits and hyphens (or a name Windows reserves, such as con or nul) Not loaded SKILL.md larger than 256 KB…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Where skills live, and the shared folder",
+    "anchor": "shared-folder",
+    "body": "Loach reads skills from two folders: Loach’s own - a skills folder inside Loach’s app data folder, next to loach.db. Imports go here, and Open folder opens it. The shared folder, ~/.agents/skills - a .agents/skills folder in your home directory that other agents which follow the format read too. A skill installed…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Using a skill in a chat",
+    "anchor": "use",
+    "body": "The model loads it - when your request matches a skill’s description, the model loads that skill and follows its instructions. Loading shows up as a tool call (activate_skill) in the reply and never asks for approval. So does reading one of the skill’s other files (read_skill_file ), which reaches nothing outside the…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Skill chips",
+    "anchor": "chips",
+    "body": "Each skill loaded in a chat shows as a chip above the message box, with a puzzle-piece icon and the skill’s name. Its × removes the skill from the chat, from your next message on. Chips show only while Use skills is on and the skill is still installed and enabled: switch a skill off and it stops being sent, but Loach…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Skills and agents",
+    "anchor": "agents",
+    "body": "Preloaded skills - one of your agents can preload up to 10 skills (Preloaded skills in its editor). Their instructions go with every message of its chats without the model asking, and their chips have no ×: only the agent’s editor takes them away. /skill marks them loaded by its agent. An agent’s tool list narrows…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Skill scripts",
+    "anchor": "scripts",
+    "body": "Many skills ship scripts their instructions tell the model to run. Loach runs them only when Let skills run scripts is on - Every run asks first. Scripts run as you - allow only skills you trust. While it is off, the model is told that running scripts is switched off and to carry on without them where it can. Only…"
+  },
+  {
+    "title": "Agent Skills",
+    "url": "pages/features/skills.html",
+    "heading": "Limits",
+    "anchor": "limits",
+    "body": "SKILL.md - at most 256 KB. Up to 28 KB of its instructions are sent; past that the model is told to read the rest from the file. Description - cut at 1,024 characters. Files - up to 50 of a skill’s other files, down to three levels inside its folder, are listed for the model; it reads each like a working-folder file…"
   },
   {
     "title": "Default model selector",
@@ -1824,21 +2391,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/default-model.html",
     "heading": "The three modes",
     "anchor": "modes",
-    "body": "Use most recent (default) - pick up wherever you left off. New chats open in the last model you picked from a chat’s model dropdown (or the one you chose during setup). Pin to provider - Use last Ollama model or Use last OpenAI model: the model of your most recently active chat on that provider. Useful if you bounce…"
+    "body": "Use most recent (default) - pick up wherever you left off. New chats open in the last model you chose: one you switched a chat to from its model dropdown or with /model, one you started a chat on with New chat on the Models page, the pinned model of a Snippet you ran, or the one you chose during setup. A model a chat…"
   },
   {
     "title": "Default model selector",
     "url": "pages/features/default-model.html",
     "heading": "What can override it",
     "anchor": "overrides",
-    "body": "The global default is the last word for plain new chats. But: Chats started inside a Space use the Space’s own model when one is set - the Default model card on the Space’s Settings tab. Its picker (the same one Snippets use) starts with a Default model entry, “from Settings”, which unpins it so the Space follows…"
+    "body": "The global default is the last word for plain new chats. But: A chat that starts with an agent uses the agent’s model when the agent has one, ahead of a Space’s. Picking an agent for an existing chat switches it to that model too. Chats started inside a Space use the Space’s own model when one is set - the Default…"
   },
   {
     "title": "Model preloading",
     "url": "pages/features/model-preloading.html",
     "heading": "Model preloading",
     "anchor": "",
-    "body": "When Preload on startup is on, Loach sends an empty chat to your default model as the app launches - warming it into VRAM so the first real prompt of the session streams without the usual cold-start pause."
+    "body": "When Preload on startup is on, Loach sends an empty chat to your default model as the app launches - warming it into VRAM so the first real prompt of the session streams without the usual cold-start pause. Separately, and with no setting to turn on, Loach starts loading a chat’s model as you type."
   },
   {
     "title": "Model preloading",
@@ -1859,63 +2426,35 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/model-preloading.html",
     "heading": "Which model gets warmed",
     "anchor": "how-it-resolves",
-    "body": "Preload resolves through the same logic as Default model: If you pinned a specific model, that one. If you pinned to a provider, the model of your most recently active chat on that provider. Otherwise, your most recent (provider, model) pair. Only an Ollama result is warmed - if the default lands on an…"
+    "body": "Preload resolves through the same logic as Default model: If you pinned a specific model, that one. If you pinned to a provider, the model of your most recently active chat on that provider whose model is still installed. Otherwise, your most recent (provider, model) pair. Only an Ollama result is warmed - if the…"
   },
   {
     "title": "Model preloading",
     "url": "pages/features/model-preloading.html",
     "heading": "When it runs",
     "anchor": "when-it-runs",
-    "body": "At launch - warming starts while the window is still loading, and is repeated once your settings and chats have loaded. With Auto-launch Ollama on, Loach waits for the server it started before warming. After unlocking - with an app lock set, nothing is warmed until you unlock. It happens once per launch: unlocking…"
+    "body": "At launch - warming starts while the window is still loading, and is repeated once your settings and chats have loaded; the second request costs nothing when the model is already in memory. The early start only happens when the Ollama base URL is this computer or a private network address (localhost, 192.168.x.x…"
+  },
+  {
+    "title": "Model preloading",
+    "url": "pages/features/model-preloading.html",
+    "heading": "Warming as you type",
+    "anchor": "warm-on-typing",
+    "body": "Whether or not Preload on startup is on, Loach starts loading a chat’s Ollama model the moment you begin typing in its message box, so the load overlaps your typing instead of holding up the reply. There is no switch for it. Matches the chat - the model is loaded with that chat’s own context length and GPU layers, so…"
   },
   {
     "title": "Model preloading",
     "url": "pages/features/model-preloading.html",
     "heading": "Keeping it loaded",
     "anchor": "keep-alive",
-    "body": "Preloading only helps the first prompt. Whether the model stays resident afterwards is Ollama’s keep-alive: Settings → Features → Keep model loaded sets it to 5 min, 30 min, 1 hour or Always. Loach sends that value with every request - the preload included, so the warmed model doesn’t drop out before you type - and a…"
-  },
-  {
-    "title": "Low VRAM mode",
-    "url": "pages/features/low-vram.html",
-    "heading": "Low VRAM mode",
-    "anchor": "",
-    "body": "Low VRAM mode sends Ollama’s low_vram flag with every request, asking the daemon for smaller batches and a leaner KV cache. It trades throughput for the ability to run on hardware that would otherwise OOM."
-  },
-  {
-    "title": "Low VRAM mode",
-    "url": "pages/features/low-vram.html",
-    "heading": "Where to set it",
-    "anchor": "where",
-    "body": "There are two places this lives: Per chat - the Low VRAM toggle in the Performance section of the parameters panel, in both the Simple and Advanced views. Affects just that conversation. Private Chat ’s panel has the same toggle. Globally - Settings → Features → Low VRAM mode, also offered in setup’s Pick your…"
-  },
-  {
-    "title": "Low VRAM mode",
-    "url": "pages/features/low-vram.html",
-    "heading": "Which one wins",
-    "anchor": "precedence",
-    "body": "The global setting overrides the per-chat toggle. When the global pin is on, the per-chat toggle shows as on and disabled, with a pointer back to Settings → Features so you understand why it cannot be flipped from the panel. Turn the global setting off and you regain per-chat control - the pin is never written into a…"
-  },
-  {
-    "title": "Low VRAM mode",
-    "url": "pages/features/low-vram.html",
-    "heading": "Ollama only",
-    "anchor": "ollama-only",
-    "body": "The flag is meaningful only for the local Ollama backend. Loach does not send it to OpenAI-compatible endpoints - hosted services have no concept of your VRAM budget - and in a chat on one, the toggle is disabled with “Ignored by OpenAI providers.”"
-  },
-  {
-    "title": "Low VRAM mode",
-    "url": "pages/features/low-vram.html",
-    "heading": "Still running out of memory",
-    "anchor": "still-oom",
-    "body": "Low VRAM mode is one lever among several. A smaller Context Length, fewer GPU Layers (Advanced view) or a smaller quantization usually save more - see Performance & VRAM."
+    "body": "Preloading only helps the first prompt. Whether the model stays resident afterwards is Ollama’s keep-alive: Settings → Features → Keep model loaded sets it to 5 min, 30 min, 1 hour or Always. Loach sends that value with every request - the preload and the typing warm-up included, so the warmed model doesn’t drop out…"
   },
   {
     "title": "App lock",
     "url": "pages/features/app-lock.html",
     "heading": "App lock",
     "anchor": "",
-    "body": "App lock is an optional credential gate that runs before any chat data loads, with opt-in triggers that re-engage it mid-session. Configure it in Settings → Security."
+    "body": "App lock is an optional credential gate that runs before any chat data loads, with opt-in triggers that re-engage it mid-session. It guards Loach’s window, not the files on disk. Configure it in Settings → Security."
   },
   {
     "title": "App lock",
@@ -1950,7 +2489,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/app-lock.html",
     "heading": "Auto-lock",
     "anchor": "auto-lock",
-    "body": "On its own the lock only gates launch: clear the lock screen once and you stay unlocked until you quit. That covers a stolen laptop but not the more common risk - walking away from an unlocked machine. Two opt-in triggers close that gap, both in the Auto-lock card that appears in Settings → Security once a lock is…"
+    "body": "On its own the lock only gates launch: clear the lock screen once and you stay unlocked until you quit. That stops someone starting Loach while you’re away, but not the more common risk - walking away with Loach already open. Two opt-in triggers close that gap, both in the Auto-lock card that appears in Settings →…"
   },
   {
     "title": "App lock",
@@ -1978,14 +2517,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/data-management.html",
     "heading": "Export data",
     "anchor": "export",
-    "body": "Export data writes a single JSON backup - loach-export-YYYY-MM-DD.json by default - with every chat (archived ones included), message, folder, Space with its sources and memories, global memory, Snippet, snippet variable and saved fill-in, MCP server and setting, plus your Library - texts, files, links and datasets…"
+    "body": "Export data writes a single JSON backup - loach-export-YYYY-MM-DD.json by default - with every chat (archived ones included), message, folder, Space with its sources and memories, global memory, agent, Snippet, snippet variable and saved fill-in, MCP server and setting, plus your Library - texts, files, links and…"
   },
   {
     "title": "Data management",
     "url": "pages/features/data-management.html",
     "heading": "Import data",
     "anchor": "import",
-    "body": "Import data restores a file made by Export data. It replaces everything in the database - chats, Spaces, your Library (texts, files, links and datasets), memories, Snippets, MCP servers and settings - so Loach first shows a confirmation, asks for your current credentials if app lock is on, and only then opens the…"
+    "body": "Import data restores a file made by Export data. It replaces everything in the database - chats, Spaces, your Library (texts, files, links and datasets), memories, Snippets, agents, MCP servers and settings - so Loach first shows an Import data confirmation, asks there for your current credentials if app lock is on…"
   },
   {
     "title": "Data management",
@@ -1999,14 +2538,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/data-management.html",
     "heading": "Remove my data",
     "anchor": "wipe",
-    "body": "In the Erase & Reset card, click Erase… and pick Remove my data. It deletes all chats and folders, Spaces (with their sources and memories), your whole Library (texts, files, links and datasets, with its search index), global memories, Snippets, snippet variables and saved fill-ins, and MCP servers. It keeps your…"
+    "body": "In the Erase & Reset card, click Erase… and pick Remove my data. It deletes all chats and folders (with the record of which skills each chat had loaded), Spaces (with their sources and memories), your whole Library (texts, files, links and datasets, with its search index), global memories, Snippets, snippet variables…"
   },
   {
     "title": "Data management",
     "url": "pages/features/data-management.html",
     "heading": "Factory reset",
     "anchor": "factory-reset",
-    "body": "The other option in the same dialog: everything Remove my data deletes, plus all settings, plus the OpenAI-compatible API key and the app lock from the credential store. Loach reloads straight into onboarding, like a fresh install. Irreversible. Use this when handing the machine to someone else, or as the last step…"
+    "body": "The other option in the same dialog: everything Remove my data deletes, plus all settings, plus the OpenAI-compatible API key and the app lock from the credential store, plus what this device remembers outside the database - the saved layout and each model’s Thinking default. Loach reloads straight into onboarding…"
+  },
+  {
+    "title": "Data management",
+    "url": "pages/features/data-management.html",
+    "heading": "What an erase or import does around the edges",
+    "anchor": "compaction",
+    "body": "Remove my data, Factory reset and Import data all work the same way around the data they replace: Running replies stop first - once your credentials (and, for an import, the file) have passed, every reply still streaming and any memory extraction in progress is stopped, so nothing is written into the emptied or…"
   },
   {
     "title": "Themes",
@@ -2027,14 +2573,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/themes.html",
     "heading": "Colour modes",
     "anchor": "colour-modes",
-    "body": "Independent of the theme, Color mode offers: Light System - follows your OS preference and switches automatically when you do. Dark - the default. You can also switch from the message box: type /theme light, /theme dark or /theme system (see Slash commands ). Private Chat keeps its own dark look whichever mode you…"
+    "body": "Independent of the theme, Color mode offers: Light - links and accent text are darkened and muted text is strengthened in this mode, so both stay readable on Aurora’s gradient too. System - follows your OS preference and switches automatically when you do. Dark - the default. You can also switch from the message box…"
   },
   {
     "title": "Themes",
     "url": "pages/features/themes.html",
     "heading": "Font size",
     "anchor": "font-size",
-    "body": "Pick Small, Normal or Large. The choice is applied as a scale to rem-based and pixel-based text sizes alike, so headings, body copy and chrome stay in proportion. Normal sits a touch below the usual 16 px default; Small and Large bracket it. Native dialogs such as file pickers follow your OS scale instead - see…"
+    "body": "Pick Small, Normal or Large; each option previews itself with an “Aa” at the size it gives. The choice scales one type scale that all of Loach’s text sits on - replies, the sidebar, the title bar, Settings, onboarding - so headings, body copy and chrome stay in proportion; only those previews keep a fixed size.…"
   },
   {
     "title": "Themes",
@@ -2146,7 +2692,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/onboarding.html",
     "heading": "Dismissing and resuming",
     "anchor": "dismissing",
-    "body": "Press Esc or click × on any step to close the wizard. On Pick a provider it asks first - Skip setup? with Keep configuring and Skip anyway - because the app needs a provider before you can chat; you can set one up later in Settings → Providers. Steps you have completed stay saved, but the step you close on is not…"
+    "body": "Press Esc or click × on any step to close the wizard. On Welcome and Pick a provider it asks first - Skip setup? with Keep configuring and Skip anyway - because the app needs a provider before you can chat; you can set one up later in Settings → Providers. Steps you have completed stay saved, but the step you close…"
   },
   {
     "title": "Keyboard shortcuts",
@@ -2202,7 +2748,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/features/keyboard.html",
     "heading": "In the slash-command palette",
     "anchor": "slash-palette",
-    "body": "↑ / ↓ - move through the filtered command list. The selection wraps around at either end. Tab - complete the highlighted command. After /model, /space or /snippet and a space, the palette lists your models, Spaces or Snippets by name, matching anywhere in the name. Enter - run a fully-typed command, or complete a…"
+    "body": "↑ / ↓ - move through the filtered command list. The selection wraps around at either end. Tab - complete the highlighted command. After /model, /agent, /space or /snippet and a space, the palette lists your models, agents, Spaces or Snippets by name, matching anywhere in the name. Enter - run a fully-typed command…"
   },
   {
     "title": "Keyboard shortcuts",
@@ -2210,6 +2756,13 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "In the # Library list",
     "anchor": "library-picker",
     "body": "Tab - attach the highlighted item or dataset. The # text you typed is removed, and a chip above the message box shows what was added. ↑ / ↓ - move through the matches. The selection wraps around at either end. Enter - attach the highlighted entry, but only once you’ve moved with the arrow keys; otherwise Enter sends…"
+  },
+  {
+    "title": "Keyboard shortcuts",
+    "url": "pages/features/keyboard.html",
+    "heading": "In the @ agent list",
+    "anchor": "agent-picker",
+    "body": "Tab - pick the highlighted agent. The @ text you typed is removed, and the agent’s chip appears above the message box. ↑ / ↓ - move through the matches. The selection wraps around at either end. Enter - pick the highlighted agent, but only once you’ve moved with the arrow keys; otherwise Enter sends the message, so…"
   },
   {
     "title": "Keyboard shortcuts",
@@ -2244,14 +2797,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/privacy.html",
     "heading": "Storage & privacy",
     "anchor": "",
-    "body": "Loach is local-first. Your content lives on your machine, and nothing goes over the network unless you set up something that needs it - a remote provider, web fetch, a Library link, an MCP server, the update check. Here’s exactly what is stored, where, and what leaves your machine and when."
+    "body": "Loach is local-first. Your content lives on your machine, and nothing goes over the network unless you set up something that needs it - a remote provider, web fetch, a Library link, an MCP server, a script you let the model run, the update check. Here’s exactly what is stored, where, and what leaves your machine and…"
   },
   {
     "title": "Storage & privacy",
     "url": "pages/privacy.html",
     "heading": "Where things live",
     "anchor": "where",
-    "body": "What Where Chats and messages (with their tool calls and results), folders, labels, pinned responses, Spaces with their sources and memories, the Library (texts, files, links and datasets) and its search index, global memories, Snippets with their variables and saved fill-ins, MCP servers, app settings SQLite at…"
+    "body": "What Where Chats and messages (with their tool calls and results), folders, labels, pinned responses, Spaces with their sources and memories, the Library (texts, files, links and datasets) and its search index, global memories, agents, which skills each chat has loaded, Snippets with their variables and saved…"
   },
   {
     "title": "Storage & privacy",
@@ -2279,7 +2832,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/privacy.html",
     "heading": "What a remote provider receives",
     "anchor": "remote-providers",
-    "body": "A chat on a remote endpoint sends that provider everything the model needs for the turn: The system prompt - the instructions that apply (the Space’s, the chat’s or your Custom instructions), the persona and tone, the date, weekday and timezone while Temporal awareness is on, your name wherever {{USER_NAME}} appears…"
+    "body": "A chat on a remote endpoint sends that provider everything the model needs for the turn: The system prompt - the instructions that apply (the Space’s, the chat’s or your Custom instructions), the instructions of the chat’s agent and the tone, the instructions of every skill loaded in the chat, the date, weekday and…"
   },
   {
     "title": "Storage & privacy",
@@ -2300,7 +2853,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/privacy.html",
     "heading": "Backup, restore and wipe",
     "anchor": "backup",
-    "body": "From Settings → Data you can: Export data - save your full content (chats, folders, Spaces with their sources and memories, the Library, global memories, Snippets and variables, MCP servers, settings) to a single JSON file, tagged loach/v2 - Loach 1.5 and older can’t restore it. MCP headers and environment variables…"
+    "body": "From Settings → Data you can: Export data - save your full content (chats, folders, Spaces with their sources and memories, the Library, global memories, agents, Snippets and variables, MCP servers, settings) to a single JSON file, tagged loach/v3 - Loach 1.7 and older can’t restore it. The file isn’t encrypted…"
   },
   {
     "title": "Tech stack",
@@ -2375,6 +2928,13 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "FAQ",
     "url": "pages/faq.html",
+    "heading": "Can Loach read replies aloud?",
+    "anchor": "general",
+    "body": "Yes. Open the … menu under a reply and choose Read aloud; the same menu then offers Stop reading. Loach uses your system’s own voices, so there is no model to install and no voice or speed setting in the app. Code blocks and display math are skipped, and one reply is read at a time. The item is missing where the…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
     "heading": "Does Loach come with a built-in model?",
     "anchor": "models",
     "body": "No. Loach is the workspace; the model is supplied by a provider. Install Ollama and pull a local model, or configure an OpenAI-compatible endpoint."
@@ -2384,7 +2944,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "Which local models can I run?",
     "anchor": "models",
-    "body": "Anything supported by Ollama. Popular choices include Qwen, Gemma, DeepSeek, GPT-OSS, Mistral and Llama derivatives. Use the in-app Models tab to pull and manage them. If you have nothing pulled yet, the onboarding wizard recommends a model sized against your GPU’s VRAM (or system RAM when there’s no discrete GPU…"
+    "body": "Anything supported by Ollama. Popular choices include Qwen, Gemma, DeepSeek, GPT-OSS, Mistral and Llama derivatives. Use the in-app Models page to pull and manage them. If you have nothing pulled yet, the onboarding wizard recommends a model sized against your GPU’s VRAM (or system RAM when there’s no discrete GPU…"
   },
   {
     "title": "FAQ",
@@ -2412,7 +2972,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "I have very limited VRAM. Can I still use local models?",
     "anchor": "models",
-    "body": "Yes - try smaller quantizations (e.g. a 4-bit 3B/4B model), and enable Low VRAM mode globally or per-chat. This sends Ollama’s low_vram flag with every request."
+    "body": "Yes - pick a small model or a smaller quantization (e.g. a 4-bit 3B/4B model), and lower the context length, which is what takes VRAM on top of the model itself. Default context length in Settings → Features sets what Ollama chats start with - 16K out of the box, with 8K and 4K below it - and a chat’s own Context…"
   },
   {
     "title": "FAQ",
@@ -2424,23 +2984,37 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "FAQ",
     "url": "pages/faq.html",
+    "heading": "How long can a tool task run?",
+    "anchor": "tools",
+    "body": "One reply can go back to the model up to 10 times - 10 rounds - and can use tools in every round but the last, which is kept for the answer. A chat that runs as one of your agents uses that agent’s Max tool rounds instead, anywhere from 1 to 50. A reply that runs out of rounds doesn’t fail: it pauses, keeps…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
     "heading": "Can the model read or edit my files? Is it sandboxed?",
     "anchor": "tools",
-    "body": "Only the files in a folder you give the chat: click + next to the message box and choose Add directory. The model can then list, find, read and search files in that folder, and write, edit, move or delete them - but each change is shown to you first (the new contents, a line-by-line diff, from → to, or a deletion…"
+    "body": "Only the files in a folder you give the chat: click + next to the message box and choose Work in directory. The model can then list, find, read and search files in that folder, and write, edit, move or delete them - but each change is shown to you first (the new contents, a line-by-line diff, from → to, or a deletion…"
   },
   {
     "title": "FAQ",
     "url": "pages/faq.html",
     "heading": "What is LOACHFILE.md?",
     "anchor": "tools",
-    "body": "A Markdown file at the root of a chat’s folder holding the project’s own instructions - how to run the tests, what not to touch, house style - the same idea as a CLAUDE.md or AGENTS.md. Loach adds it to the system prompt on every turn and reads it fresh each time, so an edit applies on your next message. Up to 32 KB…"
+    "body": "A Markdown file at the root of a chat’s folder holding the project’s own instructions - how to run the tests, what not to touch, house style - the same idea as a CLAUDE.md or AGENTS.md, and a folder without one falls back to those. Loach adds it to the system prompt on every turn and reads it fresh each time, so an…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
+    "heading": "Can Loach use my CLAUDE.md or AGENTS.md?",
+    "anchor": "tools",
+    "body": "Yes. When a chat’s folder has no LOACHFILE.md, Loach uses the CLAUDE.md or AGENTS.md at its root as the project instructions, so a project you also open with another coding agent doesn’t need a third copy. It looks for LOACHFILE.md, then CLAUDE.md, then AGENTS.md, and sends only the first one it can use; copies in…"
   },
   {
     "title": "FAQ",
     "url": "pages/faq.html",
     "heading": "Why does a tool call ask for my approval?",
     "anchor": "tools",
-    "body": "So nothing runs or changes behind your back. Two kinds of calls pause the reply and show an approval card: MCP tool calls, with the server, the tool and its arguments, and the file tools that change files, with the change itself. Answer Allow once, Always allow that tool (Allow … for this chat for a file change), or…"
+    "body": "So nothing runs or changes behind your back. Three kinds of calls pause the reply and show an approval card: MCP tool calls, with the server, the tool and its arguments; the file tools that change files, with the change itself; and scripts, with the code and the exact command. Answer Allow once, Always allow that…"
   },
   {
     "title": "FAQ",
@@ -2452,9 +3026,37 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "FAQ",
     "url": "pages/faq.html",
+    "heading": "Can the model run code? Is that safe?",
+    "anchor": "tools",
+    "body": "Only if you let it. Run scripts in Settings → Tools is off by default. With it on, the model can run Python, bash, Node.js or PowerShell code it writes, or a script file from the chat’s folder, using the interpreters installed on your computer - Loach bundles none. Every run pauses on an approval card that shows the…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
+    "heading": "What is an agent, and what happened to personas?",
+    "anchor": "agents",
+    "body": "An agent is a saved setup for a kind of work: instructions, and optionally a model and its settings, the tools it may use, how many tool rounds a reply may take, a tone, starter prompts, Library sources, a folder and whether memory is used. Make one on the Agents & Skills page in the sidebar, then pick it for a chat…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
+    "heading": "What is a sub-agent?",
+    "anchor": "agents",
+    "body": "One of your own agents with Sub-agent switched on in its editor. The chat’s model can then hand it a self-contained task, such as exploring a folder or reading a lot to answer one question. The sub-agent works in a fresh conversation, on the chat’s model and with no more tools than the chat has, and only its answer…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
+    "heading": "What are Agent Skills?",
+    "anchor": "agents",
+    "body": "Folders in the open Agent Skills format - a SKILL.md with instructions, plus any reference files and scripts - that teach a model a kind of task. A skill written for another agent works in Loach unchanged. Open Agents & Skills → Skills, turn on Use skills (off by default) and use Import skill to copy a skill’s folder…"
+  },
+  {
+    "title": "FAQ",
+    "url": "pages/faq.html",
     "heading": "Can Loach answer from my own documents?",
     "anchor": "library",
-    "body": "Yes - put them in the Library. Upload files (PDF, Word, text and code, images), add links to web pages or write texts, then attach them to a chat with + → From Library or by typing #, or add them to a Space’s sources so every chat in it can use them. Sources that fit go to the model in full; bigger ones are searched…"
+    "body": "Yes - put them in the Library. Upload files (PDF, Word, text and code, images), add links to web pages or write texts, then attach them to a chat with + → Add from Library or by typing #, or add them to a Space’s sources so every chat in it can use them. Sources that fit go to the model in full; bigger ones are…"
   },
   {
     "title": "FAQ",
@@ -2468,7 +3070,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "Does Private Chat use memory or tools?",
     "anchor": "memory",
-    "body": "It never reads or writes memory of either kind, and it gets no tools at all - neither built-in tools nor MCP - no web fetch, no Library sources and no working folder. Private Chat also offers only Ollama models, never Ollama’s cloud ones, and leaves out your Custom instructions, Space context and the date preamble.…"
+    "body": "It never reads or writes memory of either kind, and it gets no tools at all - neither built-in tools nor MCP - no skills, scripts or sub-agents, no web fetch, no Library sources and no working folder. Agents aren’t available there; its parameters panel offers the five built-in roles as Persona pills instead. Private…"
   },
   {
     "title": "FAQ",
@@ -2482,7 +3084,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "How does the app lock work?",
     "anchor": "security",
-    "body": "Optional PIN (4, 6 or 8 digits), password (at least 8 characters), or both. Your credentials are hashed with Argon2id and stored in the OS credential manager (separately from API keys). The plaintext is never persisted. Configure it in Settings → Security."
+    "body": "Optional PIN (4, 6 or 8 digits), password (at least 8 characters), or both. Your credentials are hashed with Argon2id and stored in the OS credential manager (separately from API keys). The plaintext is never persisted. Configure it in Settings → Security. The lock guards Loach’s window: the database file on disk…"
   },
   {
     "title": "FAQ",
@@ -2503,7 +3105,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "How do I back up my chats?",
     "anchor": "data",
-    "body": "Open Settings → Data and use Export data. You’ll get a single JSON file containing chats, folders, Spaces (with their sources and memories), the Library, global memories, Snippets and snippet variables, MCP servers and settings. It’s tagged loach/v2, so Loach 1.5 and older can’t restore it. API keys are not in the…"
+    "body": "Open Settings → Data and use Export data. You’ll get a single JSON file containing chats, folders, Spaces (with their sources and memories), the Library, global memories, Snippets and snippet variables, agents, MCP servers and settings. It’s tagged loach/v3, so Loach 1.7 and older can’t restore it, while Loach 1.8…"
   },
   {
     "title": "FAQ",
@@ -2517,7 +3119,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "How do I delete everything?",
     "anchor": "data",
-    "body": "Settings → Data → Erase… opens Erase & Reset. Factory reset wipes the database, clears every setting, and removes the API key and the app lock from the credential store; Loach then reloads into onboarding. Remove my data is the gentler option - it drops chats, folders, Spaces, the Library, memories, Snippets and MCP…"
+    "body": "Settings → Data → Erase… opens Erase & Reset. Factory reset wipes the database, clears every setting, and removes the API key and the app lock from the credential store; Loach then reloads into onboarding. Remove my data is the gentler option - it drops chats, folders, Spaces, the Library, memories, Snippets, agents…"
   },
   {
     "title": "FAQ",
@@ -2531,14 +3133,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/faq.html",
     "heading": "Generations are very slow on my machine.",
     "anchor": "troubleshooting",
-    "body": "Try a smaller model or a more aggressive quantization. Turn on Model preloading so the first request doesn’t wait on a cold start, and raise Keep model loaded in Settings → Features so it stays resident between prompts. Enable Low VRAM mode if you’re memory-constrained. For Ollama-side levers such as flash attention…"
+    "body": "Try a smaller model or a more aggressive quantization. Turn on Model preloading so the first request doesn’t wait on a cold start, and raise Keep model loaded in Settings → Features so it stays resident between prompts. If the model doesn’t fit in VRAM, lower the context length: replies slow down sharply once it…"
   },
   {
     "title": "FAQ",
     "url": "pages/faq.html",
-    "heading": "A reply ends with “Stopped after 10 tool-use turns”.",
+    "heading": "A reply ends with “Paused at this chat’s limit of tool rounds”.",
     "anchor": "troubleshooting",
-    "body": "Each reply gets at most 10 rounds with the model, so a model stuck in a loop can’t run forever: tools can run in the first nine, and the last round goes out without tools so the model can wrap up. This error means it asked for tools anyway, and those calls weren’t run. Send a follow-up such as “continue” to give it…"
+    "body": "The reply used up its tool rounds - 10 unless the chat’s agent sets another number - before the task was done. Nothing is lost: press Continue under the reply and the model carries on from there, with its tool calls and results so far sent back to it. If it happens often, run the chat as one of your agents and raise…"
   },
   {
     "title": "FAQ",
@@ -2580,7 +3182,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting.html",
     "heading": "Categories",
     "anchor": "categories",
-    "body": "Providers & connections Ollama not running or failing to start, OpenAI 401s and keys withheld over plain http://, OpenAI 400s, keys that won’t save on Linux or Windows, empty model lists, API models missing from the picker. Sending & receiving messages Stuck “waiting” chats, half-streamed replies, missing thinking…"
+    "body": "Providers & connections Ollama not running or failing to start, OpenAI 401s and keys withheld over plain http://, a base URL that won’t save, the llama.cpp preset pointing at the wrong port, OpenAI 400s, keys that won’t save on Linux or Windows, empty model lists, API models missing from the picker. Sending &…"
   },
   {
     "title": "Providers & connections",
@@ -2613,6 +3215,20 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Providers & connections",
     "url": "pages/troubleshooting/providers-connections.html",
+    "heading": "A base URL won’t save",
+    "anchor": "base-url-refused",
+    "body": "A red line under the Ollama base URL or API base URL field says “Enter a full URL, starting with http:// or https://.” or “Use an http:// or https:// URL.”, and the old address is back when you reopen Settings. Loach checks a base URL before saving it, and keeps using the last good one while the field holds something…"
+  },
+  {
+    "title": "Providers & connections",
+    "url": "pages/troubleshooting/providers-connections.html",
+    "heading": "The llama.cpp preset can’t reach my server",
+    "anchor": "llama-cpp-port",
+    "body": "You picked llama.cpp (llama-server) from the presets dropdown and Test connection fails with a hint that it couldn’t reach the server. The preset fills in http://localhost:9931/v1. A llama-server listening on another port needs that port in the URL instead: 8080 was its default for a long time, and --port sets any…"
+  },
+  {
+    "title": "Providers & connections",
+    "url": "pages/troubleshooting/providers-connections.html",
     "heading": "An OpenAI chat fails with “HTTP 400 Bad Request”",
     "anchor": "openai-400",
     "body": "A chat on an OpenAI-compatible provider fails with OpenAI HTTP 400 Bad Request followed by the server’s own error. Some models refuse request fields Loach sets on its own - OpenAI’s reasoning models (the o-series, GPT-5) reject max_tokens and any temperature but their default. When the server’s 400 names such a field…"
@@ -2629,7 +3245,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/providers-connections.html",
     "heading": "Models list shows no models",
     "anchor": "empty-model-list",
-    "body": "Ollama is reachable but the list is empty. You haven’t pulled any models yet. In the Models tab, click Pull model, type a tag (for example llama3.1:8b ), and wait for the download to finish. The Models tab refreshes on its own when the download completes; if the chat-header picker doesn’t list the model yet, click…"
+    "body": "Ollama is reachable but the list is empty. You haven’t pulled any models yet. On the Models page - Get a model under a new chat’s greeting takes you there - click Pull model, type a tag (for example llama3.1:8b ), and wait for the download to finish. The Models page refreshes on its own when the download completes…"
   },
   {
     "title": "Providers & connections",
@@ -2662,6 +3278,20 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Sending & receiving messages",
     "url": "pages/troubleshooting/messages.html",
+    "heading": "The reply ends with a “Cut off”, “Paused” or “Reply interrupted” line",
+    "anchor": "reply-cut-off",
+    "body": "A reply stops short, and its last line - in italics, after a ⚠ - says it was cut off, paused or interrupted. The line names what ended the reply, and each one has its own fix: “Cut off at the Max Tokens limit”. The reply reached the chat’s Max Tokens. Raise it in the Parameters panel’s Advanced view. On a thinking…"
+  },
+  {
+    "title": "Sending & receiving messages",
+    "url": "pages/troubleshooting/messages.html",
+    "heading": "The Send button is greyed out, or a message won’t send",
+    "anchor": "send-disabled",
+    "body": "The send button can’t be pressed, or pressing it puts your text back with a message under the box. Nothing to send. With the message box empty and no file attached, the button is grey and its tooltip reads Type a message to send. The chat is waiting in the queue. A chat holds one prompt at a time. The tooltip reads…"
+  },
+  {
+    "title": "Sending & receiving messages",
+    "url": "pages/troubleshooting/messages.html",
     "heading": "I see no “thinking” trace even though the model supports reasoning",
     "anchor": "no-thinking-trace",
     "body": "A reasoning model is selected but no thinking block appears above the answer. Open the Parameters panel (Ctrl + Shift + P) and confirm the Thinking toggle is on for this chat. If it starts off in every new chat, check Settings → Features → Thinking and the model’s Allow thinking step switch on its page under Models.…"
@@ -2678,21 +3308,21 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/messages.html",
     "heading": "The metrics chip is missing or doesn’t match my provider",
     "anchor": "missing-stats",
-    "body": "A reply has no tokens-per-second chip, or its token count or speed doesn’t line up with what the backend or your provider’s dashboard reports. No chip at all. The chip appears only once a reply finishes. Replies you stopped, ones cut short by Respond now, and ones that ended in an error don’t get one. Different token…"
+    "body": "A reply has no tokens-per-second chip, or its token count or speed doesn’t line up with what the backend or your provider’s dashboard reports. No chip at all. The chip appears only once a reply finishes. Replies you stopped, ones cut short by Respond now, and ones that ended in an error don’t get one. A reply that…"
   },
   {
     "title": "Sending & receiving messages",
     "url": "pages/troubleshooting/messages.html",
     "heading": "Compact context is greyed out or won’t run",
     "anchor": "compaction",
-    "body": "The Compact context button in the context-usage popover is disabled, or compacting shows an error. Greyed out. The button needs at least six messages that haven’t been compacted yet and a quarter of the context window in use. /compact only needs the six messages. “Chat is busy”. Wait for the chat’s reply to finish…"
+    "body": "The Compact context button in the context-usage popover is disabled, or compacting shows an error. Greyed out. The button needs at least six messages that haven’t been compacted yet and a quarter of the context window in use. /compact only needs the six messages. “A reply is running”. Compaction uses the model, so it…"
   },
   {
     "title": "Sending & receiving messages",
     "url": "pages/troubleshooting/messages.html",
     "heading": "Replies are off-topic, repetitive, or too short",
     "anchor": "bad-output",
-    "body": "The model is technically responding but the quality is poor. Open the Parameters panel. Temperature, Max Tokens and Repeat Penalty only appear in its Advanced view: Lower Temperature for more focused answers, raise it for more variety. Raise Max Tokens if the answer keeps cutting off. Raise Context Length if the…"
+    "body": "The model is technically responding but the quality is poor. Open the Parameters panel. Temperature, Max Tokens and Repeat Penalty only appear in its Advanced view: Lower Temperature for more focused answers, raise it for more variety. If the answer keeps cutting off, read its last line: it says whether the reply hit…"
   },
   {
     "title": "Sending & receiving messages",
@@ -2700,6 +3330,13 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "An HTML preview shows the page but nothing on it works",
     "anchor": "html-preview",
     "body": "In the code canvas, buttons, games or animations on a previewed page do nothing. Previews open with the page’s scripts off - markup and styles only - and the bar above the page reads Offline sandbox · scripts off. Click Run scripts to turn them on for that page; another code block, or an edit to this one, starts with…"
+  },
+  {
+    "title": "Sending & receiving messages",
+    "url": "pages/troubleshooting/messages.html",
+    "heading": "No “Read aloud” in a reply’s menu, or it says nothing",
+    "anchor": "read-aloud",
+    "body": "A reply’s … menu has no Read aloud, the item is greyed out, or nothing is heard. Missing. Read aloud uses your system’s speech engine through the app’s web view. Where the web view offers none - some Linux builds of WebKitGTK - the item is hidden. The item is also absent on your own prompts, on a reply with no text…"
   },
   {
     "title": "Sending & receiving messages",
@@ -2720,7 +3357,14 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/performance.html",
     "heading": "Ollama crashes with “out of memory” or the model fails to load",
     "anchor": "ollama-oom",
-    "body": "A pull works, but the model fails to load or the reply fails with “ran out of memory loading or running the model. Lower the context length or pick a smaller model.” Turn on Low VRAM in the parameters panel (or globally with Settings → Features → Low VRAM mode ). This forces smaller batches and a leaner KV cache.…"
+    "body": "A pull works, but the model fails to load or the reply fails with “ran out of memory loading or running the model. Lower the context length or pick a smaller model.” Lower Context Length in the chat’s parameters panel - a smaller context window uses dramatically less VRAM. To lower it for every Ollama chat that…"
+  },
+  {
+    "title": "Performance & VRAM",
+    "url": "pages/troubleshooting/performance.html",
+    "heading": "Replies got slower, or a model stopped fitting, after an update",
+    "anchor": "slower-after-update",
+    "body": "A model that ran well in Loach 1.6 or earlier now answers more slowly, runs partly on the CPU, or runs out of memory. Ollama chats that don’t set their own context length now get 16K where they used to get 8K, and a bigger window needs more VRAM. Once a model no longer fits on the GPU, Ollama runs part of it on the…"
   },
   {
     "title": "Performance & VRAM",
@@ -2769,7 +3413,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/attachments.html",
     "heading": "“Couldn’t read …” when attaching a file",
     "anchor": "unreadable-file",
-    "body": "The file doesn’t attach, and the message box shows “Couldn’t read name :” followed by a reason (in Private Chat, just “Failed to read file”). Loach couldn’t parse the file. The usual causes are a damaged file, a password-protected PDF or DOCX, or a file whose extension doesn’t match its contents. Remove the password…"
+    "body": "The file doesn’t attach, and the message box shows “Couldn’t read name :” followed by a reason. Private Chat shows the same message. Loach couldn’t parse the file. The usual causes are a damaged file, a password-protected PDF or DOCX, or a file whose extension doesn’t match its contents. Remove the password or…"
   },
   {
     "title": "Attachments",
@@ -2783,7 +3427,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/attachments.html",
     "heading": "The model can’t read my Word document",
     "anchor": "docx-rejected",
-    "body": "A .doc file attached, but the model says it only knows the file’s name. Only .docx is extracted, not legacy .doc. A .doc still attaches, but as a file the model is told about by name only. Open it in Word or LibreOffice and Save As → Word Document (.docx)."
+    "body": "A .doc file attached, but the model says it only knows the file’s name. Only .docx is extracted, not legacy .doc. A .doc still attaches, but as a file the model is told about by name only. Open it in Word or LibreOffice and Save As → Word Document (.docx). Archives, binaries and spreadsheets such as .xlsx attach the…"
   },
   {
     "title": "Attachments",
@@ -2839,7 +3483,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "Tools, MCP & folders",
     "anchor": "",
-    "body": "Web fetch, MCP servers and working folders all have hard safety guards. Most surprises trace back to one of those guards firing - or to a prompt waiting for your answer."
+    "body": "Web fetch, MCP servers and working folders all have hard safety guards. Most surprises trace back to one of those guards firing - or to a prompt waiting for your answer. Sub-agents, skills and scripts have their own page: Agents, skills & scripts."
   },
   {
     "title": "Tools, MCP & folders",
@@ -2874,49 +3518,84 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "A local (stdio) MCP server won’t start",
     "anchor": "stdio-wont-start",
-    "body": "Test connection on a stdio server fails, or a chat shows an error for it, with “couldn’t start”, “exited before replying”, or “did not reply … within 60s”. (Saving doesn’t start the server - it first runs when you test it, list tools with /tools, or send a message with it enabled.) Use Test connection in Settings →…"
+    "body": "Test connection on a stdio server fails, or a chat shows an error for it, with “couldn’t start”, “exited before replying”, or “did not reply … within 60s”. (Saving doesn’t start the server - it first runs when you test it, list tools with /tools, start typing in a chat’s message box, or send a message with it…"
+  },
+  {
+    "title": "Tools, MCP & folders",
+    "url": "pages/troubleshooting/web-fetch-mcp.html",
+    "heading": "A chat still shows a server’s old error, or misses its new tools",
+    "anchor": "mcp-stale-tools",
+    "body": "Test connection succeeds, but the chat keeps reporting the server as unreachable, or the model doesn’t see a tool the server just gained. Chats reuse each server’s tool list - and its last error - for about five minutes, and the first message after that still gets the old one while Loach fetches a fresh list in the…"
+  },
+  {
+    "title": "Tools, MCP & folders",
+    "url": "pages/troubleshooting/web-fetch-mcp.html",
+    "heading": "“Some MCP servers couldn’t be reached” above a reply",
+    "anchor": "mcp-notice",
+    "body": "An amber line above the reply names one or more servers, and the reply carried on without their tools. The line gives each server’s name and the cause, and the rest of your tools still work. It is kept with the reply but isn’t part of its text, so the model never sees it. A connection error (Connection refused, a DNS…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "A server imported from a backup is disabled and won’t turn on",
     "anchor": "mcp-import-disabled",
-    "body": "After Settings → Data → Import data, a stdio MCP server shows up switched off, and flipping the switch opens a system dialog. That is deliberate: a backup can’t prove you configured that command on this machine, so imported stdio servers arrive disabled and the first enable asks you to confirm the command line.…"
+    "body": "After Settings → Data → Import data, an MCP server shows up switched off - an Imported, with changes notice lists which - and for a stdio server, flipping the switch opens a system dialog. Or a server you had set to run unasked now asks before every call. That is deliberate: a backup can’t prove you configured that…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "The reply is stuck on “Waiting for your approval…”",
     "anchor": "approval-waiting",
-    "body": "The assistant bubble shows an approval card and nothing else happens. The model asked to run an MCP tool, or to change a file in the chat’s working folder, and Loach is waiting for you - answer Allow once, Always allow (Allow … for this chat for a file change), or Deny on the card. A card left unanswered for 10…"
+    "body": "The assistant bubble shows an approval card and nothing else happens. The model asked to run an MCP tool, to change a file in the chat’s working folder, or to run a script, and Loach is waiting for you - answer Allow once, Always allow (Allow … for this chat for a file change), or Deny on the card. A script’s card…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
-    "heading": "“Stopped after 10 tool-use turns”",
+    "heading": "“Paused at this chat’s limit of tool rounds”",
     "anchor": "tool-turn-limit",
-    "body": "A reply ends with this error while the model is still calling tools. Each reply gets at most 10 rounds with the model, so a model stuck in a loop can’t run forever: tools can run in the first nine, and the tenth is sent without tools so the model can wrap up. This error means it asked for them anyway, and those calls…"
+    "body": "A reply ends with this note and a Continue button while the task isn’t finished. (Loach 1.7 and earlier ended such a reply with the error “Stopped after 10 tool-use turns” instead.) Each reply gets a limited number of rounds with the model - 10 unless the chat’s agent says otherwise - so a model stuck in a loop can’t…"
+  },
+  {
+    "title": "Tools, MCP & folders",
+    "url": "pages/troubleshooting/web-fetch-mcp.html",
+    "heading": "A follow-up runs the same tools again, or the model forgot what one returned",
+    "anchor": "tool-results-forgotten",
+    "body": "Later in a chat the model repeats a tool call it already made, or no longer knows what an earlier result said. Tool calls and results carry over to your later messages, but not without limit: only the four most recent replies that used tools send theirs back, the newest in more detail than the older ones, and long…"
+  },
+  {
+    "title": "Tools, MCP & folders",
+    "url": "pages/troubleshooting/web-fetch-mcp.html",
+    "heading": "The plan checklist doesn’t appear",
+    "anchor": "plan-missing",
+    "body": "The model works through a task of several steps, but no Plan card shows above the message box. Settings → Tools → Plan checklist is off. It is on by default. The chat has no other tools. The checklist is only offered beside other tools, so a chat with none never gets it - nor does Private Chat. The chat runs as an…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "“… does not support tools” after turning a tool on",
     "anchor": "tools-unsupported",
-    "body": "Every message to a local model now fails with an Ollama error ending in “does not support tools”. Loach sends the tools you switched on - built-in tools, enabled MCP servers, a chat’s working folder - with every request outside Private Chat, whatever the model. A model without tool calling can’t take them, and Ollama…"
+    "body": "Every message to a local model now fails with an Ollama error ending in “does not support tools”. Loach sends the tools you switched on - built-in tools, enabled MCP servers, a chat’s working folder, Run scripts, and skills once Use skills is on with at least one skill enabled - with every request outside Private…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "The model can’t use tools in Private Chat",
     "anchor": "private-chat-tools",
-    "body": "A model that calls tools in regular chats says it has none in Private Chat. By design: Private Chat offers no tools at all - no MCP servers, which could carry the conversation off your machine, and no built-in tools, since the overlay has nowhere to show a call or a PDF one makes. Use a regular chat for tool work."
+    "body": "A model that calls tools in regular chats says it has none in Private Chat. By design: Private Chat offers no tools at all - no MCP servers, which could carry the conversation off your machine, and no built-in tools, since the overlay has nowhere to show a call or a PDF one makes. That goes for working folders…"
+  },
+  {
+    "title": "Tools, MCP & folders",
+    "url": "pages/troubleshooting/web-fetch-mcp.html",
+    "heading": "A chat that runs as an agent is missing a tool",
+    "anchor": "agent-tools",
+    "body": "A tool that works in other chats isn’t offered in a chat that has an agent picked. An agent set to Only selected tools gets just the ones ticked in its editor (Agents & Skills → Agents ), and Settings still has the last word: a tool that is switched off stays off even when ticked. No MCP tool ticked - the chat skips…"
   },
   {
     "title": "Tools, MCP & folders",
     "url": "pages/troubleshooting/web-fetch-mcp.html",
     "heading": "Can’t add a folder, or the model doesn’t use it",
     "anchor": "workspace-folder",
-    "body": "Add directory is greyed out or refuses the folder, or the model says it has no file tools. Send a message first to start this chat - you’re on a Space’s page, whose message box starts a new chat. Send the first message, then add the folder in the chat that opens. Wait for the reply to finish - the folder can’t be…"
+    "body": "Work in directory is greyed out or refuses the folder, or the model says it has no file tools. Send a message first to start this chat - you’re on a Space’s page, whose message box starts a new chat. Send the first message, then add the folder in the chat that opens. Wait for the reply to finish - the folder can’t be…"
   },
   {
     "title": "Tools, MCP & folders",
@@ -2933,6 +3612,62 @@ window.LOACH_SEARCH_INDEX = [
     "body": "The model’s file change fails, and the tool-call entry shows why. “old_text does not appear” or “appears N times” - the snippet must match the file exactly once (or the model must ask to replace every occurrence). The model can re-read the file and try again with more context. “is stored as windows-1250, which has no…"
   },
   {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "Agents, skills & scripts",
+    "anchor": "",
+    "body": "Agents, sub-agents, skills and scripts each have their own switch, and several only work together. Most surprises here come down to a switch that is off, a tool that isn’t ticked, or a program that isn’t installed. For a reply that stops with Continue, see the limit of tool rounds."
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "The model doesn’t delegate, or a sub-agent can’t do the task",
+    "anchor": "no-delegation",
+    "body": "The model never hands a task to a sub-agent, or a sub-agent answers that it couldn’t do something. If the model never delegates: Check the three conditions. The model is only offered delegation when Settings → Tools → Sub-agents is on (it is by default), one of your agents other than the chat’s own has Sub-agent…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "An agent’s model or settings don’t apply",
+    "anchor": "agent-settings",
+    "body": "You changed an agent’s model, temperature or another model setting, but a chat that uses the agent carries on as before - or a chat isn’t on the model its agent names. An agent reaches a chat in two ways, and they update differently: Copied when you pick the agent - its model and its Model settings (Temperature, Top…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "An agent can’t use a tool that is ticked",
+    "anchor": "agent-tools",
+    "body": "A tool is ticked in the agent’s editor, but the model says it doesn’t have it - or the agent lost the folder, MCP tools or skills other chats have. An agent’s tool list only narrows what a chat would get anyway; Settings has the last word. A built-in tool that is off in Settings → Tools stays off. The editor shows…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "An imported agent lost its tools or its model",
+    "anchor": "imported-agent",
+    "body": "An agent imported from a file has fewer tools than the file lists, no model, or no folder and Library sources. An import opens the agent in the editor with an amber Imported - check it before you save box listing what didn’t come across. Nothing is saved until you click Create agent, so you can fix it first. Tools…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "/persona no longer works",
+    "anchor": "persona-command",
+    "body": "Typing /persona translator sends the text to the model instead of switching persona, and the Persona pills are gone from the Parameters panel. Personas became built-in agents. /persona is no longer a command, so Loach sends it as an ordinary message. Use /agent instead - it takes the same names (/agent translator…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "A script won’t run",
+    "anchor": "script-wont-run",
+    "body": "A script the model tried to run, or a skill’s script, ends with an error instead of its output - or the model says it can’t run code at all. If the model has no way to run code, Run scripts is off in Settings → Tools (it is by default), the chat’s agent doesn’t have run_script ticked, or you are in Private Chat…"
+  },
+  {
+    "title": "Agents, skills & scripts",
+    "url": "pages/troubleshooting/agents-skills.html",
+    "heading": "A skill isn’t used, or /skill refuses",
+    "anchor": "skill-not-used",
+    "body": "The model ignores a skill you installed, or /skill answers with an error. Switch it on. Turn on Use skills in Agents & Skills → Skills, and the skill’s own switch on its card. /skill says Skills are off. Turn them on in Agents & Skills → Skills. while the first is off, and No enabled skill matches … Type /skill to…"
+  },
+  {
     "title": "Spaces & memory",
     "url": "pages/troubleshooting/spaces-memory.html",
     "heading": "Spaces & memory",
@@ -2944,7 +3679,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/spaces-memory.html",
     "heading": "Memories aren’t being saved",
     "anchor": "memory-not-saved",
-    "body": "You expect memory to pick up facts, but nothing appears in the Space’s Memory tab or the global memories list. Memory extraction only runs after a complete assistant reply. Cancelled or errored turns are skipped. It also waits until the model is free - no other reply running or queued - so facts can turn up a little…"
+    "body": "You expect memory to pick up facts, but nothing appears in the Space’s Memory tab or the global memories list. Memory extraction only runs after a complete assistant reply. Cancelled or errored turns are skipped, and so is a reply cut off at a limit - Max Tokens, a full context window or the limit of tool rounds. It…"
   },
   {
     "title": "Spaces & memory",
@@ -2977,6 +3712,13 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Spaces & memory",
     "url": "pages/troubleshooting/spaces-memory.html",
+    "heading": "New chats in a Space start as an agent, or on the wrong model",
+    "anchor": "space-default-agent",
+    "body": "A chat started in a Space shows an agent chip you didn’t pick, or opens on a different model than the Space’s Default model. The Space has a default agent. On the Space’s Settings tab, Default agent names the agent every new chat there starts as, and when that agent has a model of its own, it wins over the Space’s…"
+  },
+  {
+    "title": "Spaces & memory",
+    "url": "pages/troubleshooting/spaces-memory.html",
     "heading": "Space instructions seem to override my custom instructions",
     "anchor": "space-instructions",
     "body": "Your global Custom Instructions, or a chat’s own instructions, don’t appear to apply in chats inside a Space. This is by design. When a Space has its own instructions, they replace both the global ones and the chat’s own Additional instructions for chats in that Space. Either clear the Space’s instructions, or repeat…"
@@ -2994,6 +3736,13 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "Search by meaning says “Embedding paused”",
     "anchor": "embedding-paused",
     "body": "The Library header shows Embedding paused (Settings → Library reads Embedding is paused ), and replies’ sources chips say the embedding model was unavailable. Loach can’t reach the embedding model, so it searches your sources by keyword until it can - nothing is lost. Hover the header button, or open Settings →…"
+  },
+  {
+    "title": "Library",
+    "url": "pages/troubleshooting/library.html",
+    "heading": "The Library header says “Search settings”",
+    "anchor": "search-settings",
+    "body": "The button in the Library’s header reads Search settings instead of Search by meaning, and replies only get keyword matches. No embedding model is set, so your sources are searched by keyword only. That’s how the Library starts out, and where it returns after Turn off - or after you flip the Ollama / API switch in…"
   },
   {
     "title": "Library",
@@ -3049,7 +3798,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/app-lock.html",
     "heading": "App lock",
     "anchor": "",
-    "body": "The app lock is a hard gate. Forgotten credentials can’t be recovered inside the app, and several destructive commands ask for them again even after you’ve unlocked."
+    "body": "The app lock is a hard gate on Loach’s window - it doesn’t encrypt the files on disk. Forgotten credentials can’t be recovered inside the app, and several destructive commands ask for them again even after you’ve unlocked."
   },
   {
     "title": "App lock",
@@ -3075,6 +3824,13 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "App lock",
     "url": "pages/troubleshooting/app-lock.html",
+    "heading": "“Loach can’t reach the system keyring to check the app lock”",
+    "anchor": "keyring-unreachable",
+    "body": "Import data, Remove my data or Factory reset is refused with this message, followed by the keyring’s own error. A lock is on record, so Loach has to check your credentials before it replaces or erases anything - and the lock’s hash lives in the OS credential store, which didn’t answer. Nothing was changed. Get the…"
+  },
+  {
+    "title": "App lock",
+    "url": "pages/troubleshooting/app-lock.html",
     "heading": "Loach keeps locking itself",
     "anchor": "keeps-locking",
     "body": "The lock screen appears mid-session, not just at launch. One of the two auto-lock triggers is on. Both live in the Auto-lock card in Settings → Security, which only appears once a lock is configured: Lock after inactivity - set it to Off, or to a longer interval, if a 1- or 5-minute timeout is catching you while you…"
@@ -3091,35 +3847,56 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/app-lock.html",
     "heading": "The lock fired later than the timeout I set",
     "anchor": "lock-late",
-    "body": "You picked 1 minute but it took closer to 75 seconds. Expected. The idle deadline is re-checked periodically rather than driven by one long timer, so the lock lands up to 15 seconds after the interval. Erring late is deliberate: a timer that fires early on a throttled or suspended window is the worse failure. A…"
+    "body": "You picked 1 minute but it took closer to 75 seconds. Expected. The idle deadline is re-checked periodically rather than driven by one long timer, so the lock lands up to 15 seconds after the interval. One long timer would run late in a background window and, after the machine sleeps, still owe its full time…"
+  },
+  {
+    "title": "App lock",
+    "url": "pages/troubleshooting/app-lock.html",
+    "heading": "The window preview still shows my chat after Loach locked",
+    "anchor": "preview-shows-chat",
+    "body": "Lock when minimized is on, but the taskbar thumbnail or the Alt + Tab preview shows the chat you had open. Loach is locked - the preview is a picture the system took as the window went away. Loach can only get its lock screen in first when the hide starts inside Loach: its own Minimize button on Windows and Linux…"
+  },
+  {
+    "title": "App lock",
+    "url": "pages/troubleshooting/app-lock.html",
+    "heading": "“The app lock was changed since this screen was set up”",
+    "anchor": "lock-changed",
+    "body": "The lock screen answers your first attempt with The app lock was changed since this screen was set up. Enter your current credentials., then asks for something different - a longer PIN, or a password as well. The lock screen is drawn from the marker file app_lock.json, and the marker didn’t match the lock actually…"
   },
   {
     "title": "App lock",
     "url": "pages/troubleshooting/app-lock.html",
     "heading": "Loach opened without asking for my PIN",
     "anchor": "no-lock-screen",
-    "body": "A lock is configured, but Loach started straight into your chats. At launch Loach reads whether a lock is set from a small marker file next to its database, app_lock.json, so the lock screen comes up without waiting on the OS credential store. Only when that file is missing - the first launch after updating, or after…"
+    "body": "A lock is configured, but Loach started straight into your chats. At launch Loach reads whether a lock is set from a small marker file next to its database, app_lock.json, so the lock screen comes up without waiting on the OS credential store. When that file is missing - the first launch after updating, or after it…"
   },
   {
     "title": "Models editor",
     "url": "pages/troubleshooting/models-editor.html",
     "heading": "Models editor",
     "anchor": "",
-    "body": "The Models tab is a UI over the Ollama HTTP API. Most issues here are validation in the editor or something on the Ollama side: an unreachable server, a stalled download, or an error Ollama returns."
+    "body": "The Models page is a UI over the Ollama HTTP API. Most issues here are validation in the editor or something on the Ollama side: an unreachable server, a stalled download, or an error Ollama returns."
   },
   {
     "title": "Models editor",
     "url": "pages/troubleshooting/models-editor.html",
     "heading": "“Save as new model” rejects my Modelfile",
     "anchor": "save-as-rejected",
-    "body": "Saving a derived model fails with a validation error. The editor refuses Modelfiles that could smuggle extra directives. The Base model (FROM) tag must only contain letters, digits,., _, /, or -, plus one: before the tag (so llama3.1:8b and a Hugging Face pull such as hf.co/user/repo:Q4_K_M are fine). No spaces, no…"
+    "body": "Saving a derived model fails with a validation error. The editor refuses Modelfiles that could smuggle extra directives. The Base model (FROM) tag must only contain letters, digits,., _, /, or -, plus one: before the tag (so llama3.1:8b and a Hugging Face pull such as hf.co/user/repo:Q4_K_M are fine); a private…"
   },
   {
     "title": "Models editor",
     "url": "pages/troubleshooting/models-editor.html",
     "heading": "A model pull is stuck",
     "anchor": "pull-stuck",
-    "body": "The progress chip is hanging at the same percentage. Click the ✕ on the progress chip and start the pull again. Ollama keeps the layers it already fetched, so the new pull picks up from there. Confirm Ollama is still reachable - when it isn’t, the model picker in the chat header shows an amber warning next to Ollama…"
+    "body": "The progress chip is hanging at the same percentage. Click the ✕ on the progress chip and start the pull again. Ollama keeps the layers it already fetched, so the new pull picks up from there. A pull that failed outright turns its chip red with Ollama’s error on one line; hover it to read the whole message. Confirm…"
+  },
+  {
+    "title": "Models editor",
+    "url": "pages/troubleshooting/models-editor.html",
+    "heading": "A chat says its model didn’t finish downloading",
+    "anchor": "download-failed",
+    "body": "A banner above the message box reads “Downloading <tag> failed: …” or “Downloading <tag> was cancelled.”, and sending is refused with “<tag> didn’t finish downloading … Retry the download, or pick another model.” The chat is set to a model whose download stopped before it was complete - often the one picked during…"
   },
   {
     "title": "Models editor",
@@ -3173,6 +3950,13 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Updates",
     "url": "pages/troubleshooting/updates.html",
+    "heading": "“Couldn’t check for updates”",
+    "anchor": "check-failed",
+    "body": "Pressing Check for updates shows Couldn’t check for updates: and a reason. The check itself failed - nothing is wrong with your install, and nothing was downloaded. Loach asks GitHub’s release server for the newest version, so the usual causes are being offline or a firewall or proxy that blocks github.com. Click Try…"
+  },
+  {
+    "title": "Updates",
+    "url": "pages/troubleshooting/updates.html",
     "heading": "I can’t cancel an update that’s downloading",
     "anchor": "cant-cancel",
     "body": "The Update available dialog won’t close, or the Updates panel has no way to stop the download. By design. Once you pick Update now or Install update, the download can’t be stopped, and Loach restarts on its own when the update is installed - closing the dialog would only let the restart catch you by surprise. If…"
@@ -3196,28 +3980,28 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/data.html",
     "heading": "Import won’t accept my JSON file",
     "anchor": "import-rejected",
-    "body": "“Import data” rejects the file you picked. Import data expects a full Loach backup - the JSON produced by Settings → Data → Export data. The per-chat Export context Markdown is not an import source; paste it into another chat with Import context instead. The error says which check failed: file doesn’t look like a…"
+    "body": "“Import data” rejects the file you picked. Import data expects a full Loach backup - the JSON produced by Settings → Data → Export data. The per-chat Export context Markdown is not an import source; paste it into another chat with Import context instead. The error shows in the Import data confirmation, which stays…"
   },
   {
     "title": "Data, import & export",
     "url": "pages/troubleshooting/data.html",
     "heading": "Something is missing after restoring a backup",
     "anchor": "after-import",
-    "body": "The import succeeded, but an MCP server is off or can’t authenticate, a chat lost its working folder, or the OpenAI base URL stayed as it was. Backups leave out anything secret or tied to one machine: MCP credentials. HTTP headers, stdio environment variables, passwords or tokens in command-line arguments, and any…"
+    "body": "The import succeeded, but an MCP server is off, can’t authenticate or asks before every call again, a chat or an agent lost its working folder, a chat lost its skills, or the OpenAI base URL stayed as it was. Backups leave out anything secret or tied to one machine. When an import switched servers off, renamed one or…"
   },
   {
     "title": "Data, import & export",
     "url": "pages/troubleshooting/data.html",
     "heading": "“Remove my data” didn’t remove my OpenAI key",
     "anchor": "wipe-keeps-key",
-    "body": "After erasing, your OpenAI-compatible API key is still configured. By design. Remove my data (under Settings → Data → Erase & Reset) removes chats, folders, Spaces, the Library (texts, files, links and datasets), Snippets, snippet variables, MCP servers and memories, but keeps app settings, your stored API key and…"
+    "body": "After erasing, your OpenAI-compatible API key is still configured. By design. Remove my data (under Settings → Data → Erase & Reset) removes chats (with the record of the skills loaded in them), folders, Spaces, the Library (texts, files, links and datasets), Snippets, snippet variables, agents, MCP servers and…"
   },
   {
     "title": "Data, import & export",
     "url": "pages/troubleshooting/data.html",
     "heading": "The database is still large after deleting chats",
     "anchor": "db-not-shrinking",
-    "body": "The Database size in Settings → Data didn’t go down after you deleted or erased chats. Expected. SQLite keeps the space it frees and reuses it for new data instead of shrinking the file, so the on-disk total doesn’t drop. The lines under it - Chats, Attachments, Spaces, Library, Other - measure what is actually…"
+    "body": "The Database size in Settings → Data didn’t go down after you deleted chats, archived chats or Library items. Expected for ordinary deletes. SQLite keeps the space it frees and reuses it for new data instead of shrinking the file, so the on-disk total doesn’t drop. Only Remove my data, Factory reset and Import data…"
   },
   {
     "title": "Appearance & window",
@@ -3238,7 +4022,7 @@ window.LOACH_SEARCH_INDEX = [
     "url": "pages/troubleshooting/appearance.html",
     "heading": "Font size change didn’t fully apply",
     "anchor": "partial-font-scale",
-    "body": "Some text scaled, some didn’t. Native dialogs (file pickers, save dialogs, the prompt that confirms a local MCP server before it starts) follow the OS font scale, not Loach’s, and on macOS the window’s buttons are the system’s own. Everything Loach draws itself, the title bar included, follows the in-app setting…"
+    "body": "Some text scaled, some didn’t. Native dialogs (file pickers, save dialogs, the prompt that confirms a local MCP server before it starts) follow the OS font scale, not Loach’s, and on macOS the window’s buttons are the system’s own. Everything Loach draws itself, the title bar and onboarding included, follows the…"
   },
   {
     "title": "Appearance & window",
@@ -3278,9 +4062,16 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Search palette",
     "url": "pages/troubleshooting/search-palette.html",
+    "heading": "The Spaces or Snippets page has no search box",
+    "anchor": "no-page-search",
+    "body": "The Search Spaces or Search snippets box you used to filter the tiles with is gone. Since Loach 1.8 those pages show a count of their tiles instead, and the palette searches both. Press Ctrl + K and type in:spaces or in:snippets before your words, or pick the kind in the scope dropdown: Spaces match by name and…"
+  },
+  {
+    "title": "Search palette",
+    "url": "pages/troubleshooting/search-palette.html",
     "heading": "Ctrl+F does nothing",
     "anchor": "find-dead",
-    "body": "The in-chat finder doesn’t open. The finder searches the open chat’s transcript, so it needs a chat with at least one message on screen - nothing happens on a new, empty chat or while the Spaces, Library, Snippets or Models view is showing. Like the palette, it’s unavailable in Private Chat, during onboarding, behind…"
+    "body": "The in-chat finder doesn’t open. The finder searches the open chat’s transcript, so it needs a chat with at least one message on screen - nothing happens on a new, empty chat or while the Spaces, Library, Snippets, Agents & Skills or Models view is showing. Like the palette, it’s unavailable in Private Chat, during…"
   },
   {
     "title": "Platform",
@@ -3288,6 +4079,13 @@ window.LOACH_SEARCH_INDEX = [
     "heading": "Platform",
     "anchor": "",
     "body": "A few problems are specific to a particular operating system or IT policy, or to how Loach starts."
+  },
+  {
+    "title": "Platform",
+    "url": "pages/troubleshooting/platform.html",
+    "heading": "Windows - “Windows protected your PC” when running the installer",
+    "anchor": "windows-smartscreen",
+    "body": "Running the downloaded Loach_*_x64-setup.exe brings up a Windows SmartScreen warning instead of the installer. The installer isn’t code-signed, so SmartScreen doesn’t recognise its publisher. Click More info, then Run anyway, and the installer starts. Download it only from the project’s GitHub releases page. See…"
   },
   {
     "title": "Platform",
@@ -3334,9 +4132,16 @@ window.LOACH_SEARCH_INDEX = [
   {
     "title": "Platform",
     "url": "pages/troubleshooting/platform.html",
+    "heading": "Linux - Loach has no tray icon",
+    "anchor": "linux-no-tray",
+    "body": "Loach runs, but its icon never shows up in the system tray, so there is no Show Loach / Hide to tray / Quit menu. Your desktop has no working system tray - some, such as GNOME without a tray extension, don’t ship one. Loach starts without the icon rather than failing to launch, and everything else works; on Linux…"
+  },
+  {
+    "title": "Platform",
+    "url": "pages/troubleshooting/platform.html",
     "heading": "“Loach failed to start”",
     "anchor": "startup-failed",
-    "body": "Launching Loach shows a Loach failed to start dialog, and the app closes when you dismiss it. Loach couldn’t set itself up, and the dialog says why, with the details below: its app-data folder couldn’t be found or created, the database couldn’t be opened or updated, or its HTTP client couldn’t start (TLS or root…"
+    "body": "Launching Loach shows a Loach failed to start dialog, and the app closes when you dismiss it. Loach couldn’t set itself up, and the dialog says why, with the underlying system error under Details: its app-data folder couldn’t be found or created, the database couldn’t be opened or updated, or its HTTP client couldn’t…"
   },
   {
     "title": "Platform",

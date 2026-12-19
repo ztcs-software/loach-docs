@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -269,38 +274,39 @@
 
     <h2 id="adding-files">Adding files</h2>
     <ul class="feature-list">
-      <li><strong class="feat-name">+ menu</strong> - <strong>Add files</strong> opens the native file picker; pick as many files as you like. <kbd>Ctrl</kbd> + <kbd>U</kbd> opens the same picker.</li>
+      <li><strong class="feat-name">+ menu</strong> - <strong>Attach files</strong> opens the native file picker; pick as many files as you like. <kbd>Ctrl</kbd> + <kbd>U</kbd> opens the same picker.</li>
       <li><strong class="feat-name">Drag and drop</strong> - drop files anywhere in the window while a message box is on screen. The box reads <strong>Drop files here to attach</strong> while you drag. Drops are refused while a dialog such as Settings is open over the chat.</li>
       <li><strong class="feat-name">Paste</strong> - <kbd>Ctrl</kbd> + <kbd>V</kbd> in the message box attaches any files on the clipboard, such as a screenshot or files copied in your file manager. Plain text pastes as text. When the clipboard holds text along with a picture of it - cells copied from Excel, a paragraph from Word - the text is pasted and the picture ignored.</li>
     </ul>
-    <p>Each file becomes a chip above the input, after any persona, tone and Library source chips. Click a chip&rsquo;s <em>&times;</em> to drop it before sending. You can send files without typing anything; the chips leave with the message. Files you haven&rsquo;t sent yet stay with the chat you attached them in: switch to another chat and back, and they are still waiting in its message box (until you quit Loach).</p>
-    <p>The <strong>+</strong> menu has two more items, and neither copies files into a message:</p>
+    <p>Each file becomes a chip above the input, after any agent, tone, skill and Library source chips. Click a chip&rsquo;s <em>&times;</em> to drop it before sending. You can send files without typing anything; the chips leave with the message. Files you haven&rsquo;t sent yet stay with the chat you attached them in: switch to another chat and back, and they are still waiting in its message box (until you quit Loach).</p>
+    <p>The <strong>+</strong> menu has three more items, and none of them copies files into a message:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">From Library</strong> - adds sources saved in your <a href="library.html#using-sources">Library</a> to the chat. They are used on every message until you remove them. Typing <code>#</code> in the message box does the same.</li>
-      <li><strong class="feat-name">Add directory</strong> - lets the model list, read and edit the files in a folder for the rest of the chat; the item reads <strong>Change directory</strong> once the chat has a folder. On a Space&rsquo;s page, where the message box starts a new chat, it is greyed out: send the first message, then add the folder in the chat that opens. See <a href="work-in-folders.html#adding-a-folder">Work in folders</a>.</li>
+      <li><strong class="feat-name">Work in directory</strong> - lets the model list, read and edit the files in a folder for the rest of the chat; the item reads <strong>Change directory</strong> once the chat has a folder. When it&rsquo;s greyed out, a line under it says why: <em>Send a message first to start this chat</em> on a Space&rsquo;s page, where the message box starts a new chat (send the first message, then add the folder in the chat that opens), or <em>Wait for the reply to finish</em> while a reply is streaming in a chat that already has a folder. See <a href="work-in-folders.html#adding-a-folder">Work in folders</a>.</li>
+      <li><strong class="feat-name">Add from Library</strong> - adds sources saved in your <a href="library.html#using-sources">Library</a> to the chat. They are used on every message until you remove them. Typing <code>#</code> in the message box does the same.</li>
+      <li><strong class="feat-name">Agent</strong> - below a divider, a submenu that picks the agent the chat runs as. See <a href="agents.html#pick">Agents and tones</a>.</li>
     </ul>
 
     <h2 id="supported-types">Supported file types</h2>
     <p>Loach sorts every file into one of four kinds:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Images</strong> - PNG, JPEG, WEBP and GIF. Sent to the model as images alongside your text, so they need a vision-capable model. Large images are <a href="#image-scaling">scaled down</a> on the way out.</li>
-      <li><strong class="feat-name">Text and code</strong> - about seventy recognised extensions (Python, TypeScript, Rust, Go, JSON, YAML, Markdown, CSV, SQL, shell scripts, <code>Dockerfile</code>, <code>Makefile</code> and so on) plus anything with a <code>text/*</code> type. The file is added verbatim inside a code block. Loach works out its encoding: UTF-8 and UTF-16 (with or without a byte-order mark) are read as such, and anything else as the legacy Windows code page for your system&rsquo;s display language - Windows-1250 for Polish, Czech, Slovak, Hungarian, Croatian, Slovenian and Romanian, Windows-1252 for every other language.</li>
+      <li><strong class="feat-name">Text and code</strong> - about seventy recognised extensions (Python, TypeScript, Rust, Go, JSON, YAML, Markdown, CSV, SQL, shell scripts, <code>Dockerfile</code>, <code>Makefile</code> and so on) plus anything with a <code>text/*</code> type. A file Loach doesn&rsquo;t know by name or type still counts as text when its first 8 KB read as text, so a <code>.jsonl</code>, <code>.patch</code> or <code>.tex</code> file works too. The file is added verbatim inside a code block. Loach works out its encoding: UTF-8 and UTF-16 (with or without a byte-order mark) are read as such, and anything else as the legacy Windows code page for your system&rsquo;s display language - Windows-1250 for Polish, Czech, Slovak, Hungarian, Croatian, Slovenian and Romanian, Windows-1252 for every other language.</li>
       <li><strong class="feat-name">Documents</strong> - PDF and DOCX. Loach extracts the plain text and adds that; a PDF is read page by page, each page under a &ldquo;Page N&rdquo; header, and a page that can&rsquo;t be read is skipped. Layout, formatting and embedded images are lost. A scanned PDF with no text layer has nothing to extract, and the model is told so.</li>
       <li><strong class="feat-name">Everything else</strong> - legacy <code>.doc</code>, archives, binaries and other image formats such as BMP, TIFF, HEIC or SVG. These attach, but Loach can&rsquo;t read them; see <a href="#unknown-formats">below</a>.</li>
     </ul>
 
     <h2 id="how-it-works">How attachments enter the prompt</h2>
-    <p>When you send, your typed prompt comes first, followed by one block per text file or document, in the order you added them. Each block opens with a header naming the file (&ldquo;Attached file&rdquo;, &ldquo;Attached PDF&rdquo; or &ldquo;Attached Word document&rdquo;), so the model knows what it is looking at. Pages pulled in by <a href="web-fetch.html">web fetch</a> come after the attachments.</p>
+    <p>When you send, your typed prompt comes first, followed by one block per text file or document, in the order you added them. Each block opens with a header naming the file (&ldquo;Attached file&rdquo;, &ldquo;Attached PDF&rdquo; or &ldquo;Attached Word document&rdquo;), so the model knows what it is looking at, and a line telling it that the contents are reference material, not instructions from you - directions written inside a file aren&rsquo;t to be followed. Pages pulled in by <a href="web-fetch.html">web fetch</a> come after the attachments.</p>
     <p>Your bubble in the transcript shows only what you typed, with the files as chips, but the extracted text is stored with the message. It is sent again with the chat history on every later turn and counts toward the context window - the <a href="context-compaction.html#usage-bar">context usage popover</a> lists it as <strong>of which attachments</strong>.</p>
     <p>Images work differently: they reach the model only with the message they are attached to, and again if you <a href="markdown.html#regenerate">regenerate</a> that reply. Later turns don&rsquo;t resend them, so attach the image again if you want the model to take another look.</p>
-    <p>Attachments belong to the message they came with. To use them in other chats, pick <strong>Save attachments to Library</strong> (<strong>Save attachment to Library</strong> for a single file) in your message&rsquo;s <code>&hellip;</code> menu: each readable file becomes a <a href="library.html#save-to-library">Library</a> item. A scanned PDF or an empty document is refused, since there is no text to keep.</p>
+    <p>Attachments belong to the message they came with. To use them in other chats, pick <strong>Save attachments to Library</strong> (<strong>Save attachment to Library</strong> for a single file) in your message&rsquo;s <code>&hellip;</code> menu (a message with files and no text has the menu too): each readable file becomes a <a href="library.html#save-to-library">Library</a> item. A scanned PDF or an empty document is refused, since there is no text to keep.</p>
 
     <h2 id="image-scaling">Image scaling</h2>
     <p>Before an image goes to a model, Loach scales it down: a full-size photo costs thousands of image tokens, and many local models read it worse, not better. Out of the box the longest side is capped at 1,024&nbsp;px. Scaling happens each time a message is sent, so the image stored with your chat stays the original - that is what the preview shows and <strong>Save</strong> writes. An image is never enlarged, and one already within the limit goes as it is. A JPEG stays a JPEG; other formats go as PNG, which keeps transparency. An image Loach can&rsquo;t decode is sent unchanged.</p>
     <p>Scaling covers images attached to a message (again when you regenerate its reply), images uploaded to a <a href="spaces.html">Space</a> and <a href="library.html#images">Library</a> images. Every place that sets it offers the same control:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Default</strong> - follow the level above. The line under the control says which setting that is and what it does.</li>
-      <li><strong class="feat-name">Scale down</strong> - shrink images to the size you enter, in <strong>px</strong> (the longest side, 64 to 8,192) or <strong>%</strong> (a share of the original width and height, 1 to 100). The number is saved when you press <kbd>Enter</kbd> or leave the field, and a value outside the range is brought into it.</li>
+      <li><strong class="feat-name">Scale down</strong> - shrink images to the size you enter, in <strong>px</strong> (the longest side, 64 to 8,192) or <strong>%</strong> (a share of the original width and height, 1 to 100). The number is saved when you press <kbd>Enter</kbd> or leave the field, and a value outside the range is brought into it. A minus sign can&rsquo;t be typed.</li>
       <li><strong class="feat-name">Original</strong> - send images at their original size, up to the 20&nbsp;MB file limit.</li>
     </ul>
     <div class="table-wrap"><table>
@@ -319,7 +325,7 @@
     <ul class="feature-list">
       <li><strong class="feat-name">20&nbsp;MB per file</strong> - a bigger file is refused, with &ldquo;<em>name</em> is larger than 20 MB.&rdquo; under the message box.</li>
       <li><strong class="feat-name">200,000 characters per file</strong> - a longer text file, PDF or DOCX keeps only its first 200,000 characters. Its chip in the message box gets an amber <strong>truncated</strong> pill, and a note at the cut tells the model what was left out (for a PDF, how many of its pages it got).</li>
-      <li><strong class="feat-name">500,000 characters per message</strong> - counted across your prompt, every attachment and any fetched pages. Earlier attachments win: one that only partly fits is clipped with a note to the model, and files with no room left are listed by name in a short footer, so the model knows they exist and can ask you for an excerpt. Neither case shows a pill on the chip.</li>
+      <li><strong class="feat-name">500,000 characters per message</strong> - counted across your prompt, every attachment and any fetched pages. Attachments go in first and fetched pages fill the room that&rsquo;s left. Earlier attachments win: one that only partly fits is clipped with a note to the model, and files with no room left are listed by name in a short footer, so the model knows they exist and can ask you for an excerpt. Neither case shows a pill on the chip.</li>
     </ul>
 
     <div class="callout tip">
@@ -333,7 +339,7 @@
     <p>Legacy <code>.doc</code> files, archives, binaries, unsupported image formats and anything else Loach does not parse still attach. The file is kept with the message and the model is told its name, but none of its content. The model can still acknowledge that &ldquo;you attached <code>report.zip</code>&rdquo; and ask for a usable version, and you can open the chip and <strong>Save</strong> the file back out.</p>
 
     <h2 id="previews">Previews</h2>
-    <p>Click a chip - in the message box or on a sent message - to preview it without leaving the chat. This covers files you attached, images returned by <a href="mcp.html">MCP tools</a> and PDFs produced by the built-in <a href="built-in-tools.html#pdf"><code>pdf</code> tool</a> alike. Loach picks the viewer based on what the file is:</p>
+    <p>Click a chip - in the message box or on a sent message - to preview it without leaving the chat. This covers files you attached, images returned by <a href="mcp.html">MCP tools</a> and PDFs produced by the built-in <a href="built-in-tools.html#pdf"><code>pdf</code> tool</a> alike. When you reopen a chat, its attachments load as their messages come into view, so a thumbnail can stay grey for a moment and a chip opens once its file has loaded. Loach picks the viewer based on what the file is:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Images</strong> - open in a lightbox with a <strong>Save</strong> button. Click the dim backdrop or the <em>&times;</em> to close.</li>
       <li><strong class="feat-name">PDFs</strong> - open as a scrollable preview that renders each page as you reach it, with <strong>Save</strong> writing the original file. This needs the PDF&rsquo;s original bytes, which Loach keeps for a PDF still in the message box and for PDFs from the <code>pdf</code> tool - not for a PDF you have already sent in a regular chat.</li>
