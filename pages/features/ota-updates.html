@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -289,12 +294,13 @@
       <li>Up to date: <em>You&rsquo;re on the latest version.</em>, with a <strong>Check again</strong> button.</li>
       <li>A newer release: the new and current version numbers, that release&rsquo;s notes under <strong>Release notes</strong>, and <strong>Install update</strong> / <strong>Re-check</strong>.</li>
       <li>Installing: a progress bar with the downloaded size and percentage, and the note that the app restarts automatically once the update is installed.</li>
-      <li>Anything that goes wrong - a failed check, download, install or restart - shows <em>Update failed:</em> with the reason and a <strong>Try again</strong> button, and Settings can be closed again.</li>
+      <li>A check that fails - you&rsquo;re offline, say - shows <em>Couldn&rsquo;t check for updates:</em> with the reason and a <strong>Try again</strong> button.</li>
+      <li>A download, install or restart that fails shows <em>Update failed:</em> with the reason and <strong>Try again</strong>, and Settings can be closed again.</li>
     </ul>
-    <p>Once a download has started it can&rsquo;t be cancelled: the update installs and Loach restarts on its own. Until then Settings can&rsquo;t be closed or switched to another tab. The updater only offers the newest <strong>published stable</strong> release - drafts and pre-releases are never offered in-app.</p>
+    <p>Once a download has started it can&rsquo;t be cancelled: the update installs and Loach restarts on its own. Until then Settings can&rsquo;t be closed or switched to another tab. If Loach <a href="app-lock.html">locks</a> while an update downloads, the download carries on behind the lock screen, and the progress is back in <strong>Settings &rarr; Updates</strong> - and in the <em>Update available</em> dialog - when you unlock. A second install can&rsquo;t be started over one that is running. The updater only offers the newest <strong>published stable</strong> release - drafts and pre-releases are never offered in-app.</p>
 
     <h2 id="auto-check">Auto-check for updates</h2>
-    <p>Off by default. Switch on <strong>Auto-check for updates</strong> in <strong>Settings &rarr; Updates</strong> and Loach asks the release server once per launch whether a newer version exists - locking and unlocking Loach doesn&rsquo;t check again; the switch takes effect from the next launch. If a newer version exists, an <strong>Update available</strong> dialog opens with the current and new version numbers, that release&rsquo;s notes, and <strong>Update now</strong> / <strong>Later</strong> - nothing is downloaded or installed until you pick <em>Update now</em>. The check is otherwise silent: no &ldquo;up to date&rdquo; notice, and a failed check is only logged. The dialog never appears over the lock screen or the onboarding wizard, and while an update downloads it can&rsquo;t be closed. If the update fails, the dialog shows <em>Update failed:</em> with the reason, and <strong>Update now</strong> becomes <strong>Try again</strong>.</p>
+    <p>Off by default. Switch on <strong>Auto-check for updates</strong> in <strong>Settings &rarr; Updates</strong> and Loach asks the release server once per launch whether a newer version exists - locking and unlocking Loach doesn&rsquo;t check again; the switch takes effect from the next launch. If a newer version exists, an <strong>Update available</strong> dialog opens with the current and new version numbers, that release&rsquo;s notes, and <strong>Update now</strong> / <strong>Later</strong> - nothing is downloaded or installed until you pick <em>Update now</em>. The check is otherwise silent: no &ldquo;up to date&rdquo; notice, and a failed check is only logged. The dialog never appears over the lock screen, the onboarding wizard or an open <a href="private-chat.html">Private Chat</a> - it shows once you unlock or close the Private Chat, and a dialog that was up when Loach locked comes back after you unlock. <strong>Later</strong> puts it away until the next launch. While an update downloads it can&rsquo;t be closed. If the update fails, the dialog shows <em>Update failed:</em> with the reason, and <strong>Update now</strong> becomes <strong>Try again</strong>.</p>
 
     <h2 id="release-notes">Release notes</h2>
     <p>Every release ships with a markdown notes file that populates the GitHub release body and, under <strong>Release notes</strong>, the in-app <strong>Updates</strong> panel and the <em>Update available</em> dialog when an upgrade is available. Skim it before clicking install if you want to know what is changing.</p>

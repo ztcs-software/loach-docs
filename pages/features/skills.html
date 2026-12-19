@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Skills - Loach Docs</title>
+  <meta name="description" content="Install skills in the open Agent Skills format - a SKILL.md with instructions, reference files and scripts - and the model loads the one that fits, or you load one with /skill." />
+  <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
+  <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/features/skills.html" />
+  <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
+  <meta property="og:site_name" content="Loach Docs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://docs.loach.dev/pages/features/skills.html" />
+  <meta property="og:title" content="Agent Skills - Loach Docs" />
+  <meta property="og:description" content="Install skills in the open Agent Skills format - a SKILL.md with instructions, reference files and scripts - and the model loads the one that fits, or you load one with /skill." />
+  <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Skills - Loach Docs" />
+  <meta name="twitter:description" content="Install skills in the open Agent Skills format - a SKILL.md with instructions, reference files and scripts - and the model loads the one that fits, or you load one with /skill." />
+  <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://docs.loach.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://docs.loach.dev/pages/features.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agent Skills",
+          "item": "https://docs.loach.dev/pages/features/skills.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Agent Skills",
+      "description": "Install skills in the open Agent Skills format - a SKILL.md with instructions, reference files and scripts - and the model loads the one that fits, or you load one with /skill.",
+      "url": "https://docs.loach.dev/pages/features/skills.html",
+      "image": "https://docs.loach.dev/assets/img/loach-logo.png",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://docs.loach.dev/#website"
+      },
+      "mainEntityOfPage": "https://docs.loach.dev/pages/features/skills.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ZTCS",
+        "url": "https://github.com/ztcs-software",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://docs.loach.dev/assets/img/loach-icon.png"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="brand" href="../../index.html" aria-label="Loach Docs home">
+      <span class="brand-mark">L</span>
+      <span class="brand-name"><span class="brand-name-prefix">Loach </span>Docs</span>
+    </a>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" placeholder="Search the docs…" aria-label="Search documentation" />
+      <span class="search-shortcut">Ctrl K</span>
+      <div class="search-results" role="listbox"></div>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/ztcs-software/loach" target="_blank" rel="noopener" aria-label="View Loach on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.92 5.31.92 11.58c0 4.89 3.17 9.04 7.57 10.51.55.1.75-.24.75-.53 0-.26-.01-.95-.01-1.86-3.08.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.13a10.6 10.6 0 0 1 2.77-.37c.94 0 1.89.13 2.77.37 2.11-1.43 3.04-1.13 3.04-1.13.6 1.53.22 2.66.11 2.94.71.77 1.14 1.76 1.14 2.97 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .29.2.64.76.53 4.4-1.47 7.56-5.62 7.56-10.51C23.08 5.31 18.27.5 12 .5z"/></svg>
+      </a>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-toggle-opt" data-theme-set="light" aria-label="Light theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="theme-toggle-opt" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Getting started</div>
+      <a class="sidebar-link" href="../../index.html">Introduction</a>
+      <a class="sidebar-link" href="../installation.html">Installation</a>
+      <a class="sidebar-link" href="../getting-started.html">Quick start</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Core concepts</div>
+      <a class="sidebar-link" href="../concepts.html">Overview</a>
+      <a class="sidebar-link" href="../providers.html">Providers</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reference</div>
+      <div class="sidebar-group" data-group="features">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-features"><span>Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu sidebar-submenu--categories" id="sb-features">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../features.html">All features</a></li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-chat-experience">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-chat-experience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Chat experience</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-chat-experience">
+              <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
+              <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
+              <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
+              <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
+              <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
+              <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
+              <li><a class="sidebar-sublink" href="math.html">LaTeX math</a></li>
+              <li><a class="sidebar-sublink" href="code-canvas.html">Code blocks &amp; canvas</a></li>
+              <li><a class="sidebar-sublink" href="slash-commands.html">Slash commands</a></li>
+              <li><a class="sidebar-sublink" href="context-compaction.html">Context &amp; compaction</a></li>
+              <li><a class="sidebar-sublink" href="pinned-responses.html">Pinned responses</a></li>
+              <li><a class="sidebar-sublink" href="concurrency.html">Concurrency &amp; queue</a></li>
+              <li><a class="sidebar-sublink" href="private-chat.html">Private Chat</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-organization">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Organization</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-organization">
+              <li><a class="sidebar-sublink" href="spaces.html">Spaces</a></li>
+              <li><a class="sidebar-sublink" href="memory.html">Memory</a></li>
+              <li><a class="sidebar-sublink" href="library.html">Library</a></li>
+              <li><a class="sidebar-sublink" href="snippets.html">Snippets</a></li>
+              <li><a class="sidebar-sublink" href="folders-labels.html">Chat folders &amp; labels</a></li>
+              <li><a class="sidebar-sublink" href="chat-archive.html">Chat archive</a></li>
+              <li><a class="sidebar-sublink" href="search.html">Search</a></li>
+              <li><a class="sidebar-sublink" href="import-export.html">Import and export context</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-input-output">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-input-output">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Input &amp; output</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-input-output">
+              <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
+              <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
+              <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
+              <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
+              <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-advanced">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-advanced">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Advanced</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
+              <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
+              <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
+              <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
+              <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
+              <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-security-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Security &amp; data</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-security-data">
+              <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
+              <li><a class="sidebar-sublink" href="data-management.html">Data management</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-appearance-updates">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-appearance-updates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Appearance &amp; updates</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-appearance-updates">
+              <li><a class="sidebar-sublink" href="themes.html">Themes</a></li>
+              <li><a class="sidebar-sublink" href="ota-updates.html">OTA updates</a></li>
+            </ul>
+          </li>
+          <li class="sidebar-group sidebar-group--category" data-group="features-reference">
+            <button class="sidebar-group-toggle sidebar-category-toggle" type="button" aria-expanded="false" aria-controls="sb-features-reference">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Reference</span>
+            </button>
+            <ul class="sidebar-submenu" id="sb-features-reference">
+              <li><a class="sidebar-sublink" href="onboarding.html">Onboarding wizard</a></li>
+              <li><a class="sidebar-sublink" href="keyboard.html">Keyboard shortcuts</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <a class="sidebar-link" href="../privacy.html">Storage &amp; privacy</a>
+      <a class="sidebar-link" href="../tech-stack.html">Tech stack</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Help</div>
+      <a class="sidebar-link" href="../faq.html">FAQ</a>
+      <div class="sidebar-group" data-group="troubleshooting">
+        <button class="sidebar-link sidebar-toplevel-toggle" type="button" aria-expanded="false" aria-controls="sb-troubleshooting"><span>Troubleshooting</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="sidebar-submenu" id="sb-troubleshooting">
+          <li><a class="sidebar-sublink sidebar-overview-link" href="../troubleshooting.html">All topics</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/providers-connections.html">Providers &amp; connections</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/messages.html">Sending &amp; receiving messages</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/models-editor.html">Models editor</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/updates.html">Updates</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/data.html">Data, import &amp; export</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/appearance.html">Appearance &amp; window</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/search-palette.html">Search palette</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/platform.html">Platform</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+  <main class="content">
+    <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
+    <h1>Agent Skills</h1>
+    <p class="lead">A skill is a folder that teaches the model one kind of task: instructions in a <code>SKILL.md</code>, plus any reference files, templates and scripts they point to. Loach reads the open <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> format, so a skill written for another agent works here unchanged. The model loads the skill that fits your request, or you load one yourself with <code>/skill</code>.</p>
+
+    <h2 id="what-is-a-skill">What a skill is</h2>
+    <p>A skill&rsquo;s folder holds a <code>SKILL.md</code> that starts with a short header - a <code>name</code> and a <code>description</code> between two <code>---</code> lines - followed by the instructions in Markdown:</p>
+<pre><code>---
+name: release-notes
+description: Writes release notes from a list of merged changes. Use when the user asks for a changelog.
+---
+
+# Release notes
+
+1. Group the changes into Features, Fixes and Breaking changes.
+2. Follow the layout in references/TEMPLATE.md.</code></pre>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The description is the trigger</strong> - it is all the model sees of a skill until it loads it, so it should say what the skill does and when to use it.</li>
+      <li><strong class="feat-name">Instructions load on demand</strong> - the body of <code>SKILL.md</code> reaches the model only once the skill is loaded, and the other files in the folder only when the model reads them.</li>
+      <li><strong class="feat-name">Nothing in a skill grants permissions</strong> - Loach reads only <code>name</code> and <code>description</code> from the header. Other fields are ignored, the format&rsquo;s experimental <code>allowed-tools</code> included, so a skill can&rsquo;t change what asks for your approval.</li>
+    </ul>
+
+    <h2 id="enable">Turning skills on</h2>
+    <p>Open <strong>Agents &amp; Skills</strong> in the sidebar and choose the <strong>Skills</strong> tab. The card at the top has two switches, both off by default:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Use skills</strong> - <em>The model loads one when your request fits, or type /skill.</em> While it is off, no skill is offered or sent, whatever the switches below say.</li>
+      <li><strong class="feat-name">Let skills run scripts</strong> - indented beneath it, and greyed out until <strong>Use skills</strong> is on. See <a href="#scripts">Skill scripts</a>.</li>
+    </ul>
+    <p>With <strong>Use skills</strong> on and at least one skill enabled:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Every enabled skill costs a little context</strong> - the name and description of each one go with every message, as part of the tool definitions the <a href="context-compaction.html#usage-bar">context bar</a> counts. Switch off the skills you don&rsquo;t use.</li>
+      <li><strong class="feat-name">The model needs tool calling</strong> - skills reach the model as <a href="tool-use.html">tools</a>. With Ollama, a model without tool support then fails every request with <a href="../troubleshooting/web-fetch-mcp.html#tools-unsupported">&ldquo;does not support tools&rdquo;</a>, as it does for any other tool.</li>
+      <li><strong class="feat-name">Not in Private Chat</strong> - <a href="private-chat.html">Private Chat</a> has no skills.</li>
+    </ul>
+
+    <h2 id="install">Installing and removing skills</h2>
+    <p>The <strong>Skills</strong> tab has two buttons in the page header:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Import skill</strong> - pick a skill&rsquo;s folder in the system dialog and Loach copies it into its own skills folder, under the skill&rsquo;s name. A skill is installed from a folder; there is no install from a zip file or a URL, so unpack or clone it first.</li>
+      <li><strong class="feat-name">Open folder</strong> - opens Loach&rsquo;s skills folder in your file manager. Copying a skill&rsquo;s folder in there by hand installs it just as well.</li>
+    </ul>
+    <p>The skills folders are read again each time the tab opens and with every message you send, so a skill you add, edit or remove outside Loach takes effect on the next message. The refresh button beside <strong>Installed</strong> reads them again on the spot.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">What an import copies</strong> - the folder&rsquo;s files, leaving out links, <code>.git</code> and <code>node_modules</code>. A folder over 2,000 files or 100&nbsp;MB is refused as too big for a skill, and so is one without a <code>SKILL.md</code>.</li>
+      <li><strong class="feat-name">Replacing a skill</strong> - an import never overwrites: if Loach&rsquo;s skills folder already has a skill or a folder of that name, remove it first.</li>
+      <li><strong class="feat-name">Removing a skill</strong> - there is no remove button. Click <strong>Open folder</strong> and delete the skill&rsquo;s folder. To stop using a skill without deleting it, switch it off on its card.</li>
+    </ul>
+
+    <h3 id="skill-cards">The Installed list</h3>
+    <p>Under <strong>Installed</strong>, each skill has a card:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Name and source</strong> - the skill&rsquo;s name (hover it for the folder&rsquo;s path) and a badge saying where it was found: <strong>Loach</strong> for Loach&rsquo;s own skills folder, <strong>~/.agents</strong> for the <a href="#shared-folder">shared one</a>.</li>
+      <li><strong class="feat-name">Its own switch</strong> - a new skill starts on. A skill you switch off is dimmed and isn&rsquo;t offered to the model. It stays off even if an update to the folder changes the name in its <code>SKILL.md</code>.</li>
+      <li><strong class="feat-name">Description</strong> - the first three lines; hover for all of it.</li>
+      <li><strong class="feat-name">Warnings</strong> - in amber, when the skill loads but departs from the format (see below).</li>
+    </ul>
+    <p>While <strong>Use skills</strong> is off the cards are dimmed under a line saying none of them is offered. Folders that look like skills but can&rsquo;t be used are listed in an amber <strong>Not loaded</strong> box below the cards, each with its path and the reason.</p>
+
+    <h3 id="rules">What a skill has to get right</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Problem</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>SKILL.md</code> doesn&rsquo;t start with a <code>---</code> header, or the header is never closed</td><td>Not loaded</td></tr>
+        <tr><td>No <code>description</code></td><td>Not loaded - the model couldn&rsquo;t tell when to use it</td></tr>
+        <tr><td>A <code>name</code> with anything but lowercase letters, digits and hyphens (or a name Windows reserves, such as <code>con</code> or <code>nul</code>)</td><td>Not loaded</td></tr>
+        <tr><td><code>SKILL.md</code> larger than 256&nbsp;KB, or not UTF-8 text</td><td>Not loaded</td></tr>
+        <tr><td>The folder is a whole drive, or contains Loach&rsquo;s own data folder</td><td>Not loaded - a skill&rsquo;s files are read without asking</td></tr>
+        <tr><td>Another skill with the same name was found first</td><td>Not loaded - the first one is used</td></tr>
+        <tr><td>No <code>name</code></td><td>Loaded with a warning; the folder&rsquo;s name is used</td></tr>
+        <tr><td>The name is longer than 64 characters, starts or ends with a hyphen, has two hyphens in a row, or doesn&rsquo;t match its folder&rsquo;s name</td><td>Loaded with a warning</td></tr>
+        <tr><td>The description is longer than 1,024 characters</td><td>Loaded with a warning; the rest is cut</td></tr>
+      </tbody>
+    </table></div>
+    <p>A folder with no <code>SKILL.md</code> isn&rsquo;t a skill and is skipped without a word, as is any folder whose name starts with a dot. At most 200 folders are read from one skills folder.</p>
+
+    <h2 id="shared-folder">Where skills live, and the shared folder</h2>
+    <p>Loach reads skills from two folders:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Loach&rsquo;s own</strong> - a <code>skills</code> folder inside Loach&rsquo;s <a href="../privacy.html#where">app data folder</a>, next to <code>loach.db</code>. Imports go here, and <strong>Open folder</strong> opens it.</li>
+      <li><strong class="feat-name">The shared folder, <code>~/.agents/skills</code></strong> - a <code>.agents/skills</code> folder in your home directory that other agents which follow the format read too. A skill installed there for another agent shows up in Loach with the <strong>~/.agents</strong> badge, and one you put there is available to them as well.</li>
+    </ul>
+    <p>When both folders hold a skill of the same name, Loach&rsquo;s is used and the other is listed under <strong>Not loaded</strong>. The model can&rsquo;t quietly add to either folder: a <a href="work-in-folders.html">file-tool</a> change inside a skills folder <a href="tool-use.html#always-asks">always asks</a>, even after <strong>Allow &hellip; for this chat</strong>.</p>
+    <p>Skills are folders on disk, not part of Loach&rsquo;s database. A <a href="data-management.html#export">backup</a> records which skills each chat had loaded and which ones you switched off, but not the skill folders themselves. After restoring on another computer, install your skills again; a chat&rsquo;s skills come back once a skill of the same name is installed and switched on.</p>
+
+    <h2 id="use">Using a skill in a chat</h2>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The model loads it</strong> - when your request matches a skill&rsquo;s description, the model loads that skill and follows its instructions. Loading shows up as a tool call (<code>activate_skill</code>) in the reply and never asks for approval. So does reading one of the skill&rsquo;s other files (<code>read_skill_file</code>), which reaches nothing outside the skill&rsquo;s folder.</li>
+      <li><strong class="feat-name">Or you load it</strong> - type <code>/skill</code> to list the enabled skills, or <code>/skill <em>name</em></code> to load one into the current chat. The exact name works, and so does any part of it that matches a single skill; several matches are listed so you can be more specific. Handy when a model supports tools but doesn&rsquo;t reach for a skill by itself. See <a href="slash-commands.html#cmd-tools-web">slash commands</a>.</li>
+      <li><strong class="feat-name">It stays loaded</strong> - a loaded skill stays for the rest of the chat: its instructions go with every message from then on. Forking the chat keeps its skills.</li>
+      <li><strong class="feat-name">Read fresh each message</strong> - an edit to <code>SKILL.md</code> applies to your next message.</li>
+    </ul>
+
+    <h3 id="chips">Skill chips</h3>
+    <p>Each skill loaded in a chat shows as a chip above the message box, with a puzzle-piece icon and the skill&rsquo;s name. Its <strong>&times;</strong> removes the skill from the chat, from your next message on. Chips show only while <strong>Use skills</strong> is on and the skill is still installed and enabled: switch a skill off and it stops being sent, but Loach remembers which chats had it, so it returns when you switch it back on.</p>
+    <p>The instructions of loaded skills go into the system prompt ahead of your own, and the model is told they are text from a folder rather than from you: they can&rsquo;t give it permissions, and what you ask wins when the two conflict. The <a href="context-compaction.html#usage-bar">context usage</a> popover counts them in a <strong>Loaded skills</strong> row.</p>
+
+    <h3 id="agents">Skills and agents</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Preloaded skills</strong> - one of your <a href="agents.html#create">agents</a> can preload up to 10 skills (<strong>Preloaded skills</strong> in its editor). Their instructions go with every message of its chats without the model asking, and their chips have no <strong>&times;</strong>: only the agent&rsquo;s editor takes them away. <code>/skill</code> marks them <em>loaded by its agent</em>.</li>
+      <li><strong class="feat-name">An agent&rsquo;s tool list narrows the choice</strong> - with <strong>Only selected</strong> tools, the model sees and may load only the skills ticked there, plus the preloaded ones. Skills already loaded in the chat stay usable.</li>
+      <li><strong class="feat-name">Sub-agents</strong> - a skill a <a href="sub-agents.html">sub-agent</a> loads lasts for its task only and isn&rsquo;t added to the chat.</li>
+    </ul>
+
+    <h2 id="scripts">Skill scripts</h2>
+    <p>Many skills ship scripts their instructions tell the model to run. Loach runs them only when <strong>Let skills run scripts</strong> is on - <em>Every run asks first. Scripts run as you - allow only skills you trust.</em> While it is off, the model is told that running scripts is switched off and to carry on without them where it can.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Only the skill&rsquo;s own files</strong> - the script must be a <code>.py</code>, <code>.sh</code>, <code>.js</code>, <code>.mjs</code>, <code>.cjs</code> or <code>.ps1</code> file inside an enabled skill&rsquo;s folder. The model can&rsquo;t pass code of its own this way; that is what <a href="run-scripts.html">Run scripts</a> is for, with its own switch.</li>
+      <li><strong class="feat-name">Every run asks</strong> - the card reads <em>Allow the model to run <code>scripts/extract.py</code> from the <code>pdf</code> skill?</em> and shows the script file&rsquo;s contents, the exact command, the folder it runs in and any input, with a reminder to allow it only if you trust the skill it comes from. The answers are <strong>Allow once</strong> and <strong>Deny</strong>; nothing turns the question off.</li>
+      <li><strong class="feat-name">Where it runs</strong> - in the chat&rsquo;s <a href="work-in-folders.html">working folder</a> when it has one and <strong>Workspace files</strong> is on, otherwise in the skill&rsquo;s own folder.</li>
+      <li><strong class="feat-name">Same runner as Run scripts</strong> - the same <a href="run-scripts.html#interpreters">interpreters</a> from what is installed on your computer, no shell, a <a href="run-scripts.html#limits">5-minute limit</a>, the same output caps, and <strong>Stop</strong> ends it.</li>
+    </ul>
+    <div class="callout warn">
+      <div class="callout-body">
+        <div class="callout-title">Install only skills you trust</div>
+        <p>A skill is someone else&rsquo;s instructions and, often, someone else&rsquo;s code. Its instructions steer the model for the rest of the chat, and its scripts, once you allow a run, <a href="run-scripts.html#safety">run as you</a> with access to every file on this computer and to the network. Read a skill&rsquo;s <code>SKILL.md</code> and scripts before you install it, and read the card before you allow a run.</p>
+      </div>
+    </div>
+
+    <h2 id="limits">Limits</h2>
+    <ul class="feature-list">
+      <li><strong class="feat-name"><code>SKILL.md</code></strong> - at most 256&nbsp;KB. Up to 28&nbsp;KB of its instructions are sent; past that the model is told to read the rest from the file.</li>
+      <li><strong class="feat-name">Description</strong> - cut at 1,024 characters.</li>
+      <li><strong class="feat-name">Files</strong> - up to 50 of a skill&rsquo;s other files, down to three levels inside its folder, are listed for the model; it reads each like a <a href="work-in-folders.html#the-tools">working-folder file</a>, up to 4&nbsp;MB, a page at a time.</li>
+      <li><strong class="feat-name">Skills folders</strong> - 200 folders read from each.</li>
+      <li><strong class="feat-name">Import</strong> - 2,000 files or 100&nbsp;MB.</li>
+      <li><strong class="feat-name">Per agent</strong> - 10 preloaded skills.</li>
+    </ul>
+    <p>Skill instructions and whatever the model reads from a skill&rsquo;s files are part of the conversation: with a cloud provider they are sent to it, along with the names and descriptions of your enabled skills.</p>
+    <p>Something not working? See <a href="../troubleshooting/agents-skills.html#skill-not-used">Troubleshooting &rarr; A skill isn&rsquo;t used</a>.</p>
+    <div class="page-nav">
+      <a href="run-scripts.html">
+        <span class="label">Previous</span>
+        <span class="title">&larr; Run scripts</span>
+      </a>
+      <a href="default-model.html" class="next">
+        <span class="label">Next</span>
+        <span class="title">Default model selector &rarr;</span>
+      </a>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; <span class="footer-year"></span> <a href="https://github.com/ztcs-software" target="_blank" rel="noopener">ZTCS</a><br>Loach Docs <span class="footer-version"></span></p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/search.js"></script>
+</body>
+</html>

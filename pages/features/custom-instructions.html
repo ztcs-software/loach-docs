@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -282,7 +287,8 @@
       <li>Otherwise <strong>your global custom instructions</strong>.</li>
     </ol>
     <p>Because a new chat starts with a copy of your global instructions in its own field, editing the global ones later changes the chats you start from then on, not the ones you already have. To make an existing chat follow the current global instructions, empty its field (or run <code>/instructions clear</code>).</p>
-    <p>The <a href="context-compaction.html#usage-bar">context bar</a> counts whichever set wins, so in a Space with instructions it measures the Space&rsquo;s.</p>
+    <p>An <a href="agents.html">agent&rsquo;s</a> instructions aren&rsquo;t part of this order. They don&rsquo;t replace anything: when a chat runs as an agent, its instructions are added in front of whichever set wins here - see <a href="#other-layers">below</a>.</p>
+    <p>The <a href="context-compaction.html#usage-bar">context bar</a> counts whichever set wins, so in a Space with instructions it measures the Space&rsquo;s. Its <strong>System prompt</strong> row leaves out an agent&rsquo;s instructions and the tone.</p>
     <div class="callout note">
       <div class="callout-body">
         <div class="callout-title">Space instructions win</div>
@@ -293,9 +299,10 @@
     <h2 id="other-layers">What else goes into the system prompt</h2>
     <p>The winning instructions are the core of the system prompt, but not all of it. Around them, Loach adds:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Persona and tone</strong> - the persona goes first (after the folder note and project instructions, when the chat has a <a href="work-in-folders.html">working folder</a>) and the tone last. See <a href="personas.html">Personas and tones</a>.</li>
+      <li><strong class="feat-name">Agent and tone</strong> - when the chat runs as an <a href="agents.html">agent</a>, the agent&rsquo;s instructions go in front of yours. The tone goes last: the chat&rsquo;s own, else its agent&rsquo;s, else your default. See <a href="agents.html#what-applies">what an agent sets</a> and <a href="agents.html#tones">Tones</a>.</li>
+      <li><strong class="feat-name">Folder note and skills</strong> - ahead of the agent&rsquo;s instructions come a note about the chat&rsquo;s <a href="work-in-folders.html">working folder</a> with its project instructions, then the instructions of any <a href="skills.html">skills</a> loaded in the chat.</li>
       <li><strong class="feat-name">Date preamble</strong> - a one-line date, weekday and timezone note, when <a href="temporal-awareness.html">temporal awareness</a> is on.</li>
-      <li><strong class="feat-name">Sources and memory</strong> - after the instructions come the full-text <a href="library.html#using-sources">sources</a> (the Space&rsquo;s <a href="spaces.html#sources">uploads</a> and the Library sources linked to the chat or its Space), then your <a href="memory.html">global and Space memory</a>. Sources sent as <a href="library.html#source-modes">excerpts</a> ride along with your message instead.</li>
+      <li><strong class="feat-name">Sources and memory</strong> - after the instructions come the full-text <a href="library.html#using-sources">sources</a> (the Space&rsquo;s <a href="spaces.html#sources">uploads</a> and the Library sources linked to the chat, its agent or its Space), then your <a href="memory.html">global and Space memory</a> - unless the chat&rsquo;s agent has <a href="memory.html#agents">memory switched off</a>. Sources sent as <a href="library.html#source-modes">excerpts</a> ride along with your message instead.</li>
       <li><strong class="feat-name">Compaction summary</strong> and <strong>project instructions</strong> - described below.</li>
     </ul>
     <p><a href="private-chat.html">Private Chat</a> skips most of this: it ignores your custom instructions, memory, Spaces, the Library, template variables and the date preamble, and sends only the persona and instructions set in its own panel, plus its tone (or your default tone).</p>
@@ -304,10 +311,10 @@
     <p>When you <a href="context-compaction.html">compact a chat</a>, Loach stores the summary at the top of the chat&rsquo;s own instructions field, between <code>[Loach: earlier conversation summary]</code> and <code>[End of Loach summary]</code> markers. It doesn&rsquo;t count as your instructions: it goes in front of whichever instructions win, so a compacted chat with no instructions of its own still follows your global ones, and a compacted chat in a Space keeps both the summary and the Space&rsquo;s instructions. <code>/instructions</code> shows and replaces only your own text and keeps the summary. If you edit the field in the Parameters panel, leave the marked block in place - deleting it deletes the summary.</p>
 
     <h3 id="loachfile">Project instructions (<code>LOACHFILE.md</code>)</h3>
-    <p>When a chat works in a folder (with <strong>Settings &rarr; Tools &rarr; Workspace files</strong> on), a <code>LOACHFILE.md</code> at the folder&rsquo;s root is added to every message: how to run the tests, what not to touch, house style. It&rsquo;s read fresh each time, so an edit applies to your next message, and only its first 32 KB is used. It&rsquo;s added at the very start of the system prompt - ahead of the persona and your instructions - rather than replacing them, in Spaces too, and the model is told it comes from the project, not from you: when it conflicts with your instructions, yours win, and it can&rsquo;t give the model extra permissions.</p>
+    <p>When a chat works in a folder (with <strong>Settings &rarr; Tools &rarr; Workspace files</strong> on), a <code>LOACHFILE.md</code> at the folder&rsquo;s root is added to every message: how to run the tests, what not to touch, house style. A folder without one uses the <code>CLAUDE.md</code> or <code>AGENTS.md</code> it may already keep for another coding agent, unless you switch <strong>Use CLAUDE.md or AGENTS.md</strong> off under <strong>Workspace files</strong> - see <a href="work-in-folders.html#other-agents-files">Work in folders</a>. It&rsquo;s read fresh each time, so an edit applies to your next message, and only its first 32 KB is used. It&rsquo;s added at the very start of the system prompt - ahead of the agent&rsquo;s instructions and yours - rather than replacing them, in Spaces too, and the model is told it comes from the project, not from you: when it conflicts with your instructions, yours win, and it can&rsquo;t give the model extra permissions. A chat whose agent isn&rsquo;t allowed any of the file tools gets neither the folder nor its project instructions.</p>
 
     <h2 id="template-variables">Template variables</h2>
-    <p>Global instructions, Space instructions and per-chat instructions can use these placeholders; Loach substitutes them each time it sends a message. <a href="snippets.html#variables">Snippet</a> bodies can use them too - there they&rsquo;re filled in when the snippet runs. Placeholders typed into an ordinary message, or inside a source, are sent as written. The <strong>Variables</strong> panel on the <a href="snippets.html#variables">Snippets</a> page lists these under <strong>Built in - filled in automatically</strong>, each with the value it would have right now.</p>
+    <p>Global instructions, Space instructions, per-chat instructions and an agent&rsquo;s instructions can use these placeholders; Loach substitutes them each time it sends a message. <a href="snippets.html#variables">Snippet</a> bodies can use them too - there they&rsquo;re filled in when the snippet runs. Placeholders typed into an ordinary message, or inside a source, are sent as written. The <strong>Variables</strong> panel on the <a href="snippets.html#variables">Snippets</a> page lists these under <strong>Built in - filled in automatically</strong>, each with the value it would have right now.</p>
     <ul class="feature-list">
       <li><strong class="feat-name">{{USER_NAME}}</strong> - <strong>Your name</strong> from <strong>Settings &rarr; General</strong>. Replaced with nothing if you haven&rsquo;t set one.</li>
       <li><strong class="feat-name">{{CURRENT_DATE}}</strong> - <code>YYYY-MM-DD</code>.</li>
@@ -327,9 +334,9 @@
       <li>&ldquo;My name is {{USER_NAME}}. Today is {{CURRENT_WEEKDAY}} {{CURRENT_DATE}}. Use that when reasoning about deadlines.&rdquo;</li>
     </ul>
     <div class="page-nav">
-      <a href="personas.html">
+      <a href="sub-agents.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Personas and tones</span>
+        <span class="title">&larr; Sub-agents</span>
       </a>
       <a href="generation-stats.html" class="next">
         <span class="label">Next</span>

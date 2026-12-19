@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Chat folders &amp; labels - Loach Docs</title>
-  <meta name="description" content="Drag one chat onto another to file both into a named folder, and tag any chat with a colour label that follows it through the sidebar, Space view and chat menus." />
+  <meta name="description" content="File chats into named folders by dragging one onto another or with Move to folder in the chat menu, and tag any chat with a colour label that follows it through the sidebar and Space view." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/folders-labels.html" />
   <meta property="og:title" content="Chat folders &amp; labels - Loach Docs" />
-  <meta property="og:description" content="Drag one chat onto another to file both into a named folder, and tag any chat with a colour label that follows it through the sidebar, Space view and chat menus." />
+  <meta property="og:description" content="File chats into named folders by dragging one onto another or with Move to folder in the chat menu, and tag any chat with a colour label that follows it through the sidebar and Space view." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chat folders &amp; labels - Loach Docs" />
-  <meta name="twitter:description" content="Drag one chat onto another to file both into a named folder, and tag any chat with a colour label that follows it through the sidebar, Space view and chat menus." />
+  <meta name="twitter:description" content="File chats into named folders by dragging one onto another or with Move to folder in the chat menu, and tag any chat with a colour label that follows it through the sidebar and Space view." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Chat folders & labels",
-      "description": "Drag one chat onto another to file both into a named folder, and tag any chat with a colour label that follows it through the sidebar, Space view and chat menus.",
+      "description": "File chats into named folders by dragging one onto another or with Move to folder in the chat menu, and tag any chat with a colour label that follows it through the sidebar and Space view.",
       "url": "https://docs.loach.dev/pages/features/folders-labels.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -268,23 +273,24 @@
     <p class="lead">Two lightweight ways to keep a busy sidebar readable without the ceremony of a <a href="spaces.html">Space</a>: <strong>folders</strong> group related chats under a name, and <strong>colour labels</strong> tag a chat with a dot that follows it everywhere it is listed.</p>
 
     <h2 id="sidebar-groups">How the sidebar is organised</h2>
-    <p>Chats are grouped by recency - <em>Pinned</em>, <em>Today</em>, <em>Yesterday</em>, <em>This week</em>, <em>Older</em> - with a <em>Folders</em> section between Pinned and the date groups whenever a folder exists. Each row can carry a few markers:</p>
+    <p>Chats are grouped by recency - <em>Pinned</em>, <em>Today</em>, <em>Yesterday</em>, <em>This week</em>, <em>Older chats</em> - with a <em>Folders</em> section between Pinned and the date groups whenever a folder exists. As you scroll, the heading of the group at the top of the list stays in view, so you can always tell which group the rows under it belong to. Each row can carry a few markers:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Icons</strong> - a pin on pinned chats, a fork on <a href="import-export.html#fork">forked</a> chats, and the Spaces icon on chats that belong to a Space (shown only when neither of the other two takes the slot).</li>
       <li><strong class="feat-name">Activity</strong> - a spinner while the chat is generating or waiting in the <a href="concurrency.html">queue</a>, and an accent dot when a reply finished (or failed) while you were in another chat.</li>
     </ul>
-    <p>The per-row <code>&hellip;</code> menu (or a right-click) offers <strong>Pin this chat</strong> / <strong>Unpin</strong>, <strong>Label</strong>, <strong>Move to Space</strong> (see <a href="spaces.html#moving-chats">Spaces</a>), <strong>Rename</strong>, <strong>Remove from folder</strong> (for filed chats), <strong>Move to archive</strong> and <strong>Delete</strong>, which asks first. The chat header&rsquo;s menu has the same chat actions except <strong>Remove from folder</strong>, plus <strong>Search in chat</strong>, <strong>Fork this chat</strong> and <strong>Export context</strong> / <strong>Import context</strong>. A quiet <strong>Archived</strong> row at the bottom of the sidebar leads to the <a href="chat-archive.html">archive</a>.</p>
+    <p>The per-row <code>&hellip;</code> menu (or a right-click) offers <strong>Pin this chat</strong> / <strong>Unpin</strong>, <strong>Label</strong>, <strong>Move to Space</strong> (see <a href="spaces.html#moving-chats">Spaces</a>), <strong>Rename</strong>, <strong>Move to folder</strong> (see <a href="#folders">Folders</a>), <strong>Move to archive</strong> and <strong>Delete</strong>, which asks first. The chat header&rsquo;s menu has the same chat actions except <strong>Move to folder</strong>, plus <strong>Search in chat</strong>, <strong>Fork this chat</strong> and <strong>Export context</strong> / <strong>Import context</strong>. A quiet <strong>Archived</strong> row at the bottom of the sidebar leads to the <a href="chat-archive.html">archive</a>.</p>
 
     <h2 id="folders">Folders</h2>
-    <p>Drag one chat row onto another. Loach asks for a folder name and files both chats into it; if the chat you drop onto is already in a folder, the dragged chat simply joins that folder. Folders are flat - they never nest. A new folder opens expanded, each folder shows how many chats it holds, and Loach remembers which folders you left open between launches.</p>
+    <p>Drag one chat row onto another. Loach asks for a folder name and files both chats into it; if the chat you drop onto is already in a folder, the dragged chat simply joins that folder. Or skip the dragging: <strong>Move to folder</strong> in a chat&rsquo;s row menu lists every folder, with a check mark on the one the chat is in, followed by <strong>New folder&hellip;</strong> and, for a filed chat, <strong>Remove from folder</strong>. Folders are flat - they never nest. A new folder opens expanded, each folder shows how many chats it holds, and Loach remembers which folders you left open between launches.</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">File a chat</strong> - drop it onto a folder.</li>
-      <li><strong class="feat-name">Take a chat out</strong> - drop it onto a date caption (<em>Today</em>, <em>Yesterday</em>, &hellip;), or pick <strong>Remove from folder</strong> in the row menu.</li>
+      <li><strong class="feat-name">File a chat</strong> - drop it onto a folder, or pick the folder under <strong>Move to folder</strong>.</li>
+      <li><strong class="feat-name">Start a folder with one chat</strong> - <strong>Move to folder &rarr; New folder&hellip;</strong> asks for a name and moves the chat into the new folder.</li>
+      <li><strong class="feat-name">Take a chat out</strong> - drop it onto a date caption (<em>Today</em>, <em>Yesterday</em>, &hellip;), or pick <strong>Move to folder &rarr; Remove from folder</strong>.</li>
       <li><strong class="feat-name">Pinned chats</strong> - a filed chat leaves the date groups, but a pinned one still appears under <em>Pinned</em> as well. Dropping a chat on the <em>Pinned</em> caption does nothing; pin it from its menu.</li>
       <li><strong class="feat-name">Rename / Delete folder</strong> - from the folder&rsquo;s own menu (or right-click it). Deleting a folder never deletes chats; they move back to the main list.</li>
       <li><strong class="feat-name"><code>/folder &lt;name&gt;</code></strong> - files the open chat into the folder with that name (matched exactly, ignoring case), or creates a folder by that name if there isn&rsquo;t one. <code>/folder none</code> takes the chat out of its folder. See <a href="slash-commands.html">Slash commands</a>.</li>
     </ul>
-    <p>Filing a chat doesn&rsquo;t change its place in the order - chats inside a folder are still sorted by when they were last active. A <a href="import-export.html#fork">fork</a> starts in the same folder as its source.</p>
+    <p><strong>Move to folder</strong> is in the sidebar&rsquo;s row menu only - not in the chat header&rsquo;s menu or on a Space&rsquo;s <strong>Chats</strong> tab. Filing a chat doesn&rsquo;t change its place in the order - chats inside a folder are still sorted by when they were last active. A <a href="import-export.html#fork">fork</a> starts in the same folder as its source.</p>
 
     <h2 id="labels">Colour labels</h2>
     <p>Tag any chat <strong>Red</strong>, <strong>Amber</strong>, <strong>Green</strong>, <strong>Blue</strong>, <strong>Purple</strong> or <strong>Pink</strong> from the <strong>Label</strong> submenu of any chat menu - the sidebar row, the chat header or the Space view. The colour renders as a dot at the start of the row in the sidebar and in the Space view. <strong>No label</strong> clears it. You can also type <code>/label &lt;colour&gt;</code> - <code>red</code>, <code>amber</code>, <code>green</code>, <code>blue</code>, <code>purple</code> or <code>pink</code> - or <code>/label clear</code> in the open chat. Labelling a chat doesn&rsquo;t move it in the list, and a fork starts unlabelled.</p>

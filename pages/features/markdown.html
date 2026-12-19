@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -273,29 +278,46 @@
       <li><strong class="feat-name">Tables</strong> - GitHub-style pipe tables with alignment.</li>
       <li><strong class="feat-name">Task lists</strong> - items written as <code>- [ ]</code> and <code>- [x]</code> render as read-only checkboxes.</li>
       <li><strong class="feat-name">Strikethrough and autolinks</strong> - <code>~~text~~</code> is struck through, and bare URLs become links.</li>
-      <li><strong class="feat-name">Footnotes</strong> - reference markers in the text, with the definitions collected at the end of the reply.</li>
+      <li><strong class="feat-name">Footnotes</strong> - reference markers in the text, with the definitions collected at the end of the reply. Click a marker to jump to its note, and the note&rsquo;s arrow to jump back.</li>
       <li><strong class="feat-name">Math</strong> - LaTeX formulas typeset with KaTeX: <code>$$&hellip;$$</code>, <code>\(&hellip;\)</code>, <code>\[&hellip;\]</code>, currency-safe <code>$&hellip;$</code> and <code>```math</code> fences. See <a href="math.html">LaTeX math</a>.</li>
       <li><strong class="feat-name">Fenced code</strong> - language-aware syntax highlighting and line numbers, plus a toolbar for <a href="code-canvas.html">open in canvas</a> (and <a href="code-canvas.html#html-preview">preview</a>, on HTML), export and copy. A block that is still being written shows as plain text and picks up its highlighting once it&rsquo;s complete. A block over 50,000 characters stays plain text, so it can&rsquo;t hold up the window.</li>
-      <li><strong class="feat-name">Links</strong> - open in your default browser or mail app. Only <code>http</code>, <code>https</code> and <code>mailto</code> links do anything; other schemes are ignored.</li>
+      <li><strong class="feat-name">Links</strong> - open in your default browser or mail app; hover one to see where it goes. Only <code>http</code>, <code>https</code> and <code>mailto</code> links work, and a link of any other kind shows as plain text. When a link&rsquo;s text is a web address but the link leads to a different site, it doesn&rsquo;t open straight away: a <strong>This link goes somewhere else</strong> notice names the real site and offers a button to open it.</li>
     </ul>
     <p>Two things are deliberately not rendered: HTML tags in a reply show as plain text, and images the model links from the web (<code>![&hellip;](https://&hellip;)</code>) don&rsquo;t load, because the app window never fetches remote content.</p>
 
     <h2 id="copy-and-select">Copying and selecting</h2>
     <p>Right-click any message bubble for a quick menu: <strong>Copy</strong> - the text you have selected inside that bubble, or the whole message when nothing is selected - and <strong>Select all</strong>, which highlights just the body text and leaves the metrics line and toggles out of the selection.</p>
-    <p>Each bubble also has a <code>&hellip;</code> menu below it for the deliberate, full-message actions: <strong>Copy message</strong> and <a href="share-message.html"><strong>Share</strong></a> on every bubble; <strong>Save as Snippet</strong> on your own prompts, plus <strong>Save attachment to Library</strong> (or <strong>attachments</strong>) on one with attached files or images; and on assistant replies <a href="library.html#save-to-library"><strong>Save to Library</strong></a>, <a href="pinned-responses.html"><strong>Pin this response</strong></a>, <strong>Regenerate</strong> (on the last reply only) and <a href="import-export.html#fork"><strong>Fork from here</strong></a> (unavailable while that reply is still streaming). On a reply, <strong>Copy message</strong> copies the raw Markdown, so fences and tables survive a paste into an editor. The <code>/copy</code> <a href="slash-commands.html">slash command</a> does the same for the last reply, or the Nth-latest with <code>/copy N</code>.</p>
+    <p>Each bubble also has a <code>&hellip;</code> menu below it for the deliberate, full-message actions:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Your prompts</strong> - <strong>Copy message</strong>, <a href="share-message.html"><strong>Share</strong></a> and <strong>Save as Snippet</strong>, plus <strong>Save attachment to Library</strong> (or <strong>attachments</strong>) on a prompt with attached text files, PDFs, Word documents or images. A prompt that is only such attachments, with no text, has just that last item.</li>
+      <li><strong class="feat-name">Assistant replies</strong> - <strong>Copy message</strong>, <a href="read-aloud.html"><strong>Read aloud</strong></a>, <a href="share-message.html"><strong>Share</strong></a>, <a href="library.html#save-to-library"><strong>Save to Library</strong></a>, <a href="pinned-responses.html"><strong>Pin this response</strong></a>, <strong>Regenerate</strong> (on the last reply only) and <a href="import-export.html#fork"><strong>Fork from here</strong></a>. While that reply is still streaming, <strong>Read aloud</strong>, <strong>Share</strong>, <strong>Save to Library</strong> and <strong>Fork from here</strong> are greyed out. A finished reply with no text - one you stopped early, or one that only called tools - keeps the menu without the items that need text.</li>
+    </ul>
+    <p>On a reply, <strong>Copy message</strong> copies the raw Markdown, so fences and tables survive a paste into an editor. The <code>/copy</code> <a href="slash-commands.html">slash command</a> does the same for the last reply, or the Nth-latest with <code>/copy N</code>.</p>
 
     <h2 id="long-prompts">Your own messages</h2>
     <p>Your own messages are not rendered as Markdown: they show exactly as you typed them, line breaks included. Bubbles that paste in dozens of lines clamp to the first ten lines with a <strong>Show more</strong> toggle (and <strong>Show less</strong> to fold them again), so the assistant&rsquo;s reply does not get pushed off-screen by your own input.</p>
 
     <h2 id="regenerate">Regenerate the last reply</h2>
-    <p>The last assistant message in a chat carries a <strong>Regenerate</strong> action, and the <code>/regenerate</code> slash command does the same. Triggering it drops the existing reply, re-sends the preceding user turn - images included - and streams a fresh answer in its place. Useful when the model wanders off, hallucinates, or you just want a second take without retyping the prompt.</p>
-    <p>Only the most recent assistant message can be regenerated, and only while the chat isn&rsquo;t busy. Earlier turns stay intact so the rest of the conversation history is preserved. A reply that came in through an <a href="import-export.html#import">imported conversation</a> can&rsquo;t be regenerated.</p>
+    <p>The last assistant message in a chat carries a <strong>Regenerate</strong> action, and the <code>/regenerate</code> slash command does the same. Triggering it re-sends the preceding user turn - images included - and streams a fresh answer in place of the old one. The old reply stays until the new one starts, so a regenerate you cancel while it waits in the <a href="concurrency.html">queue</a> keeps the original. Useful when the model wanders off, hallucinates, or you just want a second take without retyping the prompt.</p>
+    <p>Only the most recent assistant message can be regenerated, and only while the chat isn&rsquo;t busy. Earlier turns stay intact so the rest of the conversation history is preserved. A reply that came in through an <a href="import-export.html#import">imported conversation</a> can&rsquo;t be regenerated. Regenerating a reply you started with <code>/delegate</code> hands the task to the same <a href="sub-agents.html#delegate-command">sub-agent</a> again.</p>
 
     <h2 id="thinking-traces">Thinking traces</h2>
     <p>For reasoning-capable models, the chain-of-thought stream is rendered into a separate block above the answer, collapsed under a <strong>Thinking</strong> header (<strong>Thinking&hellip;</strong> while it streams). Expand it to audit how the model got there, and fold it away again when you only care about the final answer. Below it, a reply that drew on <a href="library.html">Library</a> sources carries a chip saying what it read (see <a href="library.html#sources-chip">the sources chip</a>).</p>
 
     <h2 id="tool-calls">Tool-call blocks</h2>
-    <p>When the model calls tools - whether a <a href="built-in-tools.html">built-in tool</a> or one served by an <a href="mcp.html">MCP server</a> - the calls collapse into a single header above the answer, styled like the thinking block: <strong>&ldquo;Called <em>tool</em> tool&rdquo;</strong> for one call, <strong>&ldquo;Called N tools&rdquo;</strong> for more, <strong>&ldquo;Calling <em>tool</em> tool&hellip;&rdquo;</strong> or <strong>&ldquo;Calling tools&hellip;&rdquo;</strong> while they run, and <strong>&ldquo;Waiting for your approval&hellip;&rdquo;</strong> while a call needs your answer. Expand it to read each call&rsquo;s name, arguments and result - or its error, or a <strong>Denied</strong>, <strong>No answer</strong> or <strong>Interrupted</strong> tag for a call that didn&rsquo;t complete. A call that needs your approval shows an approval card above the block, and the reply waits until you answer (see <a href="mcp.html#approvals">Approving tool calls</a>).</p>
+    <p>When the model calls tools - a <a href="built-in-tools.html">built-in tool</a>, a file tool in the chat&rsquo;s <a href="work-in-folders.html">working folder</a>, a <a href="run-scripts.html">script</a>, a <a href="skills.html">skill</a> or one served by an <a href="mcp.html">MCP server</a> - the calls collapse into a single header above the answer, styled like the thinking block: <strong>&ldquo;Called <em>tool</em> tool&rdquo;</strong> for one call, <strong>&ldquo;Called N tools&rdquo;</strong> for more, <strong>&ldquo;Calling <em>tool</em> tool&hellip;&rdquo;</strong> or <strong>&ldquo;Calling tools&hellip;&rdquo;</strong> while they run, <strong>&ldquo;Working with <em>agent</em>&hellip;&rdquo;</strong> while a <a href="sub-agents.html">sub-agent</a> has a task, and <strong>&ldquo;Waiting for your approval&hellip;&rdquo;</strong> while a call needs your answer. Expand it to read each call&rsquo;s name, arguments and result - or its error, or a <strong>Denied</strong>, <strong>No answer</strong> or <strong>Interrupted</strong> tag for a call that didn&rsquo;t complete. A task handed to a sub-agent lists that agent&rsquo;s own tool calls inside its entry. A call that needs your approval shows an approval card above the block, and the reply waits until you answer (see <a href="tool-use.html#approvals">approvals</a>).</p>
+    <p>Something Loach has to tell you about a reply, such as an MCP server it couldn&rsquo;t reach, shows as an amber &#9888; line above the answer. It isn&rsquo;t part of the reply&rsquo;s text, so it is never copied, exported or sent back to the model. <a href="tool-use.html">Tool use</a> covers how tool rounds, the plan checklist and carried-over results work.</p>
+
+    <h2 id="reply-notes">Notes at the end of a reply</h2>
+    <p>When a reply ends for a reason other than the model finishing, Loach says so in an italic &#9888; line under whatever text arrived. These lines are for you: they stay in the transcript but are left out of what goes back to the model with your next message.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">An error</strong> - the provider failed or dropped the connection. See <a href="concurrency.html#cancel-and-error">Cancelling and errors</a>.</li>
+      <li><strong class="feat-name">Cut off at the Max Tokens limit</strong> - the reply reached the chat&rsquo;s <a href="parameters.html#ref-length">Max Tokens</a>.</li>
+      <li><strong class="feat-name">Cut off: the context window is full</strong> - the prompt and the reply together filled the window. See <a href="context-compaction.html#cut-off">when the window fills up</a>.</li>
+      <li><strong class="feat-name">Paused at this chat&rsquo;s limit of tool rounds</strong> - a <strong>Continue</strong> button under the reply lets the model carry on. See <a href="tool-use.html#rounds">tool rounds</a>.</li>
+      <li><strong class="feat-name">Reply interrupted</strong> - Loach closed before the reply finished. A reply is saved as it streams, so what had arrived, and the tools it had run, are still there when you open the chat again.</li>
+    </ul>
+    <p>A reply you stop yourself gets no note. If you stop it before anything has arrived, the bubble reads <em>Stopped before replying.</em></p>
     <div class="page-nav">
       <a href="generation-stats.html">
         <span class="label">Previous</span>

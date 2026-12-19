@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Personas and tones - Loach Docs</title>
-  <meta name="description" content="Two style layers that compose with the chat's system prompt: a persona (the role the model plays) and a tone (how it speaks). Pick from curated presets or layer them with custom instructions." />
+  <title>Sub-agents - Loach Docs</title>
+  <meta name="description" content="Let the model hand a self-contained task to one of your agents in Loach. The sub-agent works in a fresh conversation and only its answer comes back, saving room in the context window." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
-  <link rel="canonical" href="https://docs.loach.dev/pages/features/personas.html" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/features/sub-agents.html" />
   <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
   <meta property="og:site_name" content="Loach Docs" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://docs.loach.dev/pages/features/personas.html" />
-  <meta property="og:title" content="Personas and tones - Loach Docs" />
-  <meta property="og:description" content="Two style layers that compose with the chat's system prompt: a persona (the role the model plays) and a tone (how it speaks). Pick from curated presets or layer them with custom instructions." />
+  <meta property="og:url" content="https://docs.loach.dev/pages/features/sub-agents.html" />
+  <meta property="og:title" content="Sub-agents - Loach Docs" />
+  <meta property="og:description" content="Let the model hand a self-contained task to one of your agents in Loach. The sub-agent works in a fresh conversation and only its answer comes back, saving room in the context window." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Personas and tones - Loach Docs" />
-  <meta name="twitter:description" content="Two style layers that compose with the chat's system prompt: a persona (the role the model plays) and a tone (how it speaks). Pick from curated presets or layer them with custom instructions." />
+  <meta name="twitter:title" content="Sub-agents - Loach Docs" />
+  <meta name="twitter:description" content="Let the model hand a self-contained task to one of your agents in Loach. The sub-agent works in a fresh conversation and only its answer comes back, saving room in the context window." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -43,22 +43,22 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Personas and tones",
-          "item": "https://docs.loach.dev/pages/features/personas.html"
+          "name": "Sub-agents",
+          "item": "https://docs.loach.dev/pages/features/sub-agents.html"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Personas and tones",
-      "description": "Two style layers that compose with the chat's system prompt: a persona (the role the model plays) and a tone (how it speaks). Pick from curated presets or layer them with custom instructions.",
-      "url": "https://docs.loach.dev/pages/features/personas.html",
+      "headline": "Sub-agents",
+      "description": "Let the model hand a self-contained task to one of your agents in Loach. The sub-agent works in a fresh conversation and only its answer comes back, saving room in the context window.",
+      "url": "https://docs.loach.dev/pages/features/sub-agents.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://docs.loach.dev/#website"
       },
-      "mainEntityOfPage": "https://docs.loach.dev/pages/features/personas.html",
+      "mainEntityOfPage": "https://docs.loach.dev/pages/features/sub-agents.html",
       "publisher": {
         "@type": "Organization",
         "name": "ZTCS",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -264,49 +269,114 @@
   </aside>
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
-    <h1>Personas and tones</h1>
-    <p class="lead">Personas and tones are two thin style layers that compose with the chat&rsquo;s system prompt at send time. A <em>persona</em> sets the role the model plays; a <em>tone</em> tweaks how it speaks. They&rsquo;re curated presets that play nicely with your own custom instructions rather than replacing them.</p>
+    <h1>Sub-agents</h1>
+    <p class="lead">A sub-agent is one of your <a href="agents.html">agents</a> that a chat&rsquo;s model can hand a self-contained task to. It works on the task in a fresh conversation of its own, with its own instructions and tools, and only its final answer comes back - so the files and search results it went through never fill the chat&rsquo;s context window.</p>
 
-    <h2 id="personas">Personas (role)</h2>
-    <p>Pick one from the <strong>Persona</strong> row of the chat&rsquo;s <a href="parameters.html">Parameters panel</a> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), or type <code>/persona &lt;name&gt;</code> - for example <code>/persona translator</code>, or <code>/persona none</code> to clear it. A bare <code>/persona</code> tells you which one is on, and the command palette completes the persona ids (<code>code-reviewer</code>, <code>eli5</code> and so on). The selected persona adds a short system prompt that frames the assistant&rsquo;s job.</p>
+    <h2 id="why">What they are for</h2>
+    <p>Exploring a folder, searching, or reading a lot to answer one question fills a context window with material the model needs only long enough to reach the answer. A small local model runs out of room fast. Hand that reading to a sub-agent and the chat&rsquo;s model gets back a few paragraphs - the findings, file paths or figures it asked for - instead of everything that was read on the way.</p>
+    <p>A good sub-agent is narrow: a read-only explorer for project folders, a researcher with a search tool from an <a href="mcp.html">MCP</a> server, a careful reader with one <a href="skills.html">skill</a> preloaded.</p>
+
+    <h2 id="enable">Turning sub-agents on</h2>
+    <p>Two switches have to be on, and one of them already is:</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">None</strong> - no persona. Uses only your custom instructions.</li>
-      <li><strong class="feat-name">Code Reviewer</strong> - bug hunts, security checks, blunt PR feedback.</li>
-      <li><strong class="feat-name">Writing Editor</strong> - tightens prose and emails without flattening voice.</li>
-      <li><strong class="feat-name">Brainstorm Partner</strong> - diverges first, converges later, pushes back on weak ideas.</li>
-      <li><strong class="feat-name">Explain Like I&rsquo;m 5</strong> - plain language, concrete analogies, one idea per paragraph.</li>
-      <li><strong class="feat-name">Translator</strong> - accurate translation that preserves tone and idiom.</li>
+      <li><strong class="feat-name">Settings &rarr; Tools &rarr; Sub-agents</strong> - the app-wide switch, <strong>on by default</strong>. It is the last row of the Tools tab: &ldquo;Lets the model hand a task to one of your agents with Sub-agent on. Only its answer comes back, saving context.&rdquo;</li>
+      <li><strong class="feat-name">Sub-agent, per agent</strong> - off by default. Open one of your agents in <strong>Agents &amp; Skills &rarr; Agents</strong> and switch on <strong>Sub-agent</strong> on the editor&rsquo;s <a href="agents.html#editor-general">General</a> page. Its card then shows a <strong>Sub-agent</strong> chip. Built-in agents can&rsquo;t be sub-agents.</li>
     </ul>
-    <p>The active persona shows as an accent-tinted chip above the composer, sharing the row with the tone chip, any <a href="library.html#using-sources">Library source</a> chips and any attachment chips. Hover it for a description; click its &times; to clear it. A persona belongs to one chat - switching chats doesn&rsquo;t carry it over. It isn&rsquo;t saved with the chat, either: the persona text is added at send time, so after you restart Loach you pick it again.</p>
+    <p>Give every sub-agent a <strong>Description</strong>. That one line is what the chat&rsquo;s model is told the agent is for, and it picks by it. Without one, the model is shown the first line of the agent&rsquo;s instructions.</p>
 
-    <h2 id="tones">Tones (style)</h2>
-    <p>A tone is appended <em>after</em> the persona and your instructions, biasing the delivery without changing the role.</p>
+    <h3 id="allow-lists">Who may hand tasks to whom</h3>
     <ul class="feature-list">
-      <li><strong class="feat-name">Default</strong> - the model&rsquo;s natural voice, no override.</li>
-      <li><strong class="feat-name">Direct</strong> - leads with the point; drops hedges and preamble.</li>
-      <li><strong class="feat-name">Detailed</strong> - thorough coverage with caveats and reasoning.</li>
-      <li><strong class="feat-name">Casual</strong> - plain English, conversational.</li>
-      <li><strong class="feat-name">Formal</strong> - a professional register suitable for business writing.</li>
-      <li><strong class="feat-name">Encouraging</strong> - supportive framing for learners and first drafts.</li>
-      <li><strong class="feat-name">Playful</strong> - light wit and personality, humour in service of clarity.</li>
-      <li><strong class="feat-name">Skeptical</strong> - stress-tests claims, surfaces counterarguments and edge cases.</li>
-      <li><strong class="feat-name">Socratic</strong> - guides with questions instead of handing over answers; switches to direct answers when explicitly asked.</li>
+      <li><strong class="feat-name">A chat with no agent, or a built-in one</strong> - may hand tasks to every agent that has <strong>Sub-agent</strong> on.</li>
+      <li><strong class="feat-name">A chat running as one of your agents</strong> - the same, if that agent&rsquo;s tools are set to <strong>All tools</strong>. If they are set to <strong>Only selected</strong>, only the agents ticked under <strong>Sub-agents</strong> on its <a href="agents.html#editor-tools">Tools</a> page.</li>
+      <li><strong class="feat-name">Never itself</strong> - a chat&rsquo;s own agent is left out, and a sub-agent can&rsquo;t hand work on to another one.</li>
     </ul>
-    <p>Set a tone per chat from the <strong>Tone</strong> row of the Parameters panel or with <code>/tone &lt;name&gt;</code> - for example <code>/tone direct</code>, or <code>/tone default</code> to switch this chat to <strong>Default</strong>. A bare <code>/tone</code> tells you which tone is in effect and whether it comes from your default, and the palette completes the tone names. Or pick a <strong>Default tone</strong> in <strong>Settings &rarr; General</strong> to apply to every chat that hasn&rsquo;t chosen its own. The General tab has an expandable <em>&ldquo;What each tone does&rdquo;</em> drawer that shows the one-line summary for every tone, so the default-tone picker doubles as a reference.</p>
-    <p>The tone in effect shows as a chip above the composer too - including your default tone, so it never applies invisibly; hover the chip to see whether it comes from your default or was set for this chat. Clearing it with the chip&rsquo;s &times; switches <em>this</em> chat to <strong>Default</strong> rather than unsetting it, so your default tone doesn&rsquo;t come straight back. Like personas, a per-chat tone lasts until you restart Loach; after that the chat follows your default tone again.</p>
 
-    <h2 id="how-they-stack">How they stack</h2>
-    <p>At send time the system prompt is assembled in this order:</p>
-    <ol>
-      <li><strong>Persona</strong> - the role, first.</li>
-      <li><strong>Your instructions</strong> - whichever applies: the Space&rsquo;s instructions, else the chat&rsquo;s own, else your global ones (see <a href="custom-instructions.html#precedence">precedence</a>), with the <a href="temporal-awareness.html">date preamble</a>, any full-text <a href="library.html#source-modes">sources</a> and <a href="memory.html">memory</a> around them.</li>
-      <li><strong>Tone</strong> - the style modifier, last.</li>
-    </ol>
-    <p><a href="private-chat.html">Private Chat</a> has its own persona and tone pickers in its panel and layers them the same way: persona, then its own instructions, then tone.</p>
+    <h3 id="when-offered">When the model is offered it</h3>
+    <p>The model can only delegate in a reply where all of this holds:</p>
+    <ul>
+      <li>the <strong>Sub-agents</strong> switch is on;</li>
+      <li>there is at least one sub-agent the chat may hand tasks to;</li>
+      <li>the chat has at least one other tool for that reply - a <a href="built-in-tools.html">built-in tool</a>, the <a href="work-in-folders.html">file tools</a>, an MCP tool or skills - or its agent ticks a sub-agent in its tool list.</li>
+    </ul>
+    <p>So leaving the switch on costs nothing in a chat that uses no tools. The chat&rsquo;s model also has to support tool calling. If the model never delegates, see <a href="../troubleshooting/agents-skills.html#no-delegation">The model doesn&rsquo;t delegate, or a sub-agent can&rsquo;t do the task</a>.</p>
+
+    <h2 id="how-it-works">How a hand-off works</h2>
+    <p>The model calls a built-in tool named <code>delegate</code> with two things: the sub-agent&rsquo;s name and the task. The sub-agent can&rsquo;t see the chat, so the task has to carry everything it needs - what to find out or do, any paths or names, and what to put in the answer. The call itself never asks for approval.</p>
+    <p>The sub-agent then runs inside the same reply. It starts from nothing but its own system prompt and the task, uses its tools for as many rounds as it gets, and writes a final answer. That answer is the tool&rsquo;s result: the chat&rsquo;s model reads it and carries on with its reply. Two sub-agents with the same name are offered as <em>Name</em> and <em>Name (2)</em>.</p>
+
+    <h3 id="what-it-gets">What the sub-agent gets, and doesn&rsquo;t</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>For a hand-off</th></tr></thead>
+      <tbody>
+        <tr><td>Instructions</td><td>Its own agent&rsquo;s instructions, with <a href="custom-instructions.html#template-variables">template variables</a> filled in and the <a href="temporal-awareness.html">date line</a> when that is on. Loach adds a note that it is working for another assistant, which sees only its final reply, so it should answer completely and not ask questions back.</td></tr>
+        <tr><td>The conversation</td><td>None of it. It sees the task and nothing else from the chat.</td></tr>
+        <tr><td>Your instructions and tone</td><td>Not included: no custom, Space or per-chat instructions, and no tone.</td></tr>
+        <tr><td>Memory and Library sources</td><td>Not included - neither the chat&rsquo;s nor the ones linked to its own agent.</td></tr>
+        <tr><td>Model</td><td>Always the <strong>chat&rsquo;s model and context length</strong>, whatever model its own agent names: switching models in the middle of a reply would make Ollama reload. Its agent&rsquo;s <strong>Temperature</strong>, <strong>Top P</strong>, <strong>Max tokens</strong> and <strong>Thinking</strong> settings do apply.</td></tr>
+        <tr><td>Tools</td><td>The tools the chat has for this reply, narrowed to the sub-agent&rsquo;s own tool list - never more than the chat has. It never gets <code>delegate</code> or the <a href="tool-use.html#plan">plan checklist</a>.</td></tr>
+        <tr><td>Skills</td><td>Narrowed the same way: of the skills the chat may use, the ones its own agent allows. The instructions of the ones it preloads go into its prompt. A skill it loads lasts for the task and isn&rsquo;t added to the chat.</td></tr>
+        <tr><td>Folder</td><td>The <strong>chat&rsquo;s</strong> <a href="work-in-folders.html">working folder</a>, with its project instructions, when the sub-agent gets a file tool. The folder set on its own agent isn&rsquo;t used.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout note">
+      <div class="callout-body">
+        <div class="callout-title">A sub-agent can&rsquo;t do more than the chat</div>
+        <p>A sub-agent meant to read files needs three things: <strong>Workspace files</strong> on in <strong>Settings &rarr; Tools</strong>, a working folder on the chat, and <code>read_file</code> and its siblings allowed in its own tool list. If the chat runs as an agent whose tool list leaves the file tools out, its sub-agents get none either.</p>
+      </div>
+    </div>
+
+    <h3 id="live-cards">Following its work</h3>
+    <ul class="feature-list">
+      <li><strong class="feat-name">While it works</strong> - the reply&rsquo;s tool line reads <strong>Working with <em>agent</em>&hellip;</strong> and, while collapsed, shows the last two lines of what the sub-agent is writing or thinking.</li>
+      <li><strong class="feat-name">The delegate card</strong> - expand the <a href="tool-use.html#in-the-transcript">tool-call block</a> and the hand-off is a card titled <code>delegate</code> &rarr; <em>agent</em>. Open it for its arguments (the agent and the task), a section <strong><em>agent</em>&rsquo;s tool calls</strong> with a nested card for every tool the sub-agent called - each opens to its arguments and result - its text as it arrives, and finally the <strong>Result</strong>: its answer.</li>
+      <li><strong class="feat-name">Afterwards</strong> - the nested tool calls are kept with the reply; the live text is dropped once the answer is in. On later messages the model is sent the <code>delegate</code> call and its answer, like any other <a href="tool-use.html#carry-over">tool result</a>, but never the sub-agent&rsquo;s own tool calls.</li>
+      <li><strong class="feat-name">Stats</strong> - the tokens a sub-agent generates count in the reply&rsquo;s <a href="generation-stats.html">token count and speed</a>.</li>
+    </ul>
+
+    <h3 id="approvals">Approvals</h3>
+    <p>A sub-agent&rsquo;s tool calls ask for <a href="tool-use.html#approvals">approval</a> exactly as the chat&rsquo;s own do, and the card names the agent: <strong>&ldquo;Allow the <em>agent</em> agent to &hellip;?&rdquo;</strong> for a file change or a script, or <strong>&ldquo;Allow <em>server</em> to run <em>tool</em> for the <em>agent</em> agent?&rdquo;</strong> for an MCP tool. The buttons are the usual ones. It runs in the same chat, so an <strong>Allow <em>tool</em> for this chat</strong> you gave earlier covers the sub-agent too. A card left unanswered for 10 minutes counts as a refusal.</p>
+
+    <h2 id="delegate-command">Handing off a task yourself: <code>/delegate</code></h2>
+    <p>You don&rsquo;t have to wait for the model to decide. Type <code>/delegate &lt;agent&gt; &lt;task&gt;</code> and the task is sent as your message, handed to that sub-agent first, and the chat&rsquo;s model then reads the sub-agent&rsquo;s answer and replies with it.</p>
+<pre><code>/delegate Code Reader: find where login is handled and list the files involved</code></pre>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The name comes first</strong> - the text has to start with a sub-agent&rsquo;s name, ignoring case. A colon after the name is fine, and when two names fit, the longer one wins (<em>Code Reader</em> over <em>Code</em>). The palette doesn&rsquo;t complete the name here.</li>
+      <li><strong class="feat-name">No other tools needed</strong> - it works in a chat that has no tools on. Everything else still has to hold: the <strong>Sub-agents</strong> switch on, <strong>Sub-agent</strong> on for that agent, and the agent ticked if the chat&rsquo;s own agent has a tool list.</li>
+      <li><strong class="feat-name">Task text only</strong> - files attached in the message box aren&rsquo;t sent with it.</li>
+      <li><strong class="feat-name">Not while the chat is busy</strong> - it is refused while a reply is running or waiting in that chat, and your text stays in the message box.</li>
+      <li><strong class="feat-name">On a Space&rsquo;s page</strong> - it starts the chat, like any first message there.</li>
+      <li><strong class="feat-name">Regenerate</strong> - regenerating such a reply hands the task to the sub-agent again.</li>
+    </ul>
+    <p>When it can&rsquo;t run, the message says which piece is missing: sub-agents switched off, none of your agents marked as a sub-agent, a name that isn&rsquo;t one of them (it lists the names), or no task after the name. See <a href="slash-commands.html">Slash commands</a> for the rest of the commands.</p>
+
+    <h2 id="limits">Rounds and other limits</h2>
+    <p>A sub-agent&rsquo;s rounds come out of the reply&rsquo;s own <a href="tool-use.html#rounds">tool rounds</a> - 10 by default, or the <strong>Max tool rounds</strong> of the chat&rsquo;s agent. The reply keeps one round back to answer with, and the sub-agent gets at most its own agent&rsquo;s <strong>Max tool rounds</strong> of the rest.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Reply&rsquo;s limit</th><th>When it delegates</th><th>Sub-agent&rsquo;s own limit</th><th>Rounds the sub-agent gets</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>in the reply&rsquo;s first round</td><td>10</td><td>8</td></tr>
+        <tr><td>10</td><td>in the reply&rsquo;s first round</td><td>3</td><td>3</td></tr>
+        <tr><td>10</td><td>with <code>/delegate</code>, before any round</td><td>10</td><td>9</td></tr>
+        <tr><td>30</td><td>in the reply&rsquo;s first round</td><td>20</td><td>20</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Its last round can&rsquo;t use tools</strong> - as in any reply, the final round is for answering. A sub-agent with tools therefore needs at least two rounds left; with fewer, the hand-off doesn&rsquo;t start and the model is told to answer with what it has. When a <code>/delegate</code> hits this because the chat&rsquo;s own limit is that low, the model is told to ask you to raise <strong>Max tool rounds</strong> on the chat&rsquo;s agent.</li>
+      <li><strong class="feat-name">Out of rounds</strong> - a sub-agent that uses up its rounds answers with what it has, and the answer ends with a note that it ran out. Raise <strong>Max tool rounds</strong> on the chat&rsquo;s agent, on the sub-agent, or both - or press <strong>Continue</strong> if the reply itself pauses.</li>
+      <li><strong class="feat-name">One level</strong> - a sub-agent can&rsquo;t delegate.</li>
+      <li><strong class="feat-name">One at a time</strong> - a sub-agent runs to its end before the reply does anything else. A reply can delegate several times, to the same agent or different ones, while it has rounds left. It all happens inside one reply, so the <a href="concurrency.html">one-reply-at-a-time</a> rule and the queue work as usual.</li>
+      <li><strong class="feat-name">Stop</strong> - the reply&rsquo;s Stop button stops the sub-agent too.</li>
+      <li><strong class="feat-name">Answer size</strong> - like any tool result, the answer is cut at 32&nbsp;KB before the model reads it.</li>
+      <li><strong class="feat-name">Errors</strong> - if the sub-agent&rsquo;s request fails, the <code>delegate</code> card shows the error and the chat&rsquo;s model carries on with that as the result; the reply itself doesn&rsquo;t fail. The same goes for a call that names an agent that isn&rsquo;t offered or leaves the task out.</li>
+      <li><strong class="feat-name">No timeout of its own</strong> - a sub-agent may take as long as its rounds take.</li>
+    </ul>
+
+    <h2 id="providers-private-chat">Providers and Private Chat</h2>
+    <p>Sub-agents work the same with Ollama and with an OpenAI-compatible server. <a href="private-chat.html">Private Chat</a> never has them: it has no tools, no agents and no slash commands.</p>
     <div class="page-nav">
-      <a href="parameters.html">
+      <a href="agents.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Per-chat parameters</span>
+        <span class="title">&larr; Agents and tones</span>
       </a>
       <a href="custom-instructions.html" class="next">
         <span class="label">Next</span>

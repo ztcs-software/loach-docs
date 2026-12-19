@@ -140,7 +140,8 @@
               <li><a class="sidebar-sublink" href="features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="features/markdown.html">Markdown rendering</a></li>
@@ -177,6 +178,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="features/temporal-awareness.html">Temporal awareness</a></li>
@@ -188,12 +190,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -243,6 +247,7 @@
           <li><a class="sidebar-sublink" href="troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/app-lock.html">App lock</a></li>
@@ -273,7 +278,7 @@
     </ol>
 
     <h3 id="ollama-library">The Models library</h3>
-    <p>The <strong>Models</strong> tab inside Loach is a full UI on top of the Ollama HTTP API. From there you can:</p>
+    <p>The <strong>Models</strong> page, opened from the sidebar, is a full UI on top of the Ollama HTTP API. From there you can:</p>
     <ul>
       <li>Pull new tags by name.</li>
       <li>Duplicate a model under a new tag.</li>
@@ -287,15 +292,15 @@
     <p><strong>Settings → Features → Keep model loaded</strong> controls how long Ollama keeps a model resident after a reply (<strong>5 min</strong>, <strong>30 min</strong>, <strong>1 hour</strong> or <strong>Always</strong>), so a reply after a pause skips the cold reload.</p>
 
     <h3 id="ollama-remote">Pointing at a remote Ollama</h3>
-    <p>If Ollama is running on another machine on your network, change the <strong>Ollama base URL</strong> in <strong>Settings → Providers</strong>. Make sure the remote server is reachable from your machine and listening on a routable interface (<code>OLLAMA_HOST=0.0.0.0</code> on the server). <strong>Test connection</strong> under the field queries the server and reports how many models it lists, or a readable error, so you can confirm a custom base URL works without opening a chat. A <code>404</code> usually means the URL has a path on it - use the server&rsquo;s address alone, such as <code>http://localhost:11434</code>, not <code>…/v1</code> or <code>…/api</code>. A <code>401</code> or <code>403</code> comes from something in front of Ollama asking for a login: Loach sends Ollama no credentials, so point it at Ollama directly. <strong>Start Ollama</strong> and <strong>Auto-launch Ollama</strong> only work for this computer - a remote server is yours to start.</p>
+    <p>If Ollama is running on another machine on your network, change the <strong>Ollama base URL</strong> in <strong>Settings → Providers</strong>. The field saves when you pause typing, click away or close Settings; see <a href="#openai">below</a> for what it refuses. Make sure the remote server is reachable from your machine and listening on a routable interface (<code>OLLAMA_HOST=0.0.0.0</code> on the server). <strong>Test connection</strong> under the field queries the server and reports how many models it lists, or a readable error, so you can confirm a custom base URL works without opening a chat. A <code>404</code> usually means the URL has a path on it - use the server&rsquo;s address alone, such as <code>http://localhost:11434</code>, not <code>…/v1</code> or <code>…/api</code>. A <code>401</code> or <code>403</code> comes from something in front of Ollama asking for a login: Loach sends Ollama no credentials, so point it at Ollama directly. <strong>Start Ollama</strong> and <strong>Auto-launch Ollama</strong> only work for this computer - a remote server is yours to start.</p>
     <p>For any provider, Loach refuses a base URL on a link-local address (<code>169.254.x.x</code>, <code>fe80::</code>), the range where cloud-metadata services live.</p>
     <p>Requests to both providers go through a proxy when your environment or system settings name one. Web fetch, <a href="features/library.html">Library</a> links and HTTP MCP servers are different: they always connect directly.</p>
 
     <h2 id="openai">OpenAI-compatible endpoints</h2>
     <p>Anything that speaks the OpenAI Chat Completions protocol works - the real OpenAI API, llama.cpp&rsquo;s <code>llama-server</code>, LM Studio, vLLM, LiteLLM, OpenRouter, Groq and other proxies. Configure it in <strong>Settings → Providers</strong>:</p>
     <ol>
-      <li>Set the <strong>API base URL</strong>, or pick one from the presets dropdown at the end of the field. It&rsquo;s saved as you type. Loach appends <code>/chat/completions</code> and <code>/models</code> to it, so include the <code>/v1</code> (or other prefix) the server&rsquo;s docs give.</li>
-      <li>Paste the <strong>OpenAI API key</strong> and click <strong>Save</strong>. It&rsquo;s stored in your OS credential manager (Windows Credential Manager, macOS Keychain or the Linux Secret Service) - never in plain text on disk - and the field stays blank afterwards, showing <code>•••••••• (stored)</code>. <strong>Clear</strong> removes it. Local servers such as llama.cpp, LM Studio and vLLM usually need no key at all.</li>
+      <li>Set the <strong>API base URL</strong>, or pick one from the presets dropdown at the end of the field. It&rsquo;s saved when you pause typing, click away or close Settings, with stray spaces around it removed. A value that isn&rsquo;t a full <code>http://</code> or <code>https://</code> URL isn&rsquo;t saved: a line under the field says &ldquo;Enter a full URL, starting with http:// or https://.&rdquo; or &ldquo;Use an http:// or https:// URL.&rdquo;, and closing Settings puts the saved URL back. The Ollama base URL is checked the same way. Loach appends <code>/chat/completions</code> and <code>/models</code> to it, so include the <code>/v1</code> (or other prefix) the server&rsquo;s docs give.</li>
+      <li>Paste the <strong>OpenAI API key</strong> and click <strong>Save</strong>. It&rsquo;s stored in your OS credential manager (Windows Credential Manager, macOS Keychain or the Linux Secret Service) - never in plain text on disk - and the field stays blank afterwards, showing <code>•••••••• (stored)</code>. <strong>Clear</strong> removes it after a <strong>Remove the stored API key?</strong> confirmation, since Loach can&rsquo;t show a stored key again. Local servers such as llama.cpp, LM Studio and vLLM usually need no key at all.</li>
       <li>Use <strong>Test connection</strong> to verify the base URL and key before opening a chat - it lists the endpoint&rsquo;s models and reports the count, or a readable error if something is off. Save a typed key first; the button waits for it.</li>
       <li>Pick a model from the <strong>API</strong> group in the chat-header model picker. It lists every model the endpoint returns; the menu scrolls, and typing a model&rsquo;s first letters jumps to it.</li>
     </ol>
@@ -305,7 +310,7 @@
     <div class="callout warn">
       <div class="callout-body">
         <div class="callout-title">No keys over plain HTTP to another machine</div>
-        <p>Loach sends the API key only over <code>https://</code>, or over <code>http://</code> to this computer (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>). A server elsewhere on your network reached over plain <code>http://</code> gets requests without the key, so one that requires it answers 401 - and the chat error says &ldquo;API key withheld because the base URL is http:// to another machine&rdquo;. Put that server behind HTTPS, or turn off its key requirement if it&rsquo;s on a network you trust.</p>
+        <p>Loach sends the API key only over <code>https://</code>, or over <code>http://</code> to this computer (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>). A server elsewhere on your network reached over plain <code>http://</code> gets requests without the key, so one that requires it answers 401 - and the chat error says &ldquo;API key withheld because the base URL is http:// to another machine&rdquo;. <strong>Test connection</strong> and the setup wizard name the same cause. Put that server behind HTTPS, or turn off its key requirement if it&rsquo;s on a network you trust.</p>
       </div>
     </div>
 
@@ -319,7 +324,7 @@
         <tr><td>vLLM</td><td><code>http://localhost:8000/v1</code></td></tr>
         <tr><td>LM Studio</td><td><code>http://localhost:1234/v1</code></td></tr>
         <tr><td>LiteLLM</td><td><code>http://localhost:4000</code></td></tr>
-        <tr><td>llama.cpp <code>llama-server</code></td><td><code>http://localhost:8080/v1</code></td></tr>
+        <tr><td>llama.cpp <code>llama-server</code></td><td><code>http://localhost:9931/v1</code></td></tr>
         <tr><td>Groq</td><td><code>https://api.groq.com/openai/v1</code></td></tr>
         <tr><td>OpenRouter</td><td><code>https://openrouter.ai/api/v1</code></td></tr>
         <tr><td>Together</td><td><code>https://api.together.xyz/v1</code></td></tr>
@@ -328,7 +333,7 @@
       </tbody>
     </table></div>
 
-    <p>The <strong>presets</strong> dropdown at the end of the base-URL field fills in the documented endpoint for OpenAI, llama.cpp (<code>llama-server</code>), LM Studio, vLLM and LiteLLM in one click. The table above is the fuller reference for the providers that aren&rsquo;t in that dropdown.</p>
+    <p>The <strong>presets</strong> dropdown at the end of the base-URL field fills in the documented endpoint for OpenAI, llama.cpp (<code>llama-server</code>), LM Studio, vLLM and LiteLLM in one click. The table above is the fuller reference for the providers that aren&rsquo;t in that dropdown. The llama.cpp preset uses port 9931; if your <code>llama-server</code> listens somewhere else - 8080 was its default for a long time - change the port after picking the preset.</p>
 
     <div class="callout note">
       <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -343,7 +348,8 @@
     <p>Servers that stream a model&rsquo;s reasoning - as <code>reasoning_content</code>, or as <code>reasoning</code> like Ollama&rsquo;s <code>/v1</code>, OpenRouter and newer vLLM - show it in a <strong>Thinking</strong> block above the reply.</p>
 
     <h3 id="openai-context">Context window</h3>
-    <p>An OpenAI-compatible server decides the context window itself, so Loach never sends one. To size the <a href="features/context-compaction.html">context bar</a> and how much of your <a href="features/library.html#source-modes">Library sources</a> fits, it assumes <strong>32k</strong> (32,768 tokens) unless the chat sets a <strong>Context Length</strong> in its <a href="features/parameters.html">parameters panel</a>. Set it to your model&rsquo;s real window for an accurate bar.</p>
+    <p>An OpenAI-compatible server decides the context window itself, so Loach never sends one. But Loach still needs a figure for three things of its own: the <a href="features/context-compaction.html">context bar</a>, how much of your <a href="features/library.html#source-modes">Library sources</a> fits, and how much of a reply&rsquo;s earlier tool results it keeps while a long tool task runs (see <a href="features/tool-use.html#trimming">Tool use</a>). It assumes <strong>32K</strong> (32,768 tokens) unless the chat sets a <strong>Context Length</strong> in its <a href="features/parameters.html#ref-length">parameters panel</a>.</p>
+    <p>Set that to your model&rsquo;s real window. With a bigger model the bar is accurate and long tool tasks keep more of their results; with a smaller one - an 8K local server, say - Loach starts shortening old tool results before the server runs out of room rather than after. The <a href="features/parameters.html#default-context-length">Default context length</a> in <strong>Settings &rarr; Features</strong> is for Ollama chats only and doesn&rsquo;t change this. When one of these servers cuts a reply short because its window filled up, the reply ends with &ldquo;Cut off: the context window is full - raise the model&rsquo;s context length on its server&rdquo;.</p>
 
     <h2 id="embeddings">Embedding models for the Library</h2>
     <p>The <a href="features/library.html">Library</a> searches big sources by keyword out of the box. To search them by meaning as well, set an <strong>embedding model</strong> in <strong>Settings &rarr; Library</strong>. It runs on either provider: on Ollama (Loach suggests models such as <code>embeddinggemma</code> and offers to download one), or on your OpenAI-compatible endpoint (<code>text-embedding-3-small</code>, for example). With the OpenAI-compatible endpoint, your sources&rsquo; text and every message that searches them are sent there - in chats with a local model too. Changing the provider, the model or that provider&rsquo;s base URL re-embeds every source in the background. See <a href="features/library.html#search">Library &rarr; Search</a>.</p>
@@ -351,11 +357,11 @@
     <h2 id="default-model">Default model</h2>
     <p><strong>Settings → General → Default model</strong> picks the model new chats open with: whichever you used most recently, the last model you used on a given provider, or one specific model. You can still change the model per chat from the header. See <a href="features/default-model.html">Default model selector</a>.</p>
 
-    <h2 id="preload">Preloading and Low VRAM</h2>
+    <h2 id="preload">Preloading and context length</h2>
     <p>Two settings worth knowing about for local providers:</p>
     <ul>
-      <li><strong><a href="features/model-preloading.html">Model preloading</a></strong> - <strong>Preload on startup</strong>, under the default-model picker, warms your default Ollama model into VRAM at launch so the first message streams faster.</li>
-      <li><strong><a href="features/low-vram.html">Low VRAM mode</a></strong> - a global or per-chat toggle that sends Ollama&rsquo;s <code>low_vram</code> flag with every request. Useful on lower-spec devices.</li>
+      <li><strong><a href="features/model-preloading.html">Model preloading</a></strong> - <strong>Preload on startup</strong>, under the default-model picker, warms your default Ollama model into VRAM at launch so the first message streams faster. With or without it, Loach starts loading a chat&rsquo;s Ollama model as you begin typing.</li>
+      <li><strong><a href="features/parameters.html#default-context-length">Default context length</a></strong> - <strong>Settings &rarr; Features</strong> sets the context window Ollama chats get unless the chat or the model sets its own: 4K to 128K, 16K by default. A smaller window uses less VRAM, which makes it the first thing to lower on a constrained machine - see <a href="troubleshooting/performance.html#ollama-oom">Performance &amp; VRAM</a>.</li>
     </ul>
 
     <div class="page-nav">

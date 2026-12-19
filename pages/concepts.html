@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Core concepts - Loach Docs</title>
-  <meta name="description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, personas and tones, instructions, context, slash commands, tools, working folders, MCP and Private Chat." />
+  <meta name="description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, agents, sub-agents and tones, instructions, context, slash commands, tools, skills, working folders, MCP and Private Chat." />
   <link rel="icon" type="image/png" href="../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/concepts.html" />
   <meta property="og:title" content="Core concepts - Loach Docs" />
-  <meta property="og:description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, personas and tones, instructions, context, slash commands, tools, working folders, MCP and Private Chat." />
+  <meta property="og:description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, agents, sub-agents and tones, instructions, context, slash commands, tools, skills, working folders, MCP and Private Chat." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Core concepts - Loach Docs" />
-  <meta name="twitter:description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, personas and tones, instructions, context, slash commands, tools, working folders, MCP and Private Chat." />
+  <meta name="twitter:description" content="The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, agents, sub-agents and tones, instructions, context, slash commands, tools, skills, working folders, MCP and Private Chat." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -45,7 +45,7 @@
     {
       "@type": "Article",
       "headline": "Core concepts",
-      "description": "The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, personas and tones, instructions, context, slash commands, tools, working folders, MCP and Private Chat.",
+      "description": "The basic building blocks of Loach: providers, chats, Spaces, the Library, memory, Snippets, parameters, agents, sub-agents and tones, instructions, context, slash commands, tools, skills, working folders, MCP and Private Chat.",
       "url": "https://docs.loach.dev/pages/concepts.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -140,7 +140,8 @@
               <li><a class="sidebar-sublink" href="features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="features/markdown.html">Markdown rendering</a></li>
@@ -177,6 +178,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="features/temporal-awareness.html">Temporal awareness</a></li>
@@ -188,12 +190,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -243,6 +247,7 @@
           <li><a class="sidebar-sublink" href="troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="troubleshooting/app-lock.html">App lock</a></li>
@@ -277,20 +282,21 @@
     <ul>
       <li>The provider and model used.</li>
       <li>Its parameter overrides (see below) and its own instructions.</li>
+      <li>The <a href="#agents-tones">agent</a> it runs as, if you picked one, and the <a href="features/skills.html">skills</a> loaded into it.</li>
       <li>Its messages, with their attachments and tool calls.</li>
       <li>The <a href="#library">Library</a> sources attached to it, and how they reach the model.</li>
       <li>Its Space, sidebar folder, colour label, pin and archive state, and <a href="features/work-in-folders.html">working folder</a>.</li>
     </ul>
-    <p>The persona and tone you pick for a chat last until you quit Loach; after a restart the chat goes back to no persona and your default tone.</p>
+    <p>A tone you pick for one chat lasts until you quit Loach; after a restart the chat goes back to its agent&rsquo;s tone, or to your default one.</p>
     <p>Keep the sidebar tidy with <a href="features/folders-labels.html">folders and colour labels</a>, pin a chat to the top, and move chats you no longer want to see to the <a href="features/chat-archive.html">archive</a> - they&rsquo;re not deleted, just hidden until you bring them back. Inside a chat, <a href="features/pinned-responses.html">pin a reply</a> to jump back to it later, or <a href="features/import-export.html#fork">fork</a> the conversation to branch a tangent without disturbing the original.</p>
 
     <h2 id="spaces">Spaces</h2>
     <p>A <strong>Space</strong> groups chats that share context - instructions, reference sources and memory. Use a Space when several chats orbit the same topic: a codebase, a research question, an ongoing piece of writing.</p>
-    <p>A Space&rsquo;s default model is the starting point of every new chat created inside it, and each chat can still switch it. Its reference sources - files uploaded to the Space, or items linked from your <a href="#library">Library</a> - and its memory go with every chat in it. Its instructions, when set, <em>replace</em> both your global Custom instructions and the chat&rsquo;s own. The Space&rsquo;s <strong>Settings</strong> tab holds its default model, memory auto-save, how its sources reach the model and how images are scaled. See <a href="features/spaces.html">Spaces</a>.</p>
+    <p>A Space&rsquo;s default model is the starting point of every new chat created inside it, and each chat can still switch it. A Space can also name a default agent that its new chats start as. Its reference sources - files uploaded to the Space, or items linked from your <a href="#library">Library</a> - and its memory go with every chat in it. Its instructions, when set, <em>replace</em> both your global Custom instructions and the chat&rsquo;s own. The Space&rsquo;s <strong>Settings</strong> tab holds its default model, default agent, memory auto-save, how its sources reach the model and how images are scaled. See <a href="features/spaces.html">Spaces</a>.</p>
 
     <h2 id="library">Library</h2>
     <p>The <strong>Library</strong> keeps the reference material you want models to use, saved once: <strong>texts</strong> you write or paste, <strong>files</strong> (PDF, Word, text and code, images) and <strong>links</strong> to web pages, which Loach fetches once and keeps as a snapshot. Group items into <strong>datasets</strong> to attach a whole set in one go. Open it from the sidebar.</p>
-    <p>Attach items to a chat with <strong>+</strong> &rarr; <strong>From Library</strong> or by typing <code>#</code> in the message box, or add them to a Space&rsquo;s sources so every chat in it can use them. Chats and Spaces link to an item rather than copying it, so an edit in the Library reaches every chat using it. Sources that fit go to the model in full text; bigger ones are searched, and only the excerpts most relevant to each message are sent - by keyword out of the box, and by meaning too once you set an embedding model in <strong>Settings &rarr; Library</strong>. Each reply shows which sources it used. See <a href="features/library.html">Library</a>.</p>
+    <p>Attach items to a chat with <strong>+</strong> &rarr; <strong>Add from Library</strong> or by typing <code>#</code> in the message box, add them to a Space&rsquo;s sources so every chat in it can use them, or link them to an agent for every chat that runs as it. Chats, Spaces and agents link to an item rather than copying it, so an edit in the Library reaches every chat using it. Sources that fit go to the model in full text; bigger ones are searched, and only the excerpts most relevant to each message are sent - by keyword out of the box, and by meaning too once you set an embedding model in <strong>Settings &rarr; Library</strong>. Each reply shows which sources it used. See <a href="features/library.html">Library</a>.</p>
 
     <h2 id="memory">Memory</h2>
     <p>Loach can remember lasting facts about you. While memory is on, after each reply it asks the same model, in a second, hidden request, to save new facts and to update or drop ones that no longer hold; every change shows a toast with <strong>Undo</strong>. There are two lists:</p>
@@ -298,7 +304,7 @@
       <li><strong>Space memory</strong> - one per Space, on by default for a new Space, and sent with every chat in that Space.</li>
       <li><strong>Global memories</strong> - learned in chats outside any Space and sent with every chat, Spaces included. Off by default; turn it on in <strong>Settings → Features → Global memories</strong>.</li>
     </ul>
-    <p>You can review, edit and search both lists, or add and remove facts with <code>/remember</code> and <code>/forget</code>. Private Chat never reads or writes memory. See <a href="features/memory.html">Memory</a>.</p>
+    <p>You can review, edit and search both lists, or add and remove facts with <code>/remember</code> and <code>/forget</code>. Private Chat never reads or writes memory, and neither does a chat whose agent has its <strong>Memory</strong> switch off. See <a href="features/memory.html">Memory</a>.</p>
 
     <h2 id="snippets">Snippets</h2>
     <p>A <strong>Snippet</strong> is a saved, reusable prompt. Optionally pin a model to it, then click <em>Run</em> to open a fresh chat pre-filled with the prompt and ready to send. <code>{{PLACEHOLDER}}</code> variables fill in from saved values, and anything left blank is asked for when you run it. Snippets are great for:</p>
@@ -307,6 +313,7 @@
       <li>Multi-paragraph prompts you don&rsquo;t want to re-type.</li>
       <li>Bookmarking a prompt + model pair that gives consistently good results.</li>
     </ul>
+    <p>The Snippets you use most can be pinned to the <a href="features/snippets.html#new-chat-pills">pills under the message box</a> of a new chat. See <a href="features/snippets.html">Snippets</a>.</p>
 
     <h2 id="parameters">Per-chat parameters</h2>
     <p>Every chat has a <a href="features/parameters.html">parameters panel</a> where you can override sampling and runtime settings without touching the model itself. Its <strong>Simple</strong> view holds the everyday controls; <strong>Advanced</strong> adds the sampling and repetition knobs. The most useful ones:</p>
@@ -319,17 +326,22 @@
         <tr><td>Temperature</td><td>Randomness. Lower = more deterministic.</td></tr>
         <tr><td>Top-K / Top-P / Min-P</td><td>Truncate the token distribution at sampling time.</td></tr>
         <tr><td>Max Tokens</td><td>Cap on the length of a single reply.</td></tr>
-        <tr><td>Context Length</td><td>The model&rsquo;s context window - how much of the conversation it can see at once. Sent to Ollama only; an OpenAI-compatible server decides for itself, but Loach still sizes the context bar and Library sources by it (32k when unset).</td></tr>
+        <tr><td>Context Length</td><td>The model&rsquo;s context window - how much of the conversation it can see at once. An Ollama chat that hasn&rsquo;t set its own uses the <a href="features/parameters.html#default-context-length">default context length</a> from <strong>Settings → Features</strong>, 16K unless you change it. An OpenAI-compatible server decides for itself and is never sent the value, but Loach still sizes the context bar, Library sources and how much earlier tool output a long tool task keeps by it (32K when unset).</td></tr>
         <tr><td>Thinking</td><td>Turns a reasoning model&rsquo;s thinking step on or off (Ollama).</td></tr>
         <tr><td>Additional instructions</td><td>The chat&rsquo;s own instructions. They take the place of your global Custom instructions for this chat rather than adding to them.</td></tr>
         <tr><td>Images</td><td>How images are <a href="features/attachments.html#image-scaling">scaled down</a> before they&rsquo;re sent - by default to 1024 px on the longest side. The stored original is untouched.</td></tr>
       </tbody>
     </table></div>
 
-    <p>Values are layered: a chat&rsquo;s own setting wins over the model&rsquo;s Modelfile defaults, which win over Loach&rsquo;s built-in defaults. <strong>Low VRAM mode</strong> in <strong>Settings → Features</strong>, when on, turns Low VRAM on for every Ollama chat, whatever the chat sets.</p>
+    <p>Values are layered: a chat&rsquo;s own setting wins over the model&rsquo;s Modelfile defaults, which win over Loach&rsquo;s built-in defaults. Picking an <a href="#agents-tones">agent</a> that sets a model, Temperature, Top P, Context Length, Max Tokens or Thinking writes those onto the chat, where you can still change them.</p>
 
-    <h2 id="personas-tones">Personas and tones</h2>
-    <p>A <strong>persona</strong> is a role the model takes on - <em>Code Reviewer</em>, <em>Writing Editor</em>, <em>Translator</em>, <em>Explain Like I&rsquo;m 5</em>, and so on. A <strong>tone</strong> is the delivery style - <em>Direct</em>, <em>Detailed</em>, <em>Casual</em>, <em>Formal</em>, <em>Playful</em>, <em>Skeptical</em>, <em>Socratic</em>, and more. Both wrap around your instructions: the persona goes before them, the tone after. A persona is picked per chat; a tone can be picked per chat or set as the default in <strong>Settings → General</strong>. See <a href="features/personas.html">Personas and tones</a> for details.</p>
+    <h2 id="agents-tones">Agents and tones</h2>
+    <p>An <strong>agent</strong> is a saved setup for a kind of work: instructions, and optionally a model and its settings, the tools it may use, how many tool rounds a reply may take, a tone, starter prompts, Library sources, a folder and whether memory is used. Five come built in - <em>Code Reviewer</em>, <em>Writing Editor</em>, <em>Brainstorm Partner</em>, <em>Explain Like I&rsquo;m 5</em> and <em>Translator</em> - and you make your own on the <strong>Agents &amp; Skills</strong> page, which sits in the sidebar between <strong>Snippets</strong> and <strong>Models</strong>.</p>
+    <p>Pick an agent for a chat from <strong>+</strong> &rarr; <strong>Agent</strong> next to the message box, by typing <code>@</code> in the message box, or with <code>/agent</code>; it shows as a chip above the message box and stays with the chat across restarts. Its instructions go ahead of your own <a href="#custom-instructions">instructions</a> rather than replacing them. Agents export to Markdown files and import from them. See <a href="features/agents.html">Agents and tones</a>.</p>
+    <p>A <strong>tone</strong> is the delivery style - <em>Direct</em>, <em>Detailed</em>, <em>Casual</em>, <em>Formal</em>, <em>Playful</em>, <em>Skeptical</em>, <em>Socratic</em>, and more - added after your instructions. A chat uses the tone picked for it, otherwise its agent&rsquo;s, otherwise the default from <strong>Settings → General</strong>. See <a href="features/agents.html#tones">Tones</a>.</p>
+
+    <h2 id="sub-agents">Sub-agents</h2>
+    <p>Switch on <strong>Sub-agent</strong> for one of your agents and a chat&rsquo;s model can hand it a self-contained task - exploring a folder, or reading a lot to answer one question. The sub-agent works in a fresh conversation, on the chat&rsquo;s model, and only its answer comes back, so what it read along the way doesn&rsquo;t fill the chat&rsquo;s context window. You can follow its work inside the reply&rsquo;s tool block, or hand it a task yourself with <code>/delegate</code>. See <a href="features/sub-agents.html">Sub-agents</a>.</p>
 
     <h2 id="custom-instructions">Custom instructions</h2>
     <p>Free-text instructions that go into the system prompt. You can set them at three levels, but only one applies to a given chat - the first of these that is set:</p>
@@ -338,33 +350,37 @@
       <li><strong>Chat</strong> - the chat&rsquo;s own <strong>Additional instructions</strong>, in the parameters panel or with <code>/instructions</code>.</li>
       <li><strong>Global</strong> - <strong>Custom instructions</strong> in <strong>Settings → General</strong>, for every chat that has neither.</li>
     </ul>
-    <p>All three accept template variables such as <code>{{USER_NAME}}</code> and <code>{{CURRENT_DATE}}</code>. See <a href="features/custom-instructions.html">Custom instructions</a>.</p>
+    <p>All three accept template variables such as <code>{{USER_NAME}}</code> and <code>{{CURRENT_DATE}}</code>, and so do an agent&rsquo;s instructions, which are added ahead of whichever of the three applies. See <a href="features/custom-instructions.html">Custom instructions</a>.</p>
 
     <h2 id="context">Context</h2>
-    <p>The &ldquo;context&rdquo; is what Loach sends to the model on each turn: the system prompt, the message history and any sources the chat uses. A <a href="features/context-compaction.html">context usage bar</a> just below the message box shows how full the model&rsquo;s window is. You can:</p>
+    <p>The &ldquo;context&rdquo; is what Loach sends to the model on each turn: the system prompt, the message history with the tool calls and results of earlier replies, any sources the chat uses, and the definitions of the tools on offer. A <a href="features/context-compaction.html">context usage bar</a> just below the message box shows how full the model&rsquo;s window is. You can:</p>
     <ul>
       <li>Attach <a href="#library">Library</a> sources, which reach the model in full or as the excerpts most relevant to each message (see <a href="features/library.html#source-modes">source modes</a>).</li>
       <li><strong>Compact</strong> it - summarise older turns into the system prompt to free space, without losing your scrollback.</li>
       <li>Export it as Markdown to copy elsewhere, and <a href="features/import-export.html">import</a> exported context - or any text - into another chat to seed it.</li>
       <li>Paste URLs whose pages get fetched and inlined (see <a href="features/web-fetch.html">Web fetch</a>).</li>
       <li>Have the current date, weekday and timezone added automatically (see <a href="features/temporal-awareness.html">Temporal awareness</a>).</li>
-      <li>Give the chat a working folder whose <code>LOACHFILE.md</code> project instructions are added to every turn (see <a href="features/work-in-folders.html">Work in folders</a>).</li>
+      <li>Give the chat a working folder whose project instructions - its <code>LOACHFILE.md</code>, or the <code>CLAUDE.md</code> or <code>AGENTS.md</code> it already keeps - are added to every turn (see <a href="features/work-in-folders.html#loachfile">Work in folders</a>).</li>
     </ul>
 
     <h2 id="slash-commands">Slash commands</h2>
-    <p>Type <code>/</code> at the start of the composer to open a command palette: <code>/fork</code>, <code>/regenerate</code>, <code>/compact</code>, <code>/model</code>, <code>/persona</code>, <code>/snippet</code>, <code>/remember</code> and more. <kbd>Tab</kbd> completes, <kbd>Enter</kbd> runs, and destructive commands ask first. <code>/help</code> lists them all. See <a href="features/slash-commands.html">Slash commands</a>.</p>
+    <p>Type <code>/</code> at the start of the composer to open a command palette: <code>/fork</code>, <code>/regenerate</code>, <code>/compact</code>, <code>/model</code>, <code>/agent</code>, <code>/snippet</code>, <code>/remember</code> and more. <kbd>Tab</kbd> completes, <kbd>Enter</kbd> runs, and destructive commands ask first. <code>/help</code> lists them all. See <a href="features/slash-commands.html">Slash commands</a>.</p>
+    <p>Two more lists open as you type in the message box: <code>@</code> picks an agent, and <code>#</code> attaches a Library source.</p>
 
     <h2 id="tools">Tools and MCP</h2>
-    <p>Models that support tool calls can use <strong>tools</strong> mid-answer; each call shows up in the reply. Tools come from three places:</p>
+    <p>Models that support tool calls can use <strong>tools</strong> mid-answer; each call shows up in the reply. Tools come from these places:</p>
     <ul>
       <li><strong><a href="features/built-in-tools.html">Built-in tools</a></strong> - calculator, date/time, hashing, JSON, unit conversion, text diff, PDF generation and more. They run locally with no network access, and each is off until you switch it on in <strong>Settings → Tools</strong> or accept the setup wizard&rsquo;s recommended set.</li>
-      <li><strong><a href="features/work-in-folders.html">Work in folders</a></strong> - add a folder to a chat from the <strong>+</strong> menu next to the message box (<strong>Add directory</strong>) and the model can list, find, read, search and edit the files in it. It stays sandboxed to that folder and has no shell, and before anything is written, edited, moved or deleted, Loach shows you the change and asks, unless you&rsquo;ve allowed that tool for the chat.</li>
+      <li><strong><a href="features/work-in-folders.html">Work in folders</a></strong> - add a folder to a chat from the <strong>+</strong> menu next to the message box (<strong>Work in directory</strong>) and the model can list, find, read, search and edit the files in it. The file tools stay sandboxed to that folder and have no shell, and before anything is written, edited, moved or deleted, Loach shows you the change and asks, unless you&rsquo;ve allowed that tool for the chat.</li>
+      <li><strong><a href="features/run-scripts.html">Run scripts</a></strong> - off until you switch it on in <strong>Settings → Tools</strong>. The model can then run Python, bash, Node.js or PowerShell code it writes, or a script file from the chat&rsquo;s folder, with what&rsquo;s installed on your computer. Every run shows the code and the exact command and asks first, with no way to allow it for good - a script isn&rsquo;t sandboxed and runs as you, with access to all your files and the network.</li>
+      <li><strong><a href="features/skills.html">Agent Skills</a></strong> - folders in the open <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> format: a <code>SKILL.md</code> with instructions, plus any reference files and scripts. Turn on <strong>Use skills</strong> on the <strong>Agents &amp; Skills</strong> page&rsquo;s <strong>Skills</strong> tab and import a skill&rsquo;s folder; the model loads the one that fits your request, or you load one with <code>/skill</code>, and it stays with the chat as a chip above the message box.</li>
       <li><strong><a href="features/mcp.html">MCP servers</a></strong> - Loach speaks the <strong>Model Context Protocol</strong>, over HTTP or by running a local program (<code>npx</code>, <code>uvx</code>, <code>node</code> or a full path) that you approve in a native dialog first. Register a server in <strong>Settings → MCP</strong>, test it and inspect its tools, and the model can use them. Each MCP tool call pauses for your answer - <strong>Allow once</strong>, <strong>Always allow</strong> or <strong>Deny</strong> - unless you switch that off for a server you trust.</li>
     </ul>
+    <p>One reply can go back to the model up to 10 times - 10 <em>rounds</em> - using tools in every round but the last; a chat that runs as one of your agents uses that agent&rsquo;s limit, from 1 to 50. A reply that runs out of rounds pauses with a <strong>Continue</strong> button instead of failing. On a task of several steps the model can keep a plan checklist, pinned above the message box, and a reply&rsquo;s tool calls and results go back to the model with your later messages, so a follow-up doesn&rsquo;t run the same tools again. See <a href="features/tool-use.html">Tool use</a>.</p>
     <p>Separately, <a href="features/web-fetch.html">Web fetch</a> downloads the URLs you paste into a prompt and adds their text to it.</p>
 
     <h2 id="private-chat">Private Chat</h2>
-    <p><strong>Private Chat</strong> is an off-the-record overlay for conversations that should leave no trace. Open it from the ghost icon in the title bar or with <code>/private</code>. Nothing is saved: the transcript lives in memory and is wiped when you close the overlay with the <strong>&times;</strong> in its header, or when Loach locks. It talks to Ollama only, and gets no tools at all - built-in or MCP - no working folder, no Library sources, no memory and none of your Custom instructions. See <a href="features/private-chat.html">Private Chat</a>.</p>
+    <p><strong>Private Chat</strong> is an off-the-record overlay for conversations that should leave no trace. Open it from the ghost icon in the title bar or with <code>/private</code>. Nothing is saved: the transcript lives in memory and is wiped when you close the overlay with the <strong>&times;</strong> in its header, or when Loach locks. It talks to Ollama only, and gets no tools at all - built-in or MCP - no skills, scripts or sub-agents, no working folder, no Library sources, no memory and none of your Custom instructions. Agents and slash commands aren&rsquo;t available there either; its parameters panel offers the five built-in roles as <strong>Persona</strong> pills instead. See <a href="features/private-chat.html">Private Chat</a>.</p>
 
     <div class="page-nav">
       <a href="getting-started.html">

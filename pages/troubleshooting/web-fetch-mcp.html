@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tools, MCP & folders - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, the 10-turn tool limit, tools in Private Chat and working folder errors." />
+  <meta name="description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, replies paused at the tool-round limit, tools in Private Chat and working folder errors." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/web-fetch-mcp.html" />
   <meta property="og:title" content="Tools, MCP &amp; folders - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, the 10-turn tool limit, tools in Private Chat and working folder errors." />
+  <meta property="og:description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, replies paused at the tool-round limit, tools in Private Chat and working folder errors." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tools, MCP &amp; folders - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, the 10-turn tool limit, tools in Private Chat and working folder errors." />
+  <meta name="twitter:description" content="Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, replies paused at the tool-round limit, tools in Private Chat and working folder errors." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Tools, MCP & folders - Troubleshooting",
-      "description": "Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, the 10-turn tool limit, tools in Private Chat and working folder errors.",
+      "description": "Troubleshoot Loach web fetch, MCP servers over HTTP and stdio, proxies and redirects, tool-call approvals, replies paused at the tool-round limit, tools in Private Chat and working folder errors.",
       "url": "https://docs.loach.dev/pages/troubleshooting/web-fetch-mcp.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -266,7 +271,7 @@
   <main class="content">
     <p class="breadcrumb"><a href="../troubleshooting.html">&larr; All troubleshooting topics</a></p>
     <h1>Tools, MCP &amp; folders</h1>
-    <p class="lead">Web fetch, MCP servers and working folders all have hard safety guards. Most surprises trace back to one of those guards firing - or to a prompt waiting for your answer.</p>
+    <p class="lead">Web fetch, MCP servers and working folders all have hard safety guards. Most surprises trace back to one of those guards firing - or to a prompt waiting for your answer. Sub-agents, skills and scripts have their own page: <a href="agents-skills.html">Agents, skills &amp; scripts</a>.</p>
 
     <h2 id="url-ignored">Pasted URL is ignored</h2>
     <p class="problem-statement">Your prompt has a link but the model only sees the bare URL, not the page content.</p>
@@ -300,14 +305,15 @@
       <li>Confirm the URL is the <strong>Streamable HTTP</strong> endpoint. Loach does not support the legacy two-endpoint SSE transport. If the server is distributed as a command to run (<code>npx &hellip;</code>, <code>uvx &hellip;</code>), add it as a <strong>Local process (stdio)</strong> server instead.</li>
       <li>If the server requires auth, open it in <strong>Settings &rarr; MCP</strong> and add an <code>Authorization: Bearer &hellip;</code> line under <strong>Headers</strong>. The field hides what&rsquo;s in it once filled; its eye button shows the values.</li>
       <li>&ldquo;DNS lookup failed&rdquo; means the host can&rsquo;t be resolved from this machine - check the address, or connect to the VPN it lives behind. <code>localhost</code> and private LAN addresses are fine for MCP (unlike web fetch); only link-local addresses are refused. A server saved switched off isn&rsquo;t looked up, so you can rename or disable one while its host is out of reach; switching it on checks the host again.</li>
-      <li>Check that the response body fits under <strong>4 MiB</strong> - misconfigured servers that dump full schemas can exceed this.</li>
+      <li>Check that the response body fits under <strong>4 MiB</strong> - misconfigured servers that dump full schemas can exceed this. The error then reads &ldquo;MCP server response exceeded 4194304 bytes&rdquo;.</li>
       <li>Per-request timeout is <strong>30 s</strong>.</li>
       <li>Loach doesn&rsquo;t follow redirects. When the error says the server redirects to the same URL with (or without) a trailing <code>/</code>, change the server URL to match; for any other target, use the address the server points to.</li>
       <li>Loach connects directly, never through a proxy - a server you can reach only through one won&rsquo;t answer.</li>
+      <li>If <strong>Test connection</strong> now works but a chat still reports the old error, or misses a new tool, the chat is using a <a href="#mcp-stale-tools">remembered tool list</a>.</li>
     </ol>
 
     <h2 id="stdio-wont-start">A local (stdio) MCP server won&rsquo;t start</h2>
-    <p class="problem-statement"><strong>Test connection</strong> on a stdio server fails, or a chat shows an error for it, with &ldquo;couldn&rsquo;t start&rdquo;, &ldquo;exited before replying&rdquo;, or &ldquo;did not reply &hellip; within 60s&rdquo;. (Saving doesn&rsquo;t start the server - it first runs when you test it, list tools with <code>/tools</code>, or send a message with it enabled.)</p>
+    <p class="problem-statement"><strong>Test connection</strong> on a stdio server fails, or a chat shows an error for it, with &ldquo;couldn&rsquo;t start&rdquo;, &ldquo;exited before replying&rdquo;, or &ldquo;did not reply &hellip; within 60s&rdquo;. (Saving doesn&rsquo;t start the server - it first runs when you test it, list tools with <code>/tools</code>, start typing in a chat&rsquo;s message box, or send a message with it enabled.)</p>
     <ol>
       <li>Use <strong>Test connection</strong> in <strong>Settings &rarr; MCP</strong>: when the server process exits, it quotes the last lines the server wrote to its error output (<code>npm ERR! 404</code>, a Python traceback, &ldquo;command not found&rdquo;). That is usually the whole answer. An error in a chat stops short of that output, which can print anything - keys included - and would otherwise be sent to the model and saved with the chat. A timeout doesn&rsquo;t include it either; run the command in a terminal to see what it&rsquo;s waiting on.</li>
       <li>Make sure the runtime the command needs is installed and on <code>PATH</code> for your user: Node.js for <code>npx</code>, <code>uv</code> for <code>uvx</code>. Loach hands the program the environment it read when it started - if you installed the runtime since, restart Loach. On macOS and Linux, Loach asks your login shell for its <code>PATH</code> once per launch, so tools installed through Homebrew, nvm, pyenv and the like are found even when Loach was started from the Dock or an app menu. If one still isn&rsquo;t - your shell took over 10 s to start, or sets <code>PATH</code> somewhere a login shell doesn&rsquo;t read - run <code>echo $PATH</code> in a terminal and add the result to the server&rsquo;s environment variables as <code>PATH=&hellip;</code>.</li>
@@ -317,45 +323,108 @@
       <li>If you clicked <strong>Cancel</strong> on the &ldquo;Run MCP server &hellip;?&rdquo; system dialog - or pressed <kbd>Enter</kbd>, which picks Cancel - nothing was saved or started. Save again and click <strong>Start server</strong>.</li>
       <li>&ldquo;This command line is too long to show for review&rdquo; means the program, arguments and shown environment exceed the dialog&rsquo;s 1,500 characters. Point the server at a config file instead of passing everything as arguments.</li>
       <li>A tool call that times out doesn&rsquo;t stop the server; it may still be working. A tool that reports its progress gets up to 10 minutes. When two requests in a row go unanswered, Loach treats the server as hung and starts it afresh on the next call; to restart it sooner, disable and re-enable it.</li>
+      <li>After a fix - the cache warm-up in step 4 included - a chat can go on reporting the old error for a while even though <strong>Test connection</strong> works, because chats use a <a href="#mcp-stale-tools">remembered tool list</a>.</li>
     </ol>
 
+    <h2 id="mcp-stale-tools">A chat still shows a server&rsquo;s old error, or misses its new tools</h2>
+    <p class="problem-statement"><strong>Test connection</strong> succeeds, but the chat keeps reporting the server as unreachable, or the model doesn&rsquo;t see a tool the server just gained.</p>
+    <p>Chats reuse each server&rsquo;s tool list - and its last error - for about five minutes, and the first message after that still gets the old one while Loach fetches a fresh list in the background. So a change on the server&rsquo;s side shows up a message late. To refresh straight away, save the server in <strong>Settings &rarr; MCP</strong>, or switch it off and on: adding, editing, deleting or toggling a server drops the remembered list. <code>/tools</code> reads the same list, so it can lag in the same way.</p>
+
+    <h2 id="mcp-notice">&ldquo;Some MCP servers couldn&rsquo;t be reached&rdquo; above a reply</h2>
+    <p class="problem-statement">An amber line above the reply names one or more servers, and the reply carried on without their tools.</p>
+    <p>The line gives each server&rsquo;s name and the cause, and the rest of your tools still work. It is kept with the reply but isn&rsquo;t part of its text, so the model never sees it.</p>
+    <ul>
+      <li>A connection error (<em>Connection refused</em>, a DNS failure, a timeout) - the server is down or out of reach. Check it with <strong>Test connection</strong> in <strong>Settings &rarr; MCP</strong>; for a local server, see <a href="#stdio-wont-start">the steps above</a>. The notice leaves out a stdio server&rsquo;s own error output; <strong>Test connection</strong> shows it.</li>
+      <li>&ldquo;busy with a tool call in another chat&rdquo; - the server was still working on a call from another chat, so this message went out without its tools. They are back on your next message.</li>
+      <li>The same error keeps coming back after you fixed it - see <a href="#mcp-stale-tools">the entry above</a>.</li>
+    </ul>
+
     <h2 id="mcp-import-disabled">A server imported from a backup is disabled and won&rsquo;t turn on</h2>
-    <p class="problem-statement">After <strong>Settings &rarr; Data &rarr; Import data</strong>, a stdio MCP server shows up switched off, and flipping the switch opens a system dialog.</p>
-    <p>That is deliberate: a backup can&rsquo;t prove <em>you</em> configured that command on this machine, so imported stdio servers arrive disabled and the first enable asks you to confirm the command line. Review it and choose <strong>Start server</strong> to enable the row; <strong>Cancel</strong> leaves it off. HTTP servers keep the on/off state they had in the backup - unless their host couldn&rsquo;t be looked up during the import (offline, off the VPN), in which case they arrive switched off too; turn them on once the host is reachable again.</p>
-    <p>Backups never contain MCP headers or environment variables, and a URL&rsquo;s credentials, the value after a <code>--token</code>-style argument and a credential passed as <code>NAME=value</code> come back as <code>REDACTED</code> - as does every query value in an HTTP server&rsquo;s URL. After an import, re-enter any <code>Authorization</code> header, API-key variable, URL or redacted argument a server needs.</p>
-    <p>A server whose name breaks the naming rules (from a backup made before they existed) is imported under a fixed-up name rather than failing the import.</p>
+    <p class="problem-statement">After <strong>Settings &rarr; Data &rarr; Import data</strong>, an MCP server shows up switched off - an <strong>Imported, with changes</strong> notice lists which - and for a stdio server, flipping the switch opens a system dialog. Or a server you had set to run unasked now asks before every call.</p>
+    <p>That is deliberate: a backup can&rsquo;t prove <em>you</em> configured that command on this machine, so imported stdio servers arrive disabled and the first enable asks you to confirm the command line. Review it and choose <strong>Start server</strong> to enable the row; <strong>Cancel</strong> leaves it off. HTTP servers keep the on/off state they had in the backup, with three exceptions that arrive switched off too:</p>
+    <ul>
+      <li>Its host couldn&rsquo;t be looked up during the import (offline, off the VPN) - turn it on once the host is reachable again.</li>
+      <li>Its address is link-local (<code>169.254.x.x</code>, <code>fe80::</code>) - Loach never connects to those, so it stays off until you point it at another address.</li>
+      <li>Its URL came back with a <code>REDACTED</code> value (below) - left on, it would run with the placeholder as its key. Enter the real value first.</li>
+    </ul>
+    <p>Backups never contain MCP headers or environment variables, and a URL&rsquo;s credentials, the value after a <code>--token</code>-style argument, a credential passed as <code>NAME=value</code> and an argument shaped like a key on its own (<code>ghp_&hellip;</code>, <code>sk-&hellip;</code>, a long run of letters and digits) come back as <code>REDACTED</code> - as does every query value in an HTTP server&rsquo;s URL. After an import, re-enter any <code>Authorization</code> header, API-key variable, URL or redacted argument a server needs. <a href="../features/mcp.html#backups">MCP support</a> has the full rules.</p>
+    <p>An imported server also goes back to asking before each tool call: its auto-approve setting and <strong>Always allow</strong> answers aren&rsquo;t restored, unless this install already had that server pointed at the same program or URL. Turn <strong>Ask before each tool call</strong> off again in the server&rsquo;s editor if you still want that.</p>
+    <p>A server whose name breaks the naming rules (from a backup made before they existed) is imported under a fixed-up name rather than failing the import; the same notice lists the renamed ones.</p>
 
     <h2 id="approval-waiting">The reply is stuck on &ldquo;Waiting for your approval&hellip;&rdquo;</h2>
     <p class="problem-statement">The assistant bubble shows an approval card and nothing else happens.</p>
-    <p>The model asked to run an MCP tool, or to change a file in the chat&rsquo;s <a href="../features/work-in-folders.html">working folder</a>, and Loach is waiting for you - answer <strong>Allow once</strong>, <strong>Always allow</strong> (<strong>Allow &hellip; for this chat</strong> for a file change), or <strong>Deny</strong> on the card. A card left unanswered for 10 minutes isn&rsquo;t run - the call is marked <strong>No answer</strong> - and the Stop button cancels the reply. A file change inside a <code>.git</code>, <code>.husky</code> or <code>.githooks</code> folder, to a <code>.pre-commit-config.yaml</code>, or in a folder laid out as a bare Git repository asks every time, even after <strong>Allow &hellip; for this chat</strong>: a hook or setting there runs commands the next time you use Git.</p>
+    <p>The model asked to run an MCP tool, to change a file in the chat&rsquo;s <a href="../features/work-in-folders.html">working folder</a>, or to <a href="../features/run-scripts.html#approval">run a script</a>, and Loach is waiting for you - answer <strong>Allow once</strong>, <strong>Always allow</strong> (<strong>Allow &hellip; for this chat</strong> for a file change), or <strong>Deny</strong> on the card. A script&rsquo;s card has only <strong>Allow once</strong> and <strong>Deny</strong>: every script run asks, and nothing turns that off. When the card names an agent (&ldquo;Allow the <em>name</em> agent to &hellip;?&rdquo;), the call comes from a <a href="../features/sub-agents.html">sub-agent</a> the model handed a task to. A card left unanswered for 10 minutes isn&rsquo;t run - the call is marked <strong>No answer</strong> - and the Stop button cancels the reply.</p>
+    <p>An <strong>Allow &hellip; for this chat</strong> lasts until you quit Loach, change the chat&rsquo;s folder, or switch <strong>Workspace files</strong> off - and some file changes ask every time regardless: anything git takes commands from (a <code>.git</code>, <code>.husky</code> or <code>.githooks</code> folder, the repository&rsquo;s <code>core.hooksPath</code> folder, a <code>.pre-commit-config.yaml</code>, a lefthook config, a folder laid out as a bare Git repository), instruction files (<code>LOACHFILE.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code>) and skills folders. A change there would run commands the next time you use Git, or rewrite what the model is told from then on. <a href="../features/work-in-folders.html#allow-for-this-chat">Work in folders</a> has the full list.</p>
     <p>Until you answer, replies in other chats queue behind this one. If the card is in a chat you aren&rsquo;t looking at, Loach shows a notice with an <strong>Open</strong> button, and the queued chat offers <strong>Go to it</strong>. To stop being asked for a server you trust, open it in <strong>Settings &rarr; MCP</strong> and turn off <strong>Ask before each tool call</strong>; to bring back prompts for tools you answered &ldquo;Always allow&rdquo; for, use <strong>Ask again for all</strong> in the same editor and save.</p>
 
-    <h2 id="tool-turn-limit">&ldquo;Stopped after 10 tool-use turns&rdquo;</h2>
-    <p class="problem-statement">A reply ends with this error while the model is still calling tools.</p>
-    <p>Each reply gets at most 10 rounds with the model, so a model stuck in a loop can&rsquo;t run forever: tools can run in the first nine, and the tenth is sent without tools so the model can wrap up. This error means it asked for them anyway, and those calls weren&rsquo;t run. Either it was stuck, or the task needs more steps than that. Send a follow-up (&ldquo;continue&rdquo;) to give it another 10 rounds, or break the task into smaller requests. With the file tools, pointing it at the right files up front - or putting that in <code>LOACHFILE.md</code> - saves rounds spent searching.</p>
+    <h2 id="tool-turn-limit">&ldquo;Paused at this chat&rsquo;s limit of tool rounds&rdquo;</h2>
+    <p class="problem-statement">A reply ends with this note and a <strong>Continue</strong> button while the task isn&rsquo;t finished. (Loach 1.7 and earlier ended such a reply with the error &ldquo;Stopped after 10 tool-use turns&rdquo; instead.)</p>
+    <p>Each reply gets a limited number of rounds with the model - 10 unless the chat&rsquo;s agent says otherwise - so a model stuck in a loop can&rsquo;t run forever. Tools can run in every round but the last; that one goes out without tools, with a note asking the model to say what it found, what it did and what is left. The reply keeps everything it did. From here:</p>
+    <ul>
+      <li>Press <strong>Continue</strong> to let it carry on with a fresh set of rounds. The reply&rsquo;s tool calls and results go back with that message, so it doesn&rsquo;t start over. Typing &ldquo;continue&rdquo; yourself does the same.</li>
+      <li>If it pauses again on the same step, it&rsquo;s probably stuck: ask it what&rsquo;s going wrong instead, or break the task into smaller requests.</li>
+      <li>If the reply reads as finished, it probably is - the note appears whenever the model answers in its last round - and there is nothing to continue.</li>
+      <li>For tasks that regularly need more, run the chat as an <a href="../features/agents.html#create">agent</a> with a higher <strong>Max tool rounds</strong> (1 to 50), set in the agent&rsquo;s editor under <strong>Agents &amp; Skills &rarr; Agents</strong>. A chat with no agent, or a built-in one, always gets 10.</li>
+      <li>A <a href="../features/sub-agents.html">sub-agent</a>&rsquo;s rounds come out of the same reply&rsquo;s count - see <a href="agents-skills.html#no-delegation">sub-agent troubleshooting</a>.</li>
+      <li>With the file tools, pointing the model at the right files up front - or putting that in the folder&rsquo;s <code>LOACHFILE.md</code>, or the <code>CLAUDE.md</code> or <code>AGENTS.md</code> Loach <a href="../features/work-in-folders.html#other-agents-files">falls back to</a> - saves rounds spent searching.</li>
+    </ul>
+    <p>The <strong>Continue</strong> button shows only on the chat&rsquo;s last reply, and not while a reply is running. <a href="../features/tool-use.html#rounds">Tool use</a> explains rounds in full.</p>
+
+    <h2 id="tool-results-forgotten">A follow-up runs the same tools again, or the model forgot what one returned</h2>
+    <p class="problem-statement">Later in a chat the model repeats a tool call it already made, or no longer knows what an earlier result said.</p>
+    <p>Tool calls and results <a href="../features/tool-use.html#carry-over">carry over</a> to your later messages, but not without limit: only the four most recent replies that used tools send theirs back, the newest in more detail than the older ones, and long results are shortened. On top of that, when a request would outgrow the model&rsquo;s context window, Loach <a href="../features/tool-use.html#trimming">shortens and then drops the oldest tool results</a> first - never anything you or the model wrote.</p>
+    <ul>
+      <li>Ask the model to run the tool again when it needs the full result; that is what the shortened copies tell it to do.</li>
+      <li>Give long tool tasks more room: raise <strong>Context Length</strong> in the chat&rsquo;s Parameters, or turn off tools you don&rsquo;t use in <strong>Settings &rarr; Tools</strong> - their definitions take up part of the window on every message.</li>
+      <li>With an OpenAI-compatible provider, Loach can&rsquo;t read the server&rsquo;s context window and assumes 32K. Set the chat&rsquo;s <strong>Context Length</strong> to the model&rsquo;s real window and long tool tasks keep more of their results.</li>
+    </ul>
+
+    <h2 id="plan-missing">The plan checklist doesn&rsquo;t appear</h2>
+    <p class="problem-statement">The model works through a task of several steps, but no <strong>Plan</strong> card shows above the message box.</p>
+    <ul>
+      <li><strong>Settings &rarr; Tools &rarr; Plan checklist</strong> is off. It is on by default.</li>
+      <li>The chat has no other tools. The checklist is only offered beside other tools, so a chat with none never gets it - nor does <strong>Private Chat</strong>.</li>
+      <li>The chat runs as an agent with its own tool list, and <code>update_plan</code> isn&rsquo;t ticked on it.</li>
+      <li>The model chose not to keep one. It is told to skip the checklist for quick, single-step requests, and small models don&rsquo;t always reach for it - asking (&ldquo;make a plan first&rdquo;) helps.</li>
+      <li>You closed it with <strong>&times;</strong> - it stays closed until the model changes the plan - or every step is done, which removes the card once the reply ends.</li>
+    </ul>
+    <p>See <a href="../features/tool-use.html#plan">the plan checklist</a>.</p>
 
     <h2 id="tools-unsupported">&ldquo;&hellip; does not support tools&rdquo; after turning a tool on</h2>
     <p class="problem-statement">Every message to a local model now fails with an Ollama error ending in &ldquo;does not support tools&rdquo;.</p>
-    <p>Loach sends the tools you switched on - <a href="../features/built-in-tools.html">built-in tools</a>, enabled <a href="../features/mcp.html">MCP servers</a>, a chat&rsquo;s <a href="../features/work-in-folders.html">working folder</a> - with every request outside Private Chat, whatever the model. A model without tool calling can&rsquo;t take them, and Ollama refuses the request. Switch the chat to a model that supports tools (its page in the Ollama library lists them, and <code>ollama show &lt;model&gt;</code> prints <code>tools</code> under Capabilities), or turn the tools off in <strong>Settings &rarr; Tools</strong> and <strong>Settings &rarr; MCP</strong>. <a href="../features/web-fetch.html">Web fetch</a> doesn&rsquo;t count: it isn&rsquo;t a tool the model calls, so it works with any model.</p>
+    <p>Loach sends the tools you switched on - <a href="../features/built-in-tools.html">built-in tools</a>, enabled <a href="../features/mcp.html">MCP servers</a>, a chat&rsquo;s <a href="../features/work-in-folders.html">working folder</a>, <a href="../features/run-scripts.html">Run scripts</a>, and <a href="../features/skills.html">skills</a> once <strong>Use skills</strong> is on with at least one skill enabled - with every request outside Private Chat, whatever the model. A model without tool calling can&rsquo;t take them, and Ollama refuses the request. Switch the chat to a model that supports tools (its page in the Ollama library lists them, and <code>ollama show &lt;model&gt;</code> prints <code>tools</code> under Capabilities), or turn the tools off in <strong>Settings &rarr; Tools</strong>, <strong>Settings &rarr; MCP</strong> and <strong>Agents &amp; Skills &rarr; Skills</strong>. <strong>Plan checklist</strong> and <strong>Sub-agents</strong> can stay on: they are only sent beside other tools - except in a chat whose own agent has a sub-agent ticked in its tool list, or when you type <code>/delegate</code>, which send the hand-off tool on its own. <a href="../features/web-fetch.html">Web fetch</a> doesn&rsquo;t count: it isn&rsquo;t a tool the model calls, so it works with any model.</p>
 
     <h2 id="private-chat-tools">The model can&rsquo;t use tools in Private Chat</h2>
     <p class="problem-statement">A model that calls tools in regular chats says it has none in Private Chat.</p>
-    <p>By design: <a href="../features/private-chat.html">Private Chat</a> offers no tools at all - no MCP servers, which could carry the conversation off your machine, and no <a href="../features/built-in-tools.html">built-in tools</a>, since the overlay has nowhere to show a call or a PDF one makes. Use a regular chat for tool work.</p>
+    <p>By design: <a href="../features/private-chat.html">Private Chat</a> offers no tools at all - no MCP servers, which could carry the conversation off your machine, and no <a href="../features/built-in-tools.html">built-in tools</a>, since the overlay has nowhere to show a call or a PDF one makes. That goes for working folders, scripts, skills, the plan checklist and sub-agents too. Use a regular chat for tool work.</p>
+
+    <h2 id="agent-tools">A chat that runs as an agent is missing a tool</h2>
+    <p class="problem-statement">A tool that works in other chats isn&rsquo;t offered in a chat that has an agent picked.</p>
+    <p>An <a href="../features/agents.html#create">agent</a> set to <strong>Only selected</strong> tools gets just the ones ticked in its editor (<strong>Agents &amp; Skills &rarr; Agents</strong>), and Settings still has the last word: a tool that is switched off stays off even when ticked.</p>
+    <ul>
+      <li>No MCP tool ticked - the chat skips MCP altogether: a message sent there doesn&rsquo;t list the servers&rsquo; tools or wait for them.</li>
+      <li>None of the eight file tools ticked - the chat&rsquo;s folder is left out of the turn: no file tools and no project instructions.</li>
+      <li><code>run_script</code> or <code>update_plan</code> not ticked - no scripts, or no plan checklist, in that agent&rsquo;s chats.</li>
+      <li>A skill not ticked - the model isn&rsquo;t offered it there, unless the agent preloads it or the chat already has it loaded.</li>
+    </ul>
+    <p>Tick what the agent needs, switch it to <strong>All tools</strong>, or pick <strong>No agent</strong> for the chat. <a href="../features/web-fetch.html">Web fetch</a> is never affected: it isn&rsquo;t a tool the model calls.</p>
 
     <h2 id="workspace-folder">Can&rsquo;t add a folder, or the model doesn&rsquo;t use it</h2>
-    <p class="problem-statement"><strong>Add directory</strong> is greyed out or refuses the folder, or the model says it has no file tools.</p>
+    <p class="problem-statement"><strong>Work in directory</strong> is greyed out or refuses the folder, or the model says it has no file tools.</p>
     <ul>
       <li><em>Send a message first to start this chat</em> - you&rsquo;re on a Space&rsquo;s page, whose message box starts a new chat. Send the first message, then add the folder in the chat that opens.</li>
       <li><em>Wait for the reply to finish</em> - the folder can&rsquo;t be changed or removed while a reply is running in the chat.</li>
       <li>&ldquo;Pick a project folder rather than a whole drive&rdquo; or &ldquo;That&rsquo;s Loach&rsquo;s own data folder&rdquo; - those two are refused on purpose; pick the project&rsquo;s own folder.</li>
-      <li>The &ldquo;Working in&rdquo; notice is amber and says <strong>tools off</strong> - <strong>Settings &rarr; Tools &rarr; Workspace files</strong> was switched off. Turn it back on; while it&rsquo;s off, the model gets neither the tools nor <code>LOACHFILE.md</code>.</li>
+      <li>The &ldquo;Working in&rdquo; notice is amber and says <strong>tools off</strong> - <strong>Settings &rarr; Tools &rarr; Workspace files</strong> was switched off. Turn it back on; while it&rsquo;s off, the model gets neither the tools nor the folder&rsquo;s project instructions. A folder that came from the chat&rsquo;s agent, rather than one you picked, doesn&rsquo;t switch the tools on for you.</li>
       <li>&ldquo;The folder no longer exists - pick it again&rdquo; - the folder was moved or deleted. Choose <strong>+ &rarr; Change directory</strong> and pick it again.</li>
+      <li>The chat runs as an agent with none of the file tools on its list - the folder is left out entirely. See <a href="#agent-tools">the entry above</a>.</li>
       <li>The model still ignores the folder - it has to support tool calling, and <strong>Private Chat</strong> never gets a folder.</li>
+      <li>The model doesn&rsquo;t follow the folder&rsquo;s <code>CLAUDE.md</code> or <code>AGENTS.md</code> - Loach reads one only when the folder&rsquo;s root has no usable <code>LOACHFILE.md</code>, only from the root, and only while <strong>Settings &rarr; Tools &rarr; Use CLAUDE.md or AGENTS.md</strong> is on. The badge on the &ldquo;Working in&rdquo; notice names the file in use. See <a href="../features/work-in-folders.html#other-agents-files">project instructions</a>.</li>
     </ul>
 
     <h2 id="windows-names">The model can&rsquo;t use a file or folder name on Windows</h2>
     <p class="problem-statement">A file tool refuses a path with &ldquo;contains <code>:</code>&rdquo;, &ldquo;ends with a dot or a space&rdquo;, &ldquo;is a device name Windows reserves&rdquo; or &ldquo;reaches &hellip; by its Windows short (8.3) name&rdquo;.</p>
-    <p>Those names are refused on purpose: a <code>:</code> names a hidden data stream, and <code>CON</code>, <code>nul.txt</code> or a trailing dot would be created as files that Explorer and most tools can&rsquo;t open or delete. Ask the model to pick another name. A short name such as <code>PROGRA~1</code> or <code>IMPORT~1.MD</code> is refused when it stands for a longer one, because the approval card would name a different file from the one that changes - ask the model to use the full name, which <code>list_directory</code> shows. (On every platform, a name with a control or text-direction character is refused too, because it can make the approval card show a different name than the one written.)</p>
+    <p>Those names are refused on purpose: a <code>:</code> names a hidden data stream, and <code>CON</code>, <code>nul.txt</code> or a trailing dot would be created as files that Explorer and most tools can&rsquo;t open or delete. Ask the model to pick another name. A short name such as <code>PROGRA~1</code> or <code>IMPORT~1.MD</code> is refused when it stands for a longer one, because the approval card would name a different file from the one that changes - ask the model to use the full name, which <code>list_directory</code> shows. (On every platform, a name with a control, invisible or text-direction character is refused too - &ldquo;contains a control, invisible or text-direction character&rdquo; - because it can make the approval card show a different name than the one written. That includes an emoji built with a joiner or a variation selector.)</p>
 
     <h2 id="workspace-edit-refused">A file write or edit is refused</h2>
     <p class="problem-statement">The model&rsquo;s file change fails, and the tool-call entry shows why.</p>
@@ -363,7 +432,7 @@
       <li>&ldquo;<code>old_text</code> does not appear&rdquo; or &ldquo;appears N times&rdquo; - the snippet must match the file exactly once (or the model must ask to replace every occurrence). The model can re-read the file and try again with more context.</li>
       <li>&ldquo;is stored as windows-1250, which has no way to write &hellip;&rdquo; (or another encoding) - files keep their encoding, and the new text has a character it can&rsquo;t store. Ask for plain characters, or convert the file to UTF-8 yourself.</li>
       <li>&ldquo;doesn&rsquo;t decode cleanly&rdquo; - some of the file&rsquo;s bytes don&rsquo;t read correctly in the encoding Loach detected, so writing it back would corrupt them. It can still be read, just not edited.</li>
-      <li>&ldquo;the file is read-only&rdquo; - clear the read-only attribute if you want the model to change it.</li>
+      <li>&ldquo;the file is read-only&rdquo; - the file has the read-only attribute, or your account isn&rsquo;t allowed to write it (a file owned by another user, say). Clear the attribute or fix its permissions if you want the model to change it.</li>
       <li>&ldquo;resolves outside the workspace&rdquo; or &ldquo;a link that doesn&rsquo;t resolve&rdquo; - the path goes through a symbolic link that leaves the folder or points nowhere, which the sandbox refuses.</li>
       <li>&ldquo;already exists - move_file never overwrites&rdquo; - delete or rename the target first.</li>
       <li>&ldquo;is 5.2 MB; read_file handles files up to 4.0 MB&rdquo; (or &ldquo;is over 4.0 MB&rdquo;) and the like - <code>read_file</code> and <code>edit_file</code> handle files up to 4 MB, and the model can use <code>search_files</code> to find the lines it needs in a bigger one. A write may be at most 1 MB, and one edit may grow a file by at most 1 MB.</li>
@@ -374,9 +443,9 @@
         <span class="label">Previous</span>
         <span class="title">&larr; Attachments</span>
       </a>
-      <a href="spaces-memory.html" class="next">
+      <a href="agents-skills.html" class="next">
         <span class="label">Next</span>
-        <span class="title">Spaces &amp; memory &rarr;</span>
+        <span class="title">Agents, skills &amp; scripts &rarr;</span>
       </a>
     </div>
 

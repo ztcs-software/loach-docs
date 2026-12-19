@@ -21,15 +21,15 @@ loach-docs/
 │   ├── tech-stack.html
 │   ├── faq.html
 │   ├── troubleshooting.html            # Overview that links to troubleshooting/*.html
-│   ├── features/                       # 39 per-feature subpages
+│   ├── features/                       # 43 per-feature subpages
 │   │   ├── app-lock.html
 │   │   ├── attachments.html
-│   │   ├── … (36 more)
+│   │   ├── … (40 more)
 │   │   └── web-fetch.html
-│   └── troubleshooting/                # 14 per-topic troubleshooting subpages
+│   └── troubleshooting/                # 15 per-topic troubleshooting subpages
 │       ├── app-lock.html
 │       ├── appearance.html
-│       ├── … (10 more)
+│       ├── … (11 more)
 │       └── web-fetch-mcp.html
 ├── assets/
 │   ├── css/styles.css                  # All styling; theme tokens at the top

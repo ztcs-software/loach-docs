@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -268,7 +273,7 @@
     <p class="lead">Loach is a chat client, not a model. Out of the box it speaks two protocols: <strong>Ollama</strong> for local models running on your machine, and any <strong>OpenAI-compatible</strong> endpoint for hosted or self-hosted services. You can keep both wired up at once and switch between them at will.</p>
 
     <h2 id="local-ollama">Local: Ollama</h2>
-    <p>The default backend. Loach talks to an <code>ollama serve</code> process over HTTP and probes it as soon as the app starts, so the models you&rsquo;ve pulled are in the model picker without a refresh. The picker checks again whenever you change a base URL or key, and has its own refresh button. If Ollama is not running, the picker lists it as <strong>Not running</strong> and offers to start it for you (see below); the Models tab shows the connection error.</p>
+    <p>The default backend. Loach talks to an <code>ollama serve</code> process over HTTP and probes it as soon as the app starts, so the models you&rsquo;ve pulled are in the model picker without a refresh. The picker checks again whenever you change a base URL or key, and has its own refresh button. If Ollama is not running, the picker lists it as <strong>Not running</strong> and offers to start it for you (see below); the <a href="model-management.html">Models page</a> shows the connection error.</p>
     <p>When the chosen model supports them, streaming, multimodal images and thinking-mode reasoning are passed through to the daemon without extra configuration. By default Loach looks for Ollama at <code>http://localhost:11434</code> - change the <strong>Ollama base URL</strong> in <strong>Settings &rarr; Providers</strong> if it lives on another machine or port.</p>
 
     <h2 id="start-ollama">Starting Ollama from Loach</h2>
@@ -282,14 +287,15 @@
 
     <h2 id="cloud-openai">Cloud or self-hosted: OpenAI-compatible</h2>
     <p>Any endpoint that implements the OpenAI <code>/chat/completions</code> API works. That includes the real OpenAI API, plus vLLM, LM Studio, LiteLLM, OpenRouter, Groq and other proxies. Set the <strong>API base URL</strong> and <strong>OpenAI API key</strong> in <strong>Settings &rarr; Providers</strong>; the key is optional for local servers such as llama.cpp, LM Studio and vLLM.</p>
-    <p>A <strong>presets dropdown</strong> at the end of the base URL field one-clicks the URL to the documented endpoint for OpenAI, llama.cpp (<code>llama-server</code>), LM Studio, vLLM, or LiteLLM - handy when you switch between local proxies and hosted services.</p>
+    <p>Both base URL fields save when you pause typing, click away or close Settings, with stray spaces removed. A value that isn&rsquo;t a full <code>http://</code> or <code>https://</code> URL is not saved, and a line under the field says so (&ldquo;Enter a full URL, starting with http:// or https://.&rdquo;). <strong>Clear</strong>, next to the key field, asks before it removes the stored key, because Loach can&rsquo;t show it to you again.</p>
+    <p>A <strong>presets dropdown</strong> at the end of the base URL field one-clicks the URL to the documented endpoint for OpenAI, llama.cpp (<code>llama-server</code>, on port 9931), LM Studio, vLLM, or LiteLLM - handy when you switch between local proxies and hosted services.</p>
     <p>The catalog is fetched with the saved key - or without one when the base URL points somewhere other than the OpenAI default, since local servers accept keyless requests. With the default URL and no key, Loach skips the catalog request instead of collecting 401s, and clearing the key empties the API model list so the pickers never offer a model that can only fail at send time.</p>
     <p>API keys are saved into the OS credential store (Windows Credential Manager, macOS Keychain or the Linux Secret Service), not written into the SQLite database, and never handed to the app&rsquo;s web view - the Settings field only shows whether a key is stored. The key is sent only over <code>https://</code>, or over <code>http://</code> to this computer; an <code>http://</code> server elsewhere on your network gets requests without it. Windows Credential Manager can&rsquo;t hold a key longer than 1,280 characters, so Loach refuses one up front (&ldquo;OpenAI API key is unusually long &hellip; - refusing to store&rdquo;). On Linux, a Secret Service that wasn&rsquo;t running yet when Loach first needed it is connected on the next save or read, without a restart; until then a local server&rsquo;s catalog is still listed, as if no key were stored.</p>
     <p>Some servers need special handling, which Loach does on its own:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Reasoning models</strong> - OpenAI&rsquo;s o-series and GPT-5 refuse <code>max_tokens</code> and any non-default <code>temperature</code>. When a server turns a request down with a 400 that names a field Loach set itself, Loach resends it with <code>max_completion_tokens</code> in place of <code>max_tokens</code>, or without the refused field (temperature, top-p, the penalties or the seed). Each field is retried once per reply and remembered only for that reply, so every new message goes through the refusal again before the answer starts.</li>
       <li><strong class="feat-name">Reasoning text</strong> - reasoning a server streams as <code>reasoning_content</code>, or as <code>reasoning</code> (Ollama&rsquo;s <code>/v1</code>, OpenRouter, newer vLLM), shows as the reply&rsquo;s thinking block, even though the Thinking toggle stays off on these chats.</li>
-      <li><strong class="feat-name">Context window</strong> - these servers don&rsquo;t report their window and ignore <code>num_ctx</code>, so Loach assumes 32K (32,768 tokens) unless the chat sets a <a href="parameters.html#ref-length">Context Length</a>. The figure only sizes <a href="library.html#source-modes">Library sources</a> and the <a href="context-compaction.html#usage-bar">context bar</a>; it&rsquo;s never sent.</li>
+      <li><strong class="feat-name">Context window</strong> - these servers don&rsquo;t report their window and ignore <code>num_ctx</code>, so Loach assumes 32K (32,768 tokens) unless the chat sets a <a href="parameters.html#ref-length">Context Length</a>. The figure is never sent; Loach uses it to size <a href="library.html#source-modes">Library sources</a> and the <a href="context-compaction.html#usage-bar">context bar</a>, and to decide how much of a reply&rsquo;s earlier tool results to keep during a long tool task (see <a href="tool-use.html#trimming">Tool use</a>), so set it to your model&rsquo;s real window. The <a href="parameters.html#default-context-length">Default context length</a> setting is for Ollama and has no effect here.</li>
     </ul>
 
     <h2 id="test-connection">Test connection</h2>
@@ -298,15 +304,16 @@
       <li><strong class="feat-name">Ollama</strong> - queries <code>/api/tags</code> and reports <strong>Connected</strong> with the number of models available, or <strong>Connection failed</strong> with the error.</li>
       <li><strong class="feat-name">OpenAI-compatible</strong> - calls the endpoint&rsquo;s <code>/models</code> listing with the stored key and reports the model count or the error. Disabled while there is an unsaved key still in the input (&ldquo;Save the key first, then test.&rdquo;).</li>
     </ul>
-    <p>A failed test adds a hint under the raw error when it recognises the cause: an unreachable server, a URL that doesn&rsquo;t parse, an unauthorized key, a <code>/models</code> path that wasn&rsquo;t found, or a blocked link-local address. The Ollama test sends no credentials, so there a 401 or 403 points at a proxy in front of Ollama that asks for a login (aim Loach at Ollama directly), and a 404 means <code>/api/tags</code> wasn&rsquo;t found - use the server&rsquo;s address without a path, such as <code>http://localhost:11434</code> rather than <code>&hellip;/v1</code> or <code>&hellip;/api</code>.</p>
+    <p>A failed test adds a hint under the raw error when it recognises the cause: an unreachable server, a URL that doesn&rsquo;t parse, an unauthorized key, a key Loach held back because the URL is plain <code>http://</code> to another machine (&ldquo;Loach doesn&rsquo;t send your API key over plain http:// to another machine. Use an https:// address for this server.&rdquo;), a <code>/models</code> path that wasn&rsquo;t found, or a blocked link-local address. The Ollama test sends no credentials, so there a 401 or 403 points at a proxy in front of Ollama that asks for a login (aim Loach at Ollama directly), and a 404 means <code>/api/tags</code> wasn&rsquo;t found - use the server&rsquo;s address without a path, such as <code>http://localhost:11434</code> rather than <code>&hellip;/v1</code> or <code>&hellip;/api</code>.</p>
 
     <h2 id="model-picker">The model picker</h2>
     <p>Every chat has a model dropdown in its header, labelled with the current model and provider. It lists both providers&rsquo; catalogs grouped by provider: <strong>Ollama</strong>, with a green tick when it&rsquo;s running or an amber warning when it isn&rsquo;t, and <strong>API</strong>, which lists every model the endpoint returns (or <strong>Not connected</strong> when there is no key). A long list scrolls, and typing a model&rsquo;s first letters jumps to it. With no Ollama models and no API key, a <strong>Configure providers&hellip;</strong> entry opens <strong>Settings &rarr; Providers</strong>. Picking a model:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Persists onto the chat</strong> - reloading the app remembers which model that chat last used.</li>
       <li><strong class="feat-name">Updates the &ldquo;most recent&rdquo; pair</strong> - used by <a href="default-model.html">Default model &rarr; Use most recent</a> when starting fresh chats.</li>
-      <li><strong class="feat-name">Unloads the old model</strong> - for Ollama, the previous model is released from VRAM and the new one&rsquo;s parameter cache is warmed for the parameters sidebar.</li>
+      <li><strong class="feat-name">Unloads the old model</strong> - for Ollama, the previous model is released from VRAM, unless a reply that is running or queued in any chat still uses it, and the new one&rsquo;s parameter cache is warmed for the parameters sidebar.</li>
     </ul>
+    <p>Picking an <a href="agents.html#what-applies">agent</a> that has a model of its own switches the chat to that model too, without changing your &ldquo;most recent&rdquo; one. A chat that has no model yet says so under its greeting - <em>No model yet - pick one above, download one, or connect a provider.</em> - with <strong>Get a model</strong> (the Models page) and <strong>Connect a provider</strong> (<strong>Settings &rarr; Providers</strong>) buttons.</p>
     <p>You can also switch from the composer: <code>/model &lt;name&gt;</code> takes an exact name or a unique part of one - write <code>ollama/&lt;name&gt;</code> or <code>openai/&lt;name&gt;</code> when both providers serve the same id - a bare <code>/model</code> opens this picker, and <code>/list models</code> shows what&rsquo;s available. <code>/unload</code> frees the chat&rsquo;s Ollama model from memory; it loads again with your next message. See <a href="slash-commands.html">Slash commands</a>.</p>
 
     <div class="callout note">
@@ -327,6 +334,13 @@
       <li><strong class="feat-name">Cut off mid-reply</strong> - when the server fails partway through (an Ollama runner that crashes or runs out of memory, an error from vLLM or llama-server, OpenRouter ending the reply with an error), the text so far stays and the reply ends with the warning - for example &ldquo;Ollama stopped mid-reply: &hellip;&rdquo; or &ldquo;OpenAI stream stopped mid-reply: &hellip;&rdquo; - instead of looking finished.</li>
     </ul>
     <p>Anything else is shown as the provider&rsquo;s own error text.</p>
+    <p>A reply the provider ended at a limit is not an error, but it doesn&rsquo;t pass for a finished answer either. It keeps its text and ends with a note saying which limit it hit:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Max Tokens</strong> - &ldquo;Cut off at the Max Tokens limit - raise it in Parameters (Advanced view) for a longer reply.&rdquo;</li>
+      <li><strong class="feat-name">Context window</strong> - &ldquo;Cut off: the context window is full - raise Context Length in Parameters&rdquo; on an Ollama chat, or &ldquo;- raise the model&rsquo;s context length on its server&rdquo; on an OpenAI-compatible one. When the chat sends tools, the note adds &ldquo;or turn off tools you don&rsquo;t use in Settings &rarr; Tools&rdquo;, since their definitions go out with every message.</li>
+      <li><strong class="feat-name">Tool rounds</strong> - a reply that used up its tool rounds pauses with a <strong>Continue</strong> button - see <a href="tool-use.html#rounds">Tool use</a>.</li>
+    </ul>
+    <p>Both providers report the first two the same way, so Loach tells them apart by the reply&rsquo;s length: one that stopped short of its <a href="parameters.html#ref-length">Max Tokens</a> ran out of context window.</p>
 
     <div class="page-nav">
       <a href="../features.html">

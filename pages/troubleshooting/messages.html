@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sending & receiving messages - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot stuck chats, half-streamed replies, missing thinking traces, metrics that don't match your provider, formulas shown as raw TeX, compaction that won't run, poor output quality, HTML previews that don't run and messages starting with a slash in Loach." />
+  <meta name="description" content="Troubleshoot stuck chats, replies that error out, get cut off or are interrupted, a greyed-out Send button, missing thinking traces and metrics, raw TeX, compaction that won't run, poor output, Read aloud and HTML previews in Loach." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/messages.html" />
   <meta property="og:title" content="Sending &amp; receiving messages - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot stuck chats, half-streamed replies, missing thinking traces, metrics that don't match your provider, formulas shown as raw TeX, compaction that won't run, poor output quality, HTML previews that don't run and messages starting with a slash in Loach." />
+  <meta property="og:description" content="Troubleshoot stuck chats, replies that error out, get cut off or are interrupted, a greyed-out Send button, missing thinking traces and metrics, raw TeX, compaction that won't run, poor output, Read aloud and HTML previews in Loach." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sending &amp; receiving messages - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot stuck chats, half-streamed replies, missing thinking traces, metrics that don't match your provider, formulas shown as raw TeX, compaction that won't run, poor output quality, HTML previews that don't run and messages starting with a slash in Loach." />
+  <meta name="twitter:description" content="Troubleshoot stuck chats, replies that error out, get cut off or are interrupted, a greyed-out Send button, missing thinking traces and metrics, raw TeX, compaction that won't run, poor output, Read aloud and HTML previews in Loach." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Sending & receiving messages - Troubleshooting",
-      "description": "Troubleshoot stuck chats, half-streamed replies, missing thinking traces, metrics that don't match your provider, formulas shown as raw TeX, compaction that won't run, poor output quality, HTML previews that don't run and messages starting with a slash in Loach.",
+      "description": "Troubleshoot stuck chats, replies that error out, get cut off or are interrupted, a greyed-out Send button, missing thinking traces and metrics, raw TeX, compaction that won't run, poor output, Read aloud and HTML previews in Loach.",
       "url": "https://docs.loach.dev/pages/troubleshooting/messages.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -281,9 +286,30 @@
 
     <h2 id="reply-half-error">The reply stopped halfway and shows an error</h2>
     <p class="problem-statement">A streaming reply errored, and the bubble ends with an italic error line starting with &#9888;.</p>
-    <p>Whatever streamed before the failure is kept - open the message&rsquo;s <code>&hellip;</code> menu and use <strong>Copy message</strong> if you want to preserve it. To get a full answer, send the same prompt again, or click <strong>Regenerate</strong> in the same menu if it&rsquo;s there (it&rsquo;s offered on the last reply only). If errors repeat, see <a href="providers-connections.html">Providers &amp; connections</a> or <a href="performance.html">Performance &amp; VRAM</a>.</p>
+    <p>Whatever streamed before the failure is kept - open the message&rsquo;s <code>&hellip;</code> menu and use <strong>Copy message</strong> if you want to preserve it. To get a full answer, send the same prompt again, or click <strong>Regenerate</strong> in the same menu if it&rsquo;s there (it&rsquo;s offered on the last reply only). The error line itself isn&rsquo;t sent back to the model with the rest of the chat. If errors repeat, see <a href="providers-connections.html">Providers &amp; connections</a> or <a href="performance.html">Performance &amp; VRAM</a>.</p>
     <p>An error line saying the reply <em>stopped mid-reply</em> means the server itself broke off partway: Ollama&rsquo;s model runner crashed or ran out of memory, or an OpenAI-compatible server sent an error in the middle of the stream. The text after the colon is the reason, when the server gave one.</p>
-    <p>A reply you stopped yourself, or one cut short by <strong>Respond now</strong>, also keeps its partial text but gets no error line.</p>
+    <p>A reply you stopped yourself, or one cut short by <strong>Respond now</strong>, also keeps its partial text but gets no error line. A line that starts with <em>Cut off</em>, <em>Paused</em> or <em>Reply interrupted</em> isn&rsquo;t an error from the provider - see the next entry.</p>
+
+    <h2 id="reply-cut-off">The reply ends with a &ldquo;Cut off&rdquo;, &ldquo;Paused&rdquo; or &ldquo;Reply interrupted&rdquo; line</h2>
+    <p class="problem-statement">A reply stops short, and its last line - in italics, after a &#9888; - says it was cut off, paused or interrupted.</p>
+    <p>The line names what ended the reply, and each one has its own fix:</p>
+    <ul>
+      <li><strong>&ldquo;Cut off at the Max Tokens limit&rdquo;.</strong> The reply reached the chat&rsquo;s <strong>Max Tokens</strong>. Raise it in the <strong>Parameters</strong> panel&rsquo;s <strong>Advanced</strong> view. On a thinking model the limit covers the reasoning too, so a long chain of thought can leave little room for the answer.</li>
+      <li><strong>&ldquo;Cut off: the context window is full&rdquo;.</strong> The prompt and the reply share the context window, and together they filled it; raising Max Tokens won&rsquo;t help. Raise <strong>Context Length</strong> in the Parameters panel - on an OpenAI-compatible chat, raise the model&rsquo;s context length on its server instead - or switch off tools you don&rsquo;t use in <strong>Settings &rarr; Tools</strong>: every enabled tool&rsquo;s definition goes out with each message, and many of them can take most of a small window. See <a href="../features/context-compaction.html#cut-off">When the window fills up</a>.</li>
+      <li><strong>&ldquo;Paused at this chat&rsquo;s limit of tool rounds&rdquo;.</strong> The model used up its tool rounds. Press <strong>Continue</strong> under the reply to let it carry on. See <a href="web-fetch-mcp.html#tool-turn-limit">Tools, MCP &amp; folders</a>.</li>
+      <li><strong>&ldquo;Reply interrupted - Loach closed before it finished&rdquo;.</strong> Loach quit, crashed or restarted for an update while the reply was streaming. A reply is saved as it streams, so the text that had arrived and the tools it had run are still there. A tool call tagged <strong>Interrupted</strong> may or may not have completed - check its effect, such as a file it was writing, before running it again. Then send the prompt again, or use <strong>Regenerate</strong>.</li>
+      <li><strong>&ldquo;Stopped before replying.&rdquo;</strong> You stopped the reply before any text arrived. <strong>Regenerate</strong> in its <code>&hellip;</code> menu asks again.</li>
+    </ul>
+    <p>None of these lines is sent back to the model. See <a href="../features/markdown.html#reply-notes">Notes at the end of a reply</a>.</p>
+
+    <h2 id="send-disabled">The Send button is greyed out, or a message won&rsquo;t send</h2>
+    <p class="problem-statement">The send button can&rsquo;t be pressed, or pressing it puts your text back with a message under the box.</p>
+    <ul>
+      <li><strong>Nothing to send.</strong> With the message box empty and no file attached, the button is grey and its tooltip reads <em>Type a message to send</em>.</li>
+      <li><strong>The chat is waiting in the queue.</strong> A chat holds one prompt at a time. The tooltip reads <em>This chat already has a prompt waiting. Cancel it or wait for it to run before sending another.</em> - see <a href="#stuck-waiting">the first entry</a>.</li>
+      <li><strong>A reply is streaming.</strong> The button is a stop button until the reply ends. Stop it, or wait, then send.</li>
+      <li><strong>&ldquo;No model selected. Pick one from the model dropdown.&rdquo;</strong> The chat has no model. Pick one in the chat header; your draft is put back so nothing is lost. A new chat without a model says so on its welcome screen and offers <strong>Get a model</strong>, which opens the Models page, and <strong>Connect a provider</strong>, which opens <strong>Settings &rarr; Providers</strong>.</li>
+    </ul>
 
     <h2 id="no-thinking-trace">I see no &ldquo;thinking&rdquo; trace even though the model supports reasoning</h2>
     <p class="problem-statement">A reasoning model is selected but no thinking block appears above the answer.</p>
@@ -298,7 +324,7 @@
     <p>Which case it is:</p>
     <ul>
       <li><strong>Broken TeX renders as its own source</strong> on purpose, with the parse error on hover - that keeps a half-typed formula quiet while it streams rather than flashing an error. Hover it to see what KaTeX objected to.</li>
-      <li><strong><code>$&hellip;$</code> didn&rsquo;t typeset.</strong> Single dollars are treated as currency unless the span reads as math: it has to hug both delimiters, stay on one line and under 200 characters, not follow a word character, and not be chased by a digit. &ldquo;$5 and $10&rdquo; and &ldquo;US$5&rdquo; stay prose by design. Ask the model for <code>$$&hellip;$$</code>, <code>\(&hellip;\)</code> or a <code>```math</code> fence if you need the ambiguous case.</li>
+      <li><strong><code>$&hellip;$</code> didn&rsquo;t typeset.</strong> Single dollars are treated as currency unless the span reads as math: it has to hug both delimiters, stay on one line and within 200 characters, not follow a word character, and not be chased by a digit. &ldquo;$5 and $10&rdquo; and &ldquo;US$5&rdquo; stay prose by design. Ask the model for <code>$$&hellip;$$</code>, <code>\(&hellip;\)</code> or a <code>```math</code> fence if you need the ambiguous case.</li>
       <li><strong>Nothing renders at all.</strong> Math is always on, with no setting to find, so this is more likely a delimiter the model didn&rsquo;t emit - check the raw text via <strong>Copy message</strong>. Math inside backticks or a code fence (such as <code>```latex</code>) stays code on purpose; only <code>```math</code> fences typeset.</li>
     </ul>
     <p>See <a href="../features/math.html">LaTeX math</a> for the full rules.</p>
@@ -306,7 +332,7 @@
     <h2 id="missing-stats">The metrics chip is missing or doesn&rsquo;t match my provider</h2>
     <p class="problem-statement">A reply has no tokens-per-second chip, or its token count or speed doesn&rsquo;t line up with what the backend or your provider&rsquo;s dashboard reports.</p>
     <ul>
-      <li><strong>No chip at all.</strong> The chip appears only once a reply finishes. Replies you stopped, ones cut short by <strong>Respond now</strong>, and ones that ended in an error don&rsquo;t get one.</li>
+      <li><strong>No chip at all.</strong> The chip appears only once a reply finishes. Replies you stopped, ones cut short by <strong>Respond now</strong>, and ones that ended in an error don&rsquo;t get one. A reply that ended at a limit - a <em>Cut off</em> or <em>Paused</em> line - does.</li>
       <li><strong>Different token count.</strong> The chip counts <strong>completion tokens only</strong> - not the prompt. Ollama reports the count itself; OpenAI-compatible endpoints only do so when they honour Loach&rsquo;s request for a usage report. Older proxies ignore it, and Loach then counts streamed chunks as an approximation.</li>
       <li><strong>Different speed.</strong> When the backend reports no timing of its own (always the case on OpenAI-compatible endpoints), the rate is worked out from the wall clock, so it includes model loading and prompt processing.</li>
     </ul>
@@ -316,7 +342,7 @@
     <p class="problem-statement">The <strong>Compact context</strong> button in the context-usage popover is disabled, or compacting shows an error.</p>
     <ul>
       <li><strong>Greyed out.</strong> The button needs at least six messages that haven&rsquo;t been compacted yet <em>and</em> a quarter of the context window in use. <code>/compact</code> only needs the six messages.</li>
-      <li><strong>&ldquo;Chat is busy&rdquo;.</strong> Wait for the chat&rsquo;s reply to finish (or for its queued prompt to run) first. Only one chat compacts at a time.</li>
+      <li><strong>&ldquo;A reply is running&rdquo;.</strong> Compaction uses the model, so it waits for every chat: let the reply that is streaming or queued - in this chat or another - finish first. Only one chat compacts at a time.</li>
       <li><strong>&ldquo;Compaction failed&rdquo;.</strong> The summary is written by the chat&rsquo;s own model, so provider errors apply; a summary that takes more than three minutes is abandoned. Nothing in the chat changes, so you can try again - or, on an Ollama chat, <strong>Expand context window</strong> in the same popover instead.</li>
     </ul>
     <p>See <a href="../features/context-compaction.html">Context &amp; compaction</a>.</p>
@@ -326,9 +352,9 @@
     <p>Open the <strong>Parameters</strong> panel. <strong>Temperature</strong>, <strong>Max Tokens</strong> and <strong>Repeat Penalty</strong> only appear in its <strong>Advanced</strong> view:</p>
     <ul>
       <li>Lower <strong>Temperature</strong> for more focused answers, raise it for more variety.</li>
-      <li>Raise <strong>Max Tokens</strong> if the answer keeps cutting off.</li>
+      <li>If the answer keeps cutting off, read its last line: it says whether the reply hit <strong>Max Tokens</strong> or filled the context window, and the two have different fixes - see <a href="#reply-cut-off">the entry above</a>.</li>
       <li>Raise <strong>Context Length</strong> if the model is forgetting earlier turns. A longer context uses more VRAM.</li>
-      <li>Increase <strong>Repeat Penalty</strong> (default 1.1; try up to 1.3) if the model loops. On an OpenAI-compatible chat, Repeat Penalty is ignored and Context Length isn&rsquo;t sent - the server decides, and Loach only sizes the context bar and Library sources by it, assuming 32k until you set the model&rsquo;s real window - so use <strong>Frequency Penalty</strong> for loops instead.</li>
+      <li>Increase <strong>Repeat Penalty</strong> (default 1.1; try up to 1.3) if the model loops. On an OpenAI-compatible chat, Repeat Penalty is ignored and Context Length isn&rsquo;t sent - the server decides, and Loach only sizes the context bar, Library sources and how much earlier tool output a reply keeps by it, assuming 32k until you set the model&rsquo;s real window - so use <strong>Frequency Penalty</strong> for loops instead.</li>
       <li>Click <strong>Reset to defaults</strong> (or <strong>Reset to model defaults</strong>) below the sliders to discard per-chat overrides and fall back to the model&rsquo;s and app defaults.</li>
     </ul>
     <p>Check the chat&rsquo;s instructions too: in a Space with its own instructions, the chat&rsquo;s <strong>Additional instructions</strong> are ignored. See <a href="../features/parameters.html#system-prompt">Per-chat instructions</a>.</p>
@@ -343,9 +369,20 @@
     </ul>
     <p>See <a href="../features/code-canvas.html#html-preview">HTML preview</a>.</p>
 
+    <h2 id="read-aloud">No &ldquo;Read aloud&rdquo; in a reply&rsquo;s menu, or it says nothing</h2>
+    <p class="problem-statement">A reply&rsquo;s <code>&hellip;</code> menu has no <strong>Read aloud</strong>, the item is greyed out, or nothing is heard.</p>
+    <ul>
+      <li><strong>Missing.</strong> <a href="../features/read-aloud.html">Read aloud</a> uses your system&rsquo;s speech engine through the app&rsquo;s web view. Where the web view offers none - some Linux builds of WebKitGTK - the item is hidden. The item is also absent on your own prompts, on a reply with no text, and in <a href="../features/private-chat.html">Private Chat</a>.</li>
+      <li><strong>Greyed out.</strong> The reply is still streaming. Wait for it to finish.</li>
+      <li><strong>&ldquo;Nothing to read aloud&rdquo;.</strong> The reply is only code or formulas, which Read aloud skips.</li>
+      <li><strong>&ldquo;Couldn&rsquo;t read aloud&rdquo;.</strong> The system&rsquo;s speech engine reported an error. Check that your system has a text-to-speech voice installed and that it works in the system&rsquo;s own settings.</li>
+      <li><strong>Silence, and the item goes back to Read aloud.</strong> The engine took the text but spoke nothing, usually because no voice is installed. Check the same settings, and your output volume. On Linux, installing a speech engine and voices for your distribution may help.</li>
+      <li><strong>It stopped by itself.</strong> Reading stops when you switch chats, leave the chat for another page such as a Space or the Library, regenerate the reply, open Private Chat or lock Loach, and when you start reading another reply.</li>
+    </ul>
+
     <h2 id="slash-text">A message starting with <code>/</code> ran a command instead of sending</h2>
     <p class="problem-statement">You typed a message that begins with <code>/</code>, and a command ran - or a <strong>Command failed</strong> notice appeared - instead of the message going to the model.</p>
-    <p>When the first word after the <code>/</code> is a <a href="../features/slash-commands.html">slash command</a>, Enter runs the command rather than sending. A command that fails - <code>/new idea</code> answers <em>/new doesn&rsquo;t take arguments.</em> - leaves your text in the message box to fix. Anything else that starts with <code>/</code>, such as a path like <code>/etc/hosts</code>, is sent as a normal message, and so is text that starts with <code>//</code> or with <code>/</code> and a space (a <code>// comment</code>): those never open the command palette. To send text that begins with a command name, put a word before the slash.</p>
+    <p>When the first word after the <code>/</code> is a <a href="../features/slash-commands.html">slash command</a>, Enter runs the command rather than sending. A command that fails - <code>/new idea</code> answers <em>/new doesn&rsquo;t take arguments.</em> - leaves your text in the message box to fix. Anything else that starts with <code>/</code>, such as a path like <code>/etc/hosts</code> or the retired <code>/persona</code> (now <code>/agent</code>), is sent as a normal message, and so is text that starts with <code>//</code> or with <code>/</code> and a space (a <code>// comment</code>): those never open the command palette. To send text that begins with a command name, put a word before the slash.</p>
     <div class="page-nav">
       <a href="providers-connections.html">
         <span class="label">Previous</span>

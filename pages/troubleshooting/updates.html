@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Updates - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, downloads that cannot be cancelled and signature failures." />
+  <meta name="description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, failed checks, downloads that cannot be cancelled and signature failures." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/updates.html" />
   <meta property="og:title" content="Updates - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, downloads that cannot be cancelled and signature failures." />
+  <meta property="og:description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, failed checks, downloads that cannot be cancelled and signature failures." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Updates - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, downloads that cannot be cancelled and signature failures." />
+  <meta name="twitter:description" content="Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, failed checks, downloads that cannot be cancelled and signature failures." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Updates - Troubleshooting",
-      "description": "Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, downloads that cannot be cancelled and signature failures.",
+      "description": "Troubleshoot Loach in-app updates: missing install buttons on Linux, password prompts on .deb and .rpm updates, stale up-to-date messages, no update notice at launch, failed checks, downloads that cannot be cancelled and signature failures.",
       "url": "https://docs.loach.dev/pages/troubleshooting/updates.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -290,13 +295,17 @@
     <ol>
   <li>The launch check is <strong>off by default</strong>. Switch on <strong>Auto-check for updates</strong> in <strong>Settings &rarr; Updates</strong>. It takes effect from the next launch, not straight away.</li>
   <li>The check is deliberately quiet: there&rsquo;s no notice when you&rsquo;re up to date, and a check that fails (offline, release server unreachable) is only logged. Use <strong>Check for updates</strong> in the same panel to see the result or the error.</li>
-  <li>With an app lock, the notice waits until you unlock; it also never appears during the onboarding wizard.</li>
-  <li>The check runs once per launch. A notice you put off with <strong>Later</strong> - or one that was showing when Loach locked - doesn&rsquo;t come back until the next launch. To install sooner, use <strong>Check for updates</strong> in <strong>Settings &rarr; Updates</strong>.</li>
+  <li>With an app lock, the notice waits until you unlock. It also never appears during the onboarding wizard, and it is held back while a <a href="../features/private-chat.html">Private Chat</a> is open - close the Private Chat and it shows.</li>
+  <li>The check runs once per launch. A notice you put off with <strong>Later</strong> doesn&rsquo;t come back until the next launch; one that was showing when Loach locked does come back when you unlock. To install sooner, use <strong>Check for updates</strong> in <strong>Settings &rarr; Updates</strong>.</li>
 </ol>
+
+    <h2 id="check-failed">&ldquo;Couldn&rsquo;t check for updates&rdquo;</h2>
+    <p class="problem-statement">Pressing <strong>Check for updates</strong> shows <em>Couldn&rsquo;t check for updates:</em> and a reason.</p>
+    <p>The check itself failed - nothing is wrong with your install, and nothing was downloaded. Loach asks GitHub&rsquo;s release server for the newest version, so the usual causes are being offline or a firewall or proxy that blocks <code>github.com</code>. Click <strong>Try again</strong> once you&rsquo;re connected. A failure while downloading or installing reads <em>Update failed:</em> instead - see <a href="#signature-fail">below</a>.</p>
 
     <h2 id="cant-cancel">I can&rsquo;t cancel an update that&rsquo;s downloading</h2>
     <p class="problem-statement">The <em>Update available</em> dialog won&rsquo;t close, or the Updates panel has no way to stop the download.</p>
-    <p>By design. Once you pick <strong>Update now</strong> or <strong>Install update</strong>, the download can&rsquo;t be stopped, and Loach restarts on its own when the update is installed - closing the dialog would only let the restart catch you by surprise. If you&rsquo;re not ready, choose <strong>Later</strong> instead and install from <strong>Settings &rarr; Updates</strong> when it suits you.</p>
+    <p>By design. Once you pick <strong>Update now</strong> or <strong>Install update</strong>, the download can&rsquo;t be stopped, and Loach restarts on its own when the update is installed - closing the dialog would only let the restart catch you by surprise. If you&rsquo;re not ready, choose <strong>Later</strong> instead and install from <strong>Settings &rarr; Updates</strong> when it suits you. Locking Loach doesn&rsquo;t stop a download either: it carries on behind the lock screen, and the progress is there again when you unlock.</p>
 
     <h2 id="signature-fail">Update download or signature fails</h2>
     <p class="problem-statement">The update starts but errors out before installing, showing <em>Update failed:</em> and a reason.</p>

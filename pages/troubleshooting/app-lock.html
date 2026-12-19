@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>App lock - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts after unlock, Loach locking itself mid-session, macOS keychain prompts, and Loach opening without the lock screen." />
+  <meta name="description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts, an unreachable system keyring, Loach locking itself mid-session, window previews after a lock, macOS keychain prompts, and Loach opening without the lock screen." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/app-lock.html" />
   <meta property="og:title" content="App lock - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts after unlock, Loach locking itself mid-session, macOS keychain prompts, and Loach opening without the lock screen." />
+  <meta property="og:description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts, an unreachable system keyring, Loach locking itself mid-session, window previews after a lock, macOS keychain prompts, and Loach opening without the lock screen." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="App lock - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts after unlock, Loach locking itself mid-session, macOS keychain prompts, and Loach opening without the lock screen." />
+  <meta name="twitter:description" content="Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts, an unreachable system keyring, Loach locking itself mid-session, window previews after a lock, macOS keychain prompts, and Loach opening without the lock screen." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "App lock - Troubleshooting",
-      "description": "Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts after unlock, Loach locking itself mid-session, macOS keychain prompts, and Loach opening without the lock screen.",
+      "description": "Troubleshoot Loach app lock: forgotten PINs, rate-limited unlocks, re-authentication prompts, an unreachable system keyring, Loach locking itself mid-session, window previews after a lock, macOS keychain prompts, and Loach opening without the lock screen.",
       "url": "https://docs.loach.dev/pages/troubleshooting/app-lock.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -266,7 +271,7 @@
   <main class="content">
     <p class="breadcrumb"><a href="../troubleshooting.html">&larr; All troubleshooting topics</a></p>
     <h1>App lock</h1>
-    <p class="lead">The app lock is a hard gate. Forgotten credentials can&rsquo;t be recovered inside the app, and several destructive commands ask for them again even after you&rsquo;ve unlocked.</p>
+    <p class="lead">The app lock is a hard gate on Loach&rsquo;s window - it doesn&rsquo;t encrypt the <a href="../privacy.html#where">files on disk</a>. Forgotten credentials can&rsquo;t be recovered inside the app, and several destructive commands ask for them again even after you&rsquo;ve unlocked.</p>
 
     <h2 id="forgot-pin">I forgot my PIN or password</h2>
     <p class="problem-statement">You can&rsquo;t unlock the app.</p>
@@ -291,13 +296,23 @@
 
     <h2 id="reauth-prompts">Changing or removing the lock asks for my current password</h2>
     <p class="problem-statement">Even though the app is unlocked, changing the lock or running a destructive command prompts for the current credentials.</p>
-    <p>This is intentional. Re-authentication is required for changing or removing the lock, <strong>Import data</strong>, <strong>Remove my data</strong> and <strong>Factory reset</strong>, so that a compromised UI process can&rsquo;t quietly disable the gate. An error starting <em>Current credentials are required</em> or <em>Current app-lock credentials are required</em> means what you typed didn&rsquo;t match.</p>
+    <p>This is intentional. Re-authentication is required for changing or removing the lock, <strong>Import data</strong>, <strong>Remove my data</strong> and <strong>Factory reset</strong>, so that a compromised UI process can&rsquo;t quietly disable the gate. An error starting <em>Current credentials are required</em> or <em>Current app-lock credentials are required</em> means what you typed didn&rsquo;t match. Each wrong try counts toward the <a href="#too-many-attempts">cool-down</a>.</p>
+
+    <h2 id="keyring-unreachable">&ldquo;Loach can&rsquo;t reach the system keyring to check the app lock&rdquo;</h2>
+    <p class="problem-statement"><strong>Import data</strong>, <strong>Remove my data</strong> or <strong>Factory reset</strong> is refused with this message, followed by the keyring&rsquo;s own error.</p>
+    <p>A lock is on record, so Loach has to check your credentials before it replaces or erases anything - and the lock&rsquo;s hash lives in the OS credential store, which didn&rsquo;t answer. Nothing was changed. Get the store working, then try again:</p>
+<ul>
+  <li><strong>Linux</strong> - start or unlock your keyring (GNOME Keyring, KWallet or another Secret Service). See <a href="providers-connections.html#linux-secret-service">Key won&rsquo;t save on Linux</a>.</li>
+  <li><strong>macOS</strong> - allow the keychain prompt (see <a href="#macos-keychain">below</a>).</li>
+  <li><strong>Windows</strong> - on a managed machine, see <a href="platform.html#windows-credman">Credential Manager restrictions</a>.</li>
+</ul>
+<p>Where nothing says a lock exists - no lock was ever set, or the desktop has no keyring service at all - these actions go ahead without the check. If you copied the data folder from another computer onto one with no keyring, the copied <code>app_lock.json</code> is what claims a lock: delete it from the <a href="../privacy.html#where">app-data folder</a> and restart Loach.</p>
 
     <h2 id="keeps-locking">Loach keeps locking itself</h2>
     <p class="problem-statement">The lock screen appears mid-session, not just at launch.</p>
     <p>One of the two auto-lock triggers is on. Both live in the <strong>Auto-lock</strong> card in <strong>Settings &rarr; Security</strong>, which only appears once a lock is configured:</p>
 <ul>
-  <li><strong>Lock after inactivity</strong> - set it to <em>Off</em>, or to a longer interval, if a 1- or 5-minute timeout is catching you while you read a long reply. Typing, clicking, scrolling, touch and moving the mouse over Loach count as activity; watching a reply stream does not.</li>
+  <li><strong>Lock after inactivity</strong> - set it to <em>Off</em>, or to a longer interval, if a 1- or 5-minute timeout is catching you while you read a long reply. Typing, clicking, scrolling, touch and moving the mouse over Loach count as activity; watching a reply stream does not. If Loach locks the instant you touch a laptop that has just woken up, the timeout ran out while it slept - the first touch after the deadline locks rather than starting the clock again.</li>
   <li><strong>Lock when minimized</strong> - turn it off if you routinely minimize Loach while it works. Native save / open dialogs don&rsquo;t trigger it, so exporting or attaching a file is safe either way.</li>
 </ul>
 <p>If neither is on, check you aren&rsquo;t pressing <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> or typing <code>/lock</code>, which lock immediately. On macOS, closing the window (the red button, <kbd>&#8984;</kbd> + <kbd>W</kbd>) hides Loach rather than quitting it, and always locks it. A reply already streaming keeps running behind the lock screen - unlocking returns you to it with the tokens that arrived meanwhile. A <a href="../features/private-chat.html">Private Chat</a> doesn&rsquo;t survive a lock: locking wipes it, as closing it would.</p>
@@ -308,11 +323,19 @@
 
     <h2 id="lock-late">The lock fired later than the timeout I set</h2>
     <p class="problem-statement">You picked 1 minute but it took closer to 75 seconds.</p>
-    <p>Expected. The idle deadline is re-checked periodically rather than driven by one long timer, so the lock lands up to 15 seconds after the interval. Erring late is deliberate: a timer that fires early on a throttled or suspended window is the worse failure. A machine that sleeps past the interval locks the moment it wakes.</p>
+    <p>Expected. The idle deadline is re-checked periodically rather than driven by one long timer, so the lock lands up to 15 seconds after the interval. One long timer would run late in a background window and, after the machine sleeps, still owe its full time; checking a deadline avoids both. A machine that sleeps past the interval locks when it wakes - at the next check, or at your first key press, click or mouse movement, whichever comes first.</p>
+
+    <h2 id="preview-shows-chat">The window preview still shows my chat after Loach locked</h2>
+    <p class="problem-statement"><strong>Lock when minimized</strong> is on, but the taskbar thumbnail or the <kbd>Alt</kbd> + <kbd>Tab</kbd> preview shows the chat you had open.</p>
+    <p>Loach is locked - the preview is a picture the system took as the window went away. Loach can only get its lock screen in first when the hide starts inside Loach: its own <strong>Minimize</strong> button on Windows and Linux, <strong>Hide to tray</strong>, or a click on the tray icon. When the system minimizes the window - <kbd>Win</kbd> + <kbd>D</kbd>, the taskbar button, <kbd>&#8984;</kbd> + <kbd>M</kbd> or the yellow button on macOS - the lock lands a moment after the window has gone, and the system&rsquo;s preview may keep the last screen. To be sure, lock first with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> (<kbd>&#8984;</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> on macOS), or use Loach&rsquo;s own controls.</p>
+
+    <h2 id="lock-changed">&ldquo;The app lock was changed since this screen was set up&rdquo;</h2>
+    <p class="problem-statement">The lock screen answers your first attempt with <em>The app lock was changed since this screen was set up. Enter your current credentials.</em>, then asks for something different - a longer PIN, or a password as well.</p>
+    <p>The lock screen is drawn from the marker file <code>app_lock.json</code>, and the marker didn&rsquo;t match the lock actually stored in your credential store - typically after restoring an older copy of the app-data folder, made before you last changed the lock. Loach has corrected the marker and the screen now asks for what the lock really needs. That first attempt wasn&rsquo;t counted as a failure; enter your current PIN or password.</p>
 
     <h2 id="no-lock-screen">Loach opened without asking for my PIN</h2>
     <p class="problem-statement">A lock is configured, but Loach started straight into your chats.</p>
-    <p>At launch Loach reads whether a lock is set from a small marker file next to its database, <code>app_lock.json</code>, so the lock screen comes up without waiting on the OS credential store. Only when that file is missing - the first launch after updating, or after it was deleted - does Loach ask the credential store instead. If that check fails - no Secret Service running on Linux, or a keyring still waiting to be unlocked - Loach starts unlocked rather than stranding you on a lock screen it can&rsquo;t verify, and <strong>Settings &rarr; Security</strong> shows <em>App lock is off</em> for that session. An answer that takes longer than 5 seconds but finds a lock brings the lock screen up when it arrives. Make sure your keyring is running and unlocked, then restart Loach. On a managed Windows machine, see <a href="platform.html">Platform</a> for Credential Manager restrictions.</p>
+    <p>At launch Loach reads whether a lock is set from a small marker file next to its database, <code>app_lock.json</code>, so the lock screen comes up without waiting on the OS credential store. When that file is missing - the first launch after updating, or after it was deleted - or says no lock is set, Loach asks the credential store instead. If that check fails - no Secret Service running on Linux, or a keyring still waiting to be unlocked - Loach starts unlocked rather than stranding you on a lock screen it can&rsquo;t verify, and <strong>Settings &rarr; Security</strong> shows <em>App lock is off</em> for that session. An answer that takes longer than 5 seconds but finds a lock brings the lock screen up when it arrives. Make sure your keyring is running and unlocked, then restart Loach. On a managed Windows machine, see <a href="platform.html">Platform</a> for Credential Manager restrictions.</p>
 
     <div class="page-nav">
       <a href="library.html">

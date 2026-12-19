@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Low VRAM mode - Loach Docs</title>
-  <meta name="description" content="Globally or per-chat, send Ollama’s low_vram flag with every request - useful on lower-spec GPUs. The global setting wins over the per-chat toggle." />
+  <title>Run scripts - Loach Docs</title>
+  <meta name="description" content="An opt-in switch lets the model run Python, bash, Node.js or PowerShell code it writes, or a script from the working folder. Every run shows the code and the exact command and asks first." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
-  <link rel="canonical" href="https://docs.loach.dev/pages/features/low-vram.html" />
+  <link rel="canonical" href="https://docs.loach.dev/pages/features/run-scripts.html" />
   <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
   <meta property="og:site_name" content="Loach Docs" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://docs.loach.dev/pages/features/low-vram.html" />
-  <meta property="og:title" content="Low VRAM mode - Loach Docs" />
-  <meta property="og:description" content="Globally or per-chat, send Ollama’s low_vram flag with every request - useful on lower-spec GPUs. The global setting wins over the per-chat toggle." />
+  <meta property="og:url" content="https://docs.loach.dev/pages/features/run-scripts.html" />
+  <meta property="og:title" content="Run scripts - Loach Docs" />
+  <meta property="og:description" content="An opt-in switch lets the model run Python, bash, Node.js or PowerShell code it writes, or a script from the working folder. Every run shows the code and the exact command and asks first." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Low VRAM mode - Loach Docs" />
-  <meta name="twitter:description" content="Globally or per-chat, send Ollama’s low_vram flag with every request - useful on lower-spec GPUs. The global setting wins over the per-chat toggle." />
+  <meta name="twitter:title" content="Run scripts - Loach Docs" />
+  <meta name="twitter:description" content="An opt-in switch lets the model run Python, bash, Node.js or PowerShell code it writes, or a script from the working folder. Every run shows the code and the exact command and asks first." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -43,22 +43,22 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Low VRAM mode",
-          "item": "https://docs.loach.dev/pages/features/low-vram.html"
+          "name": "Run scripts",
+          "item": "https://docs.loach.dev/pages/features/run-scripts.html"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Low VRAM mode",
-      "description": "Globally or per-chat, send Ollama’s low_vram flag with every request - useful on lower-spec GPUs. The global setting wins over the per-chat toggle.",
-      "url": "https://docs.loach.dev/pages/features/low-vram.html",
+      "headline": "Run scripts",
+      "description": "An opt-in switch lets the model run Python, bash, Node.js or PowerShell code it writes, or a script from the working folder. Every run shows the code and the exact command and asks first.",
+      "url": "https://docs.loach.dev/pages/features/run-scripts.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://docs.loach.dev/#website"
       },
-      "mainEntityOfPage": "https://docs.loach.dev/pages/features/low-vram.html",
+      "mainEntityOfPage": "https://docs.loach.dev/pages/features/run-scripts.html",
       "publisher": {
         "@type": "Organization",
         "name": "ZTCS",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -264,33 +269,102 @@
   </aside>
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
-    <h1>Low VRAM mode</h1>
-    <p class="lead">Low VRAM mode sends Ollama&rsquo;s <code>low_vram</code> flag with every request, asking the daemon for smaller batches and a leaner KV cache. It trades throughput for the ability to run on hardware that would otherwise OOM.</p>
+    <h1>Run scripts</h1>
+    <p class="lead">With <strong>Run scripts</strong> on, the model can run code on your computer: a script it writes on the spot, or a script file from the chat&rsquo;s working folder. It uses the Python, bash, Node.js or PowerShell you already have installed, and every run shows you the code and the exact command, then waits for your answer.</p>
 
-    <h2 id="where">Where to set it</h2>
-    <p>There are two places this lives:</p>
+    <div class="callout warn">
+      <div class="callout-body">
+        <div class="callout-title">A script runs as you</div>
+        <p>Once you allow a run, the script has your access to <strong>every file on this computer</strong> and to the network - not just the chat&rsquo;s folder. Loach doesn&rsquo;t sandbox it. That is why the switch is off by default, why every run asks and no answer is remembered, and why you should read the code on the card before you allow it.</p>
+      </div>
+    </div>
+
+    <h2 id="enable">Turning it on</h2>
+    <p>Open <strong>Settings &rarr; Tools</strong> and switch on <strong>Run scripts</strong>. It is off by default. The <a href="onboarding.html">onboarding</a> Tools step has a <strong>Run scripts</strong> row as well; the <strong>All OFF</strong> / <strong>Recommended</strong> / <strong>All ON</strong> presets there leave it alone.</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Per chat</strong> - the <strong>Low VRAM</strong> toggle in the Performance section of the <a href="parameters.html">parameters panel</a>, in both the Simple and Advanced views. Affects just that conversation. <a href="private-chat.html">Private Chat</a>&rsquo;s panel has the same toggle.</li>
-      <li><strong class="feat-name">Globally</strong> - <strong>Settings &rarr; Features &rarr; Low VRAM mode</strong>, also offered in setup&rsquo;s <strong>Pick your defaults</strong> step, where it starts off. Forces <code>low_vram: true</code> on every Ollama request, Private Chat and <a href="model-preloading.html">model preloading</a> included.</li>
+      <li><strong class="feat-name">Every regular chat</strong> - while the switch is on, the model is offered one more tool, <code>run_script</code>, in every chat. No folder is needed. The model has to <a href="tool-use.html#models">support tool calling</a> to use it.</li>
+      <li><strong class="feat-name">Agents</strong> - a chat running as one of your <a href="agents.html">agents</a> with <strong>Only selected</strong> tools gets it only when <code>run_script</code> is ticked in that agent&rsquo;s editor.</li>
+      <li><strong class="feat-name">Never in Private Chat</strong> - <a href="private-chat.html">Private Chat</a> has no tools, and scripts are left out of it whatever the switch says.</li>
+      <li><strong class="feat-name">Switching it off</strong> - takes effect at once, also for a reply that is still running: its next run is refused.</li>
+    </ul>
+    <p>The <strong>Run scripts</strong> button in the code canvas&rsquo;s <a href="code-canvas.html#html-preview">HTML preview</a> is something else: it only runs a previewed page&rsquo;s own JavaScript inside the preview.</p>
+
+    <h2 id="what-runs">What the model can run</h2>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Code it writes</strong> - in <strong>Python</strong>, <strong>bash</strong>, <strong>Node.js</strong> or <strong>PowerShell</strong>, up to 1&nbsp;MB. Loach saves it to a temporary file, runs it, and deletes the file when the run ends, however it ends.</li>
+      <li><strong class="feat-name">A script file from the working folder</strong> - a <code>.py</code>, <code>.sh</code>, <code>.js</code>, <code>.mjs</code>, <code>.cjs</code> or <code>.ps1</code> file, named by its path inside the folder. This needs a <a href="work-in-folders.html">working folder</a> on the chat and <strong>Workspace files</strong> on. The path is checked like any file-tool path: relative only, no <code>..</code>, and no link that leads <a href="work-in-folders.html#sandbox">out of the folder</a>.</li>
+      <li><strong class="feat-name">Arguments, without a shell</strong> - up to 64 arguments, 16&nbsp;KB in all, handed to the script exactly as given. There is no shell in between, so nothing is expanded, piped or redirected. An argument holding a line break or an invisible or text-direction character is refused, because the card couldn&rsquo;t show it the way it would run.</li>
+      <li><strong class="feat-name">Input</strong> - up to 1&nbsp;MB of text on the script&rsquo;s standard input. A script has no terminal and can&rsquo;t stop to ask a question: everything it needs goes in through its arguments or its input.</li>
     </ul>
 
-    <h2 id="precedence">Which one wins</h2>
-    <p>The global setting overrides the per-chat toggle. When the global pin is on, the per-chat toggle shows as on and disabled, with a pointer back to <strong>Settings &rarr; Features</strong> so you understand why it cannot be flipped from the panel.</p>
-    <p>Turn the global setting off and you regain per-chat control - the pin is never written into a chat&rsquo;s own parameters, so each chat goes back to whatever it had.</p>
+    <h2 id="approval">The approval card</h2>
+    <p>Every run asks. The reply waits on a card that reads <em>Allow the model to run <code>python</code> code?</em> for code the model wrote, or <em>Allow the model to run <code>scripts/build.py</code>?</em> for a script file, and shows:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">The code</strong> - what the model wrote, headed <strong>Code</strong> with its line count, or the contents of the script file, headed <strong>Script file</strong>. A long one is cut at 20,000 characters with a <strong>Show all</strong> link, and only the first 256&nbsp;KB of a bigger file is shown. Either way the card says so, and all of it runs.</li>
+      <li><strong class="feat-name">The exact command</strong> - for example <code>python script.py --flag "two words"</code>. Code the model wrote appears under the name it is saved as, such as <code>script.py</code>; an argument with spaces or quotes is shown quoted.</li>
+      <li><strong class="feat-name">Where it runs</strong> - the chat&rsquo;s working folder, or a temporary folder that is deleted afterwards.</li>
+      <li><strong class="feat-name">The input</strong> - when there is any: how many characters, and the text itself (the first 2,000 characters, with <strong>Show all</strong>).</li>
+      <li><strong class="feat-name">A reminder</strong> - that the script runs as you, with your access to every file on this computer, and that you should allow it only if you know what it does.</li>
+    </ul>
+    <p>There are two answers: <strong>Allow once</strong> and <strong>Deny</strong>. Unlike the <a href="work-in-folders.html#approvals">file tools</a>, there is no &ldquo;allow for this chat&rdquo; - a standing yes would cover any script with any arguments. A card left unanswered for 10 minutes counts as not run. Hidden and text-direction characters in the code, the command and the input are <a href="tool-use.html#hidden-characters">drawn as visible tags</a>, and the same preview stays in the reply&rsquo;s tool-call block afterwards. When a <a href="sub-agents.html">sub-agent</a> asks to run a script, the card names that agent.</p>
 
-    <h2 id="ollama-only">Ollama only</h2>
-    <p>The flag is meaningful only for the local Ollama backend. Loach does not send it to OpenAI-compatible endpoints - hosted services have no concept of your VRAM budget - and in a chat on one, the toggle is disabled with &ldquo;Ignored by OpenAI providers.&rdquo;</p>
+    <h2 id="interpreters">Which program runs it</h2>
+    <p>Loach bundles no interpreter. It picks the program from the language, or from the script file&rsquo;s extension, and that program has to be installed and on your <code>PATH</code>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Script</th><th>Windows</th><th>macOS and Linux</th></tr></thead>
+      <tbody>
+        <tr><td>Python (<code>.py</code>)</td><td><code>python</code></td><td><code>python3</code></td></tr>
+        <tr><td>bash (<code>.sh</code>)</td><td><code>bash</code> - Git Bash or another <code>bash.exe</code>, never WSL&rsquo;s</td><td><code>bash</code></td></tr>
+        <tr><td>Node.js (<code>.js</code>, <code>.mjs</code>, <code>.cjs</code>)</td><td><code>node</code></td><td><code>node</code></td></tr>
+        <tr><td>PowerShell (<code>.ps1</code>)</td><td><code>powershell</code> (Windows PowerShell)</td><td><code>pwsh</code> (PowerShell 7)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="feature-list">
+      <li><strong class="feat-name">macOS and Linux</strong> - scripts get the <code>PATH</code> your login shell builds, the one a terminal sees, as local <a href="mcp.html#stdio">MCP servers</a> do. Programs installed through Homebrew, nvm or pyenv are found even when Loach was started from the Dock or an app menu.</li>
+      <li><strong class="feat-name">bash on Windows</strong> - a plain <code>bash</code> would find WSL&rsquo;s launcher, which runs the script inside Linux, where its Windows path doesn&rsquo;t exist. Loach uses the first <code>bash.exe</code> on <code>PATH</code> outside Windows&rsquo; own folders, or else the Git Bash that came with the <code>git</code> on <code>PATH</code>. If WSL&rsquo;s is the only one, the run fails with a message telling you to install Git for Windows.</li>
+      <li><strong class="feat-name">PowerShell</strong> - scripts run with <code>-NoProfile -NonInteractive -ExecutionPolicy Bypass</code>, and on Windows their output and input are switched to UTF-8. A <code>.ps1</code> file with non-ASCII text and no byte-order mark is refused on Windows: Windows PowerShell would read it differently from what the card shows.</li>
+      <li><strong class="feat-name">Python on Windows</strong> - runs in UTF-8 mode, so printing a character outside your system code page doesn&rsquo;t fail.</li>
+    </ul>
+    <p>After installing an interpreter or changing <code>PATH</code>, restart Loach so it sees the change.</p>
 
-    <h2 id="still-oom">Still running out of memory</h2>
-    <p>Low VRAM mode is one lever among several. A smaller <strong>Context Length</strong>, fewer <strong>GPU Layers</strong> (Advanced view) or a smaller quantization usually save more - see <a href="../troubleshooting/performance.html#ollama-oom">Performance &amp; VRAM</a>.</p>
+    <h2 id="limits">The run and its limits</h2>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Working directory</strong> - the chat&rsquo;s working folder when it has one and <strong>Workspace files</strong> is on, so relative paths point there. Otherwise a temporary folder that is deleted when the run ends, taking any files the script wrote there with it - the model is told to print what you need instead.</li>
+      <li><strong class="feat-name">Project imports work</strong> - code the model wrote is saved outside the working folder but runs in it, with the folder first on Python&rsquo;s and Node.js&rsquo;s module paths, so it can import the project&rsquo;s own modules.</li>
+      <li><strong class="feat-name">5 minutes</strong> - a script still running after 300 seconds is stopped, and the model is told so.</li>
+      <li><strong class="feat-name">Stop ends it</strong> - pressing <strong>Stop</strong> on the reply ends the script at once, along with everything it started.</li>
+      <li><strong class="feat-name">Nothing is left running</strong> - when the script ends, whatever it started is stopped too. A script can&rsquo;t leave a server or an app running in the background.</li>
+      <li><strong class="feat-name">No prompts, no window</strong> - there is no terminal to type into, no console window appears on Windows, and git fails rather than wait for a password nobody can enter.</li>
+      <li><strong class="feat-name">Output</strong> - the model gets the exit code (anything but 0 counts as an error) and what the script printed to standard output and standard error. Loach captures up to 256&nbsp;KB of each and passes on about 30&nbsp;KB: the start and end of the output and the end of the error output, with a note where something was left out.</li>
+    </ul>
+
+    <h2 id="safety">Safety and privacy</h2>
+    <ul class="feature-list">
+      <li><strong class="feat-name">No sandbox</strong> - the working folder&rsquo;s sandbox only decides which script <em>file</em> may be named. A running script can read, change or delete anything your account can, use the network and start other programs.</li>
+      <li><strong class="feat-name">The card is the check</strong> - it shows the code and the command as Loach will run them. A web page, a project&rsquo;s instructions file or a document can try to talk a model into running something, so read the code, not just the model&rsquo;s description of it.</li>
+      <li><strong class="feat-name">Output joins the conversation</strong> - what a script prints goes back to the model like any tool result. With a cloud provider it is sent there, and <a href="tool-use.html#carry-over">again with later messages</a>.</li>
+      <li><strong class="feat-name">Private Chat and background work</strong> - scripts are never offered in <a href="private-chat.html">Private Chat</a> or to Loach&rsquo;s own background requests.</li>
+      <li><strong class="feat-name">Skills have their own switch</strong> - scripts that ship with an <a href="skills.html#scripts">Agent Skill</a> run the same way but are switched on separately, with <strong>Let skills run scripts</strong>.</li>
+    </ul>
+
+    <h2 id="errors">When a run fails</h2>
+    <p>A failed run shows as a red entry in the reply&rsquo;s tool-call block; open it to read the reason. The common ones:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">&ldquo;Couldn&rsquo;t start <code>python</code>: it isn&rsquo;t installed, or isn&rsquo;t on PATH.&rdquo;</strong> - install the program or fix <code>PATH</code>, then restart Loach.</li>
+      <li><strong class="feat-name">&ldquo;Couldn&rsquo;t start <code>bash</code>: the only one here is WSL&rsquo;s &hellip;&rdquo;</strong> - install Git for Windows, or put another <code>bash.exe</code> on <code>PATH</code>.</li>
+      <li><strong class="feat-name">&ldquo;Stopped after 300 seconds, the most a script may run.&rdquo;</strong> - the 5-minute limit.</li>
+      <li><strong class="feat-name">&ldquo;This chat has no workspace folder, so there&rsquo;s no script file to run.&rdquo;</strong> - a script file can only come from the chat&rsquo;s working folder; the model can send the code instead.</li>
+      <li><strong class="feat-name">&ldquo;Exit code 1.&rdquo;</strong> (or another number) - the script itself ran and failed; its error output follows.</li>
+    </ul>
+    <p>More in <a href="../troubleshooting/agents-skills.html#script-wont-run">Troubleshooting &rarr; A script won&rsquo;t run</a>.</p>
     <div class="page-nav">
-      <a href="model-preloading.html">
+      <a href="work-in-folders.html">
         <span class="label">Previous</span>
-        <span class="title">&larr; Model preloading</span>
+        <span class="title">&larr; Work in folders</span>
       </a>
-      <a href="app-lock.html" class="next">
+      <a href="skills.html" class="next">
         <span class="label">Next</span>
-        <span class="title">App lock &rarr;</span>
+        <span class="title">Agent Skills &rarr;</span>
       </a>
     </div>
 

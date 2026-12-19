@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Snippets - Loach Docs</title>
-  <meta name="description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run a snippet to open a fresh chat with the prompt primed and ready to edit before sending." />
+  <meta name="description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run one to open a fresh chat with the prompt ready to edit, or pin your favourites to the pills on every new chat." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/snippets.html" />
   <meta property="og:title" content="Snippets - Loach Docs" />
-  <meta property="og:description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run a snippet to open a fresh chat with the prompt primed and ready to edit before sending." />
+  <meta property="og:description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run one to open a fresh chat with the prompt ready to edit, or pin your favourites to the pills on every new chat." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Snippets - Loach Docs" />
-  <meta name="twitter:description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run a snippet to open a fresh chat with the prompt primed and ready to edit before sending." />
+  <meta name="twitter:description" content="Save reusable prompts with an optional pinned model and fill-in variables. Run one to open a fresh chat with the prompt ready to edit, or pin your favourites to the pills on every new chat." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Snippets",
-      "description": "Save reusable prompts with an optional pinned model and fill-in variables. Run a snippet to open a fresh chat with the prompt primed and ready to edit before sending.",
+      "description": "Save reusable prompts with an optional pinned model and fill-in variables. Run one to open a fresh chat with the prompt ready to edit, or pin your favourites to the pills on every new chat.",
       "url": "https://docs.loach.dev/pages/features/snippets.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -270,22 +275,39 @@
     <h2 id="creating">Creating</h2>
     <p>Open the <strong>Snippets</strong> tab in the sidebar and click <strong>New snippet</strong>. Fill in a <strong>Title</strong> (up to 80 characters) and the <strong>Prompt</strong>, then <strong>Create</strong>. Optionally pick a model in the <strong>Model</strong> field so <strong>Run</strong> always starts a chat there; picking <strong>Default model</strong> at the top of the same list removes the pin. Pinning is a nice fit for prompts that genuinely need a particular model - a vision-capable model for image work, a coding-tuned model for review.</p>
     <p><kbd>Enter</kbd> in the title moves on to the prompt, or saves once both are filled in; <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in the prompt saves. Under the prompt, the editor shows what its <a href="#variables">placeholders</a> will do. Closing the editor with unsaved changes asks before discarding them, and an unsaved draft survives the <a href="app-lock.html">app lock</a>. Editing a snippet works the same way, with <strong>Save</strong>.</p>
-    <p>Looking for ideas? The <strong>Prompt gallery</strong> link at the top of the Snippets page opens a collection of ready-made prompts at <a href="https://loach.dev/prompt-gallery/" target="_blank" rel="noopener">loach.dev/prompt-gallery</a> in your browser.</p>
+    <p>Looking for ideas? The <strong>Prompt Gallery</strong> link in the description at the top of the Snippets page opens a collection of ready-made prompts at <a href="https://loach.dev/prompt-gallery/" target="_blank" rel="noopener">loach.dev/prompt-gallery</a> in your browser.</p>
 
     <h2 id="running">Running</h2>
-    <p>Hit <strong>Run</strong> on a Snippet to open a fresh chat (outside any Space, with the pinned model if there is one) and put the prompt in the composer. You can edit it before sending - Snippets are a starting point, not a one-shot button. <strong>Run in Space</strong> in a tile&rsquo;s <code>&hellip;</code> menu does the same in a new chat inside the <a href="spaces.html">Space</a> you pick, so it gets the Space&rsquo;s instructions, sources and memory; a model pinned on the snippet still wins over the Space&rsquo;s default.</p>
-    <p>When the snippet has placeholders to fill in, their dialog comes first, and the chat is created only once you run it - cancel, and no empty chat is left behind. There are three ways to run one:</p>
+    <p>Hit <strong>Run</strong> on a Snippet to open a fresh chat (outside any Space, with the pinned model if there is one) and put the prompt in the composer. You can edit it before sending - Snippets are a starting point, not a one-shot button. <strong>Run in Space</strong> in a tile&rsquo;s <code>&hellip;</code> menu does the same in a new chat inside the <a href="spaces.html">Space</a> you pick, so it gets the Space&rsquo;s instructions, sources and memory, and its default agent if it has one; a model pinned on the snippet still wins over the Space&rsquo;s default model and over that agent&rsquo;s.</p>
+    <p>When the snippet has placeholders to fill in, their dialog comes first, and the chat is created only once you run it - cancel, and no empty chat is left behind. There are four ways to run one:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">From the Snippets page</strong> - the <strong>Run</strong> button on a tile, or <strong>Run</strong> or <strong>Run in Space</strong> in its <code>&hellip;</code> menu.</li>
       <li><strong class="feat-name">From search</strong> - press <kbd>Ctrl</kbd> + <kbd>K</kbd>, type part of the title or prompt (add <code>in:snippets</code> to search only Snippets) and pick the result. It runs just like <strong>Run</strong> on the Snippets page. See <a href="search.html">Search</a>.</li>
       <li><strong class="feat-name">With <code>/snippet &lt;name&gt;</code></strong> - puts the snippet into the composer of the chat you&rsquo;re in, without opening a new chat or changing its model. <code>/list snippets</code> lists them. See <a href="slash-commands.html">Slash commands</a>.</li>
+      <li><strong class="feat-name">From a new chat</strong> - pin the snippet to one of the pills under the message box, and it&rsquo;s one click away on every new chat. See <a href="#new-chat-pills">New-chat pills</a>.</li>
     </ul>
 
     <h2 id="bookmark-replies">Save a prompt you already sent</h2>
     <p>Each message you sent has a <code>&hellip;</code> menu just below it (hover the message, or <kbd>Tab</kbd> to it). Pick <strong>Save as Snippet</strong> and Loach opens the editor with that text filled in, ready for a title. The action is on your own messages only - not on assistant replies, and not in the right-click menu.</p>
 
     <h2 id="library">The Snippets page</h2>
-    <p>The Snippets tab shows a tile grid, most recently created or edited first. Each tile shows the start of the prompt, the pinned model (or <em>Default model</em>) and when it was last changed. Click a tile to edit it; its <code>&hellip;</code> menu has <strong>Run</strong>, <strong>Run in Space</strong>, <strong>Edit</strong> and <strong>Delete</strong>. Deleting asks for confirmation and can&rsquo;t be undone. A <strong>Search snippets</strong> box above the grid filters the tiles by title or prompt text.</p>
+    <p>At the top of the page sit two buttons - <strong>New-chat pills</strong> and <strong>New snippet</strong> - and, under the description, the <a href="#variables"><strong>Variables</strong></a> panel. Below them, a count says how many snippets you have, above a tile grid with the most recently created or edited first. Each tile shows the start of the prompt, the pinned model (or <em>Default model</em>) and when it was last changed. Click a tile to edit it; its <code>&hellip;</code> menu has <strong>Run</strong>, <strong>Run in Space</strong>, <strong>Edit</strong> and <strong>Delete</strong>. Deleting asks for confirmation and can&rsquo;t be undone.</p>
+    <p>The page has no search box of its own: press <kbd>Ctrl</kbd> + <kbd>K</kbd> and add <code>in:snippets</code> to find a snippet by its title or prompt text - see <a href="search.html#scoping">Search</a>.</p>
+
+    <h2 id="new-chat-pills">New-chat pills</h2>
+    <p>A new, empty chat shows four pills under the message box. Out of the box they are <strong>suggestions</strong> - starter prompts such as <em>Explain a concept</em>, <em>Draft an email</em>, <em>Debug an error</em> or <em>Weigh pros and cons</em>. Loach has five sets of four, each with one pill for learning, one for writing, one for code and one for thinking, and it picks a set at random each time the welcome screen appears, as it does with the greeting. Clicking a suggestion puts its prompt in the message box for you to finish; nothing is sent.</p>
+    <p>Any of the four slots can hold one of your snippets instead, and the pills can be hidden altogether. Click <strong>Customize</strong> under the pills, or <strong>New-chat pills</strong> at the top of the Snippets page, to open <strong>Customize new-chat pills</strong>:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Preview</strong> - the four slots, numbered, as the welcome screen will show them. A pinned snippet is a solid pill with the Snippets icon; an open slot is a dashed pill showing a suggestion. Click a pill to pick its slot - the dialog opens on the first open one.</li>
+      <li><strong class="feat-name">Pin a snippet</strong> - under <strong>Slot <em>N</em></strong>, pick one of your snippets, listed by title with the start of the prompt. With more than six snippets, a <strong>Search snippets</strong> box narrows the list by title or prompt. A snippet sits in one slot at a time: one pinned elsewhere carries a <strong>Slot <em>N</em></strong> badge, and picking it moves it here. Pick <strong>Suggestion</strong>, at the top of the list, to open the slot again (it reads <strong>Empty</strong> while suggestions are switched off).</li>
+      <li><strong class="feat-name">Move left / Move right</strong> - swap the slot with its neighbour.</li>
+      <li><strong class="feat-name">Show pills on new chats</strong> - switch it off and a new chat shows no pills. <strong>Customize</strong> stays there, so you can bring them back.</li>
+      <li><strong class="feat-name">Fill open slots with suggestions</strong> - switch it off to show only the snippets you pinned: open slots are left out and the other pills close up.</li>
+      <li><strong class="feat-name">Reset</strong> - back to four suggestions, shown.</li>
+    </ul>
+    <p>Every change is saved as you make it, and <strong>Done</strong> closes the dialog. The layout is one of your settings, so a <a href="data-management.html">backup</a> carries it.</p>
+    <p>A pinned pill shows the snippet&rsquo;s title; hover it to see the prompt. Clicking it runs the snippet in the empty chat you&rsquo;re looking at, the way <strong>Run</strong> does in a fresh one: variables are filled in, the <a href="#fill-in">fill-in dialog</a> asks for any placeholders that are left (cancel, and nothing changes), and the prompt lands in the message box, ready to edit. If the snippet has a pinned model, the chat switches to it - without changing the model your next new chat starts with. Delete a pinned snippet and its slot opens again.</p>
+    <p>Two places don&rsquo;t show the pills. A chat whose <a href="agents.html">agent</a> has starter prompts shows those instead, without <strong>Customize</strong>, and the composer on a <a href="spaces.html">Space&rsquo;s</a> page has none.</p>
 
     <h2 id="variables">Snippet variables</h2>
     <p>Snippet bodies can contain <code>{{PLACEHOLDER}}</code> variables that get filled in when the snippet runs. A placeholder name is uppercase letters, digits and underscores inside double braces; anything else in braces, such as <code>{{name}}</code>, is left as typed.</p>

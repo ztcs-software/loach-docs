@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,9 +270,9 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Library</h1>
-    <p class="lead">The <strong>Library</strong> keeps the texts, files and links you give your models in one place - saved once, used in any chat or Space. Sources are linked, not copied: edit an item in the Library and every chat and Space using it gets the new version with its next message.</p>
+    <p class="lead">The <strong>Library</strong> keeps the texts, files and links you give your models in one place - saved once, used in any chat, Space or agent. Sources are linked, not copied: edit an item in the Library and every chat, Space and agent using it gets the new version with its next message.</p>
 
-    <p>Open it from <strong>Library</strong> in the sidebar, between Spaces and Snippets. The page has four tabs - <strong>Datasets</strong>, <strong>Texts</strong>, <strong>Files</strong> and <strong>Links</strong>, each with a count - and the button at the top right adds to whichever tab is open: <strong>New dataset</strong>, <strong>New text</strong>, <strong>Upload files</strong> or <strong>Add link</strong>. Everything is listed most recently updated first, and Loach remembers the tab you used last. The page has no search box of its own: search the Library from the <a href="search.html">search palette</a>.</p>
+    <p>Open it from <strong>Library</strong> in the sidebar, between Spaces and Snippets. The page has four tabs - <strong>Datasets</strong>, <strong>Texts</strong>, <strong>Files</strong> and <strong>Links</strong>, each with a count - and the button at the top right adds to whichever tab is open: <strong>New dataset</strong>, <strong>New text</strong>, <strong>Upload files</strong> or <strong>Add link</strong>. Everything is listed most recently updated first, and Loach remembers the tab you used last. Beside that button, a second one says how your sources are searched - <strong>Search settings</strong> until you set an embedding model - and opens <strong>Settings &rarr; Library</strong>; see <a href="#search">Search by keyword and by meaning</a>. The page has no search box of its own: search the Library from the <a href="search.html">search palette</a>.</p>
 
     <h2 id="what-it-holds">What it holds</h2>
     <ul class="feature-list">
@@ -287,8 +292,8 @@
     <ul class="feature-list">
       <li><strong class="feat-name">Preview</strong> - click an item to see its full text (or image), when it was added or fetched, its estimated tokens and the datasets it&rsquo;s in. Rename it in place with the pencil next to the title: <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels. The preview&rsquo;s footer adds the item to a dataset, deletes it, and offers <strong>Edit</strong> for a text or <strong>Refresh</strong> for a link.</li>
       <li><strong class="feat-name">The <code>&hellip;</code> menu</strong> - <strong>Preview</strong>, <strong>Edit</strong> (texts), <strong>Refresh</strong> and <strong>Open in browser</strong> (links), <strong>New chat</strong>, <strong>New chat in Space</strong>, <strong>Add to dataset</strong>, <strong>Add to Space</strong> and <strong>Delete</strong>.</li>
-      <li><strong class="feat-name">Select several</strong> - hover a card or row and tick its checkbox; once something is selected, clicking another card or row ticks it too. The selection survives switching tabs, so you can pick texts and files together, and <strong>Select all</strong> adds the rest of the open tab. The bar at the bottom then offers <strong>Add to dataset</strong> (a new or an existing one), <strong>Add to Space</strong>, <strong>New chat</strong> (its arrow starts the chat in a Space) and <strong>Delete</strong>.</li>
-      <li><strong class="feat-name">Delete</strong> - asks first, and says where the item is used: how many datasets and chats, and which Spaces, directly or through a dataset. It&rsquo;s removed from all of them, and it can&rsquo;t be undone. Deleting a dataset keeps its items.</li>
+      <li><strong class="feat-name">Select several</strong> - hover a card or row and tick its checkbox; once something is selected, clicking another card or row ticks it too. The selection survives switching tabs, so you can pick texts and files together, and <strong>Select all</strong> adds the rest of the open tab. The bar at the bottom then offers <strong>Add to dataset</strong> (a new or an existing one), <strong>Add to Space</strong>, <strong>New chat</strong> (its arrow starts the chat in a Space) and <strong>Delete</strong>. Datasets can be ticked too; while one is selected, <strong>Add to dataset</strong> is unavailable, since a dataset can&rsquo;t go inside another.</li>
+      <li><strong class="feat-name">Delete</strong> - asks first, and says where the item is used: how many datasets and chats, and which Spaces and agents, directly or through a dataset. It&rsquo;s removed from all of them, and it can&rsquo;t be undone. Deleting a dataset keeps its items.</li>
     </ul>
 
     <h2 id="save-to-library">Saving from elsewhere</h2>
@@ -301,7 +306,7 @@
 
     <h2 id="using-sources">Using sources in a chat</h2>
     <ul class="feature-list">
-      <li><strong class="feat-name"><code>+</code> &rarr; From Library</strong> - opens a picker with the same four tabs and a search box. Tick datasets and items, then <strong>Add to chat</strong>. The footer estimates the tokens and says how they&rsquo;ll reach the model: <strong>Fits in full</strong>, <strong>Will be searched</strong> or <strong>Will be cut short</strong> (see <a href="#source-modes">How sources reach the model</a>). Sources the chat already has are marked <em>Added</em>; ones it gets from its Space, <em>In Space</em>.</li>
+      <li><strong class="feat-name"><code>+</code> &rarr; Add from Library</strong> - opens the <strong>Add from Library</strong> picker, with the same four tabs and a search box. Tick datasets and items, then <strong>Add to chat</strong>. The footer estimates the tokens and says how they&rsquo;ll reach the model: <strong>Fits in full</strong>, <strong>Will be searched</strong> or <strong>Will be cut short</strong> (see <a href="#source-modes">How sources reach the model</a>). Sources the chat already has are marked <em>Added</em>; ones it gets from its Space, <em>In Space</em>.</li>
       <li><strong class="feat-name"><code>#</code> in the message box</strong> - type <code>#</code> at the start of the message or after a space to pick a dataset or item inline: on its own it lists your most recently updated sources, and a few letters narrow the list (up to eight matches; ones already attached are left out). <kbd>Tab</kbd> attaches the highlighted match, and so does <kbd>Enter</kbd> once you&rsquo;ve moved with the arrow keys - otherwise <kbd>Enter</kbd> sends, so a message ending in <code>#tag</code> isn&rsquo;t swallowed. <kbd>Esc</kbd> dismisses the list. The <code>#</code> text is removed once the source is attached.</li>
       <li><strong class="feat-name">New chat</strong> - on a text or dataset card, a dataset page, an item&rsquo;s menu or a selection, starts a new chat with the sources already attached. <strong>New chat in Space</strong> starts it inside a Space you pick.</li>
     </ul>
@@ -311,6 +316,9 @@
     <h3 id="in-a-space">In a Space</h3>
     <p>On a Space&rsquo;s <strong>Sources</strong> tab, <strong>From Library</strong> links datasets and items to the Space, next to the files uploaded to it. Every chat in the Space can use them, and each source has a switch to keep it in the Space without using it. Library sources don&rsquo;t count toward the Space&rsquo;s 200 MB upload limit, and deleting the Space leaves them in your Library. You can also add an item or dataset to a Space from its <code>&hellip;</code> menu with <strong>Add to Space</strong>. See <a href="spaces.html#sources">Spaces: reference sources</a>.</p>
 
+    <h3 id="in-an-agent">In an agent</h3>
+    <p>An <a href="agents.html">agent</a> you made can bring sources of its own. On the <strong>Knowledge</strong> page of its editor (<strong>Agents &amp; Skills &rarr; Agents</strong>), <strong>Library sources</strong> has an <strong>Add from Library</strong> button that links datasets and items to the agent; each one has a button to remove it and, once the agent is saved, a switch to keep it linked without using it. Every chat that runs as the agent draws on them, beside the chat&rsquo;s own sources and its Space&rsquo;s, and in the same way: in full or as excerpts, as the chat&rsquo;s <a href="#source-modes">source mode</a> decides. They don&rsquo;t show as chips above the message box - the <a href="#sources-chip">sources chip</a> on a reply lists them. The built-in agents have no sources, and deleting an agent leaves its sources in your Library.</p>
+
     <h2 id="source-modes">How sources reach the model</h2>
     <p>Once a chat has sources, a <strong>Sources</strong> chip next to them sets how the chat uses them:</p>
     <ul class="feature-list">
@@ -319,7 +327,7 @@
       <li><strong class="feat-name">Excerpts</strong> - always search. For each message, the passages most relevant to it - and to your previous message, so a short follow-up still finds its subject - are added to that message, up to about a quarter of the window (never more than 12,000 tokens). They&rsquo;re picked again for every message, and aren&rsquo;t saved into your message or sent again on later turns.</li>
     </ul>
     <p>In a Space, the chip also offers <strong>Use the Space&rsquo;s setting</strong>, which is where a chat in a Space starts. The Space&rsquo;s own mode is set on its <strong>Settings</strong> tab. New Spaces start on <strong>Auto</strong>; Spaces created before Loach 1.6 - and Spaces restored from an older backup - start on <strong>Full text</strong>, which is how their sources always worked, until you switch them.</p>
-    <p>Full text goes into the system prompt and stays the same from turn to turn, so a local model&rsquo;s prompt cache keeps it. When it has to leave something out, the chat&rsquo;s own sources go in first, then the Space&rsquo;s uploads, then the Space&rsquo;s Library sources, and anything that didn&rsquo;t fit is named in the reply&rsquo;s sources chip. Images from your sources go with each message as images, for vision models - at most 16 per message, scaled as set under <a href="#images">Images</a>.</p>
+    <p>Full text goes into the system prompt and stays the same from turn to turn, so a local model&rsquo;s prompt cache keeps it. When it has to leave something out, the chat&rsquo;s own sources and its agent&rsquo;s go in first, then the Space&rsquo;s uploads, then the Space&rsquo;s Library sources, and anything that didn&rsquo;t fit is named in the reply&rsquo;s sources chip. Images from your sources go with each message as images, for vision models - at most 16 per message, scaled as set under <a href="#images">Images</a>.</p>
     <p>The window is the chat&rsquo;s <a href="parameters.html">context length</a>, and the <a href="context-compaction.html#usage-bar">context-usage bar</a> shows what the sources will cost on the next message. An OpenAI-compatible server picks its own window and doesn&rsquo;t say how big it is, so for those chats Loach assumes 32k tokens. If your model&rsquo;s window differs, set the chat&rsquo;s context length to it: it isn&rsquo;t sent to the server, but it&rsquo;s what sources are sized by.</p>
 
     <h2 id="sources-chip">Which sources a reply used</h2>
@@ -327,21 +335,21 @@
 
     <h2 id="search">Search by keyword and by meaning</h2>
     <p>Every text source - Library items and a Space&rsquo;s uploaded files alike - is split into passages of about 1,200 characters and indexed for <strong>keyword search</strong> as soon as it&rsquo;s added. No setup, no network. Accents are folded, so <code>gesla</code> finds <code>gęślą</code>. Chinese, Japanese and Thai text isn&rsquo;t split into words, though, so keyword search rarely matches it - use an embedding model for those languages.</p>
-    <p><strong>Settings &rarr; Library</strong> adds an <strong>embedding model</strong> for <strong>search by meaning</strong>, which finds passages that answer a question even when they don&rsquo;t share its words. It runs on Ollama, or on the OpenAI-compatible endpoint from <strong>Settings &rarr; Providers</strong>. Pick one of the suggestions or type a model name and click <strong>Use</strong>; <strong>Turn off</strong> goes back to keywords only. Suggested models:</p>
+    <p><strong>Settings &rarr; Library</strong> adds an <strong>embedding model</strong> for <strong>search by meaning</strong>, which finds passages that answer a question even when they don&rsquo;t share its words. A switch under <strong>Embedding model</strong> sets where it runs: <strong>Ollama</strong>, or <strong>API</strong> - the OpenAI-compatible endpoint from <strong>Settings &rarr; Providers</strong>. Pick one of the suggestions or type a model name and click <strong>Use</strong>; <strong>Turn off</strong> goes back to keywords only. Flipping the switch also turns the model off until you pick one for the other side. Suggested models:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Ollama</strong> - <code>embeddinggemma</code> (small and multilingual - a good default), <code>embeddinggemma-2:270m</code> (newer and better with code; needs a recent Ollama), <code>qwen3-embedding:0.6b</code> (multilingual, strong on retrieval), <code>bge-m3</code> (multilingual, handles long passages) and <code>nomic-embed-text</code> (compact, English-focused). A suggestion you haven&rsquo;t pulled has a <strong>Download &amp; use</strong> button, and embedding models you already have are listed too.</li>
-      <li><strong class="feat-name">OpenAI-compatible</strong> - <code>text-embedding-3-small</code> (cheap and fast) and <code>text-embedding-3-large</code> (most accurate).</li>
+      <li><strong class="feat-name">API</strong> - <code>text-embedding-3-small</code> (cheap and fast) and <code>text-embedding-3-large</code> (most accurate).</li>
     </ul>
-    <p>Indexing runs in the background, and keyword search keeps working meanwhile. The button in the Library&rsquo;s header shows where it stands: <strong>Keyword search only</strong> without a model, <strong>Indexing n / m</strong> while passages are embedded, <strong>Search by meaning</strong> once done, or <strong>Embedding paused</strong> when the model can&rsquo;t be reached (hover it for the reason). Click it to open <strong>Settings &rarr; Library</strong>, which shows the same status with a progress bar, the reason when embedding is paused, and <strong>Retry</strong>. While the model is away, searches fall back to keywords and the reply&rsquo;s sources chip says so; once a message couldn&rsquo;t reach the model, messages in the next minute go straight to keywords instead of each waiting on it. Loach tries the model again every minute, and straight away when you change it.</p>
-    <p>Changing the model, or the address of the server it runs on, re-embeds every source. <strong>Rebuild</strong> re-embeds everything too - for example after you pull a new version of a model under the same name. A passage the model refuses on its own is set aside for keyword search rather than holding up the rest.</p>
+    <p>Indexing runs in the background, and keyword search keeps working meanwhile. The button in the Library&rsquo;s header shows where it stands: <strong>Search settings</strong> without a model, <strong>Indexing n / m</strong> while passages are embedded, <strong>Search by meaning</strong> once done, or <strong>Embedding paused</strong> when the model can&rsquo;t be reached (hover it for the reason). Click it to open <strong>Settings &rarr; Library</strong>, which shows the same state in its own words - <em>Keyword search only</em>, <em>Indexing&hellip;</em>, <em>Search by meaning and keyword</em> or <em>Embedding is paused</em> - with a progress bar, the reason when embedding is paused, and <strong>Retry</strong>. While the model is away, searches fall back to keywords and the reply&rsquo;s sources chip says so; once a message couldn&rsquo;t reach the model, messages in the next minute go straight to keywords instead of each waiting on it. Loach tries the model again every minute, and straight away when you change it.</p>
+    <p>Changing the model, or the address of the server it runs on, re-embeds every source. <strong>Rebuild</strong>, after a confirmation, re-embeds everything too - for example after you pull a new version of a model under the same name. A passage the model refuses on its own is set aside for keyword search rather than holding up the rest.</p>
     <p>The keyword and meaning rankings are merged, so passages both searches like come first. When nothing matches at all, the model gets the opening part of each source instead.</p>
 
     <h2 id="images">Images</h2>
     <p>Library images are scaled down before they&rsquo;re sent to a model, so a full-size photo doesn&rsquo;t cost thousands of image tokens. <strong>Settings &rarr; Library &rarr; Images</strong> sets how, for chats and Spaces that don&rsquo;t set their own: <strong>Default</strong> follows the app&rsquo;s setting in <strong>Settings &rarr; Features</strong> (longest side up to 1,024 px unless you change it), <strong>Scale down</strong> sets a size in pixels or percent, and <strong>Original</strong> sends them as they are. A Space or a chat can still set its own. The image in your Library is never changed. See <a href="attachments.html#image-scaling">Image scaling</a>.</p>
 
     <h2 id="privacy">Where your sources go</h2>
-    <p>The Library lives in Loach&rsquo;s local database and works offline - fetching a link and a remote embedding model are the only parts that need the network. With an Ollama embedding model, indexing and search stay on your machine (or the Ollama server you&rsquo;ve set). With an OpenAI-compatible embedding model, the text of your sources - and of each message that searches them, even in a chat with a local model - is sent to that endpoint. The sources themselves reach a chat&rsquo;s model like the rest of the prompt, so with a cloud provider they go to that provider.</p>
-    <p><strong>Settings &rarr; Data &rarr; Export data</strong> includes your Library items, datasets and which chats and Spaces use them, but not the search index - Loach rebuilds it after a restore. <strong>Remove my data</strong> deletes the whole Library. See <a href="data-management.html">Data management</a>.</p>
+    <p>The Library lives in Loach&rsquo;s local database and works offline - fetching a link and a remote embedding model are the only parts that need the network. With an Ollama embedding model, indexing and search stay on your machine (or the Ollama server you&rsquo;ve set). With an <strong>API</strong> embedding model, the text of your sources - and of each message that searches them, even in a chat with a local model - is sent to that endpoint. The sources themselves reach a chat&rsquo;s model like the rest of the prompt, so with a cloud provider they go to that provider.</p>
+    <p><strong>Settings &rarr; Data &rarr; Export data</strong> includes your Library items, datasets and which chats, Spaces and agents use them, but not the search index - Loach rebuilds it after a restore. <strong>Remove my data</strong> deletes the whole Library. See <a href="data-management.html">Data management</a>.</p>
 
     <div class="callout tip">
       <div class="callout-body">

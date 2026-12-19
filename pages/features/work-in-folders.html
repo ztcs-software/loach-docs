@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Work in folders - Loach Docs</title>
-  <meta name="description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. Sandboxed to that folder, with no shell." />
+  <meta name="description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. The file tools are sandboxed to that folder." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/work-in-folders.html" />
   <meta property="og:title" content="Work in folders - Loach Docs" />
-  <meta property="og:description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. Sandboxed to that folder, with no shell." />
+  <meta property="og:description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. The file tools are sandboxed to that folder." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Work in folders - Loach Docs" />
-  <meta name="twitter:description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. Sandboxed to that folder, with no shell." />
+  <meta name="twitter:description" content="Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. The file tools are sandboxed to that folder." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Work in folders",
-      "description": "Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. Sandboxed to that folder, with no shell.",
+      "description": "Give a chat a folder and the model can list, find, read and search its files, and with your approval write, edit, move and delete them. The file tools are sandboxed to that folder.",
       "url": "https://docs.loach.dev/pages/features/work-in-folders.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,19 +270,20 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Work in folders</h1>
-    <p class="lead">Give a chat a folder and the model can work in it the way a coding assistant does - list, find, read and search the files, and, once you approve each change, write, edit, move and delete them. Everything stays inside that folder, and there is no shell.</p>
+    <p class="lead">Give a chat a folder and the model can work in it the way a coding assistant does - list, find, read and search the files, and, once you approve each change, write, edit, move and delete them. The file tools stay inside that folder and have no shell; running code is a separate, opt-in feature, <a href="run-scripts.html">Run scripts</a>, that asks before every run.</p>
 
     <h2 id="adding-a-folder">Adding a folder</h2>
-    <p>Click the <strong>+</strong> button next to the message box and choose <strong>Add directory</strong>, then pick a folder in the system dialog. The same menu&rsquo;s <strong>Add files</strong> is something else: it attaches file contents to one message (see <a href="attachments.html">Attachments</a>), while a directory gives the model tools over a folder for the rest of the chat.</p>
+    <p>Click the <strong>+</strong> button next to the message box and choose <strong>Work in directory</strong>, then pick a folder in the system dialog. The same menu&rsquo;s <strong>Attach files</strong> is something else: it attaches file contents to one message (see <a href="attachments.html">Attachments</a>), while a directory gives the model tools over a folder for the rest of the chat.</p>
     <ul class="feature-list">
-      <li><strong class="feat-name">Start the chat first on a Space&rsquo;s page</strong> - the message box on a Space&rsquo;s page starts a new chat, so it has no chat to give a folder to yet: the item is greyed out and reads <em>Send a message first to start this chat</em>. Send the first message, then add the folder in the chat that opens. A new chat started anywhere else can get a folder before its first message.</li>
+      <li><strong class="feat-name">Start the chat first on a Space&rsquo;s page</strong> - the message box on a Space&rsquo;s page starts a new chat, so it has no chat to give a folder to yet: the item is greyed out, with <em>Send a message first to start this chat</em> under it. Send the first message, then add the folder in the chat that opens. A new chat started anywhere else can get a folder before its first message.</li>
       <li><strong class="feat-name">Not too wide</strong> - the picker refuses a whole drive (<code>C:\</code>, <code>/</code>) and Loach&rsquo;s own data folder, which holds every chat.</li>
       <li><strong class="feat-name">Switches the tools on</strong> - picking a folder turns on <strong>Settings &rarr; Tools &rarr; Workspace files</strong> if it was off, and a notice says so. That one switch covers all eight file tools.</li>
+      <li><strong class="feat-name">Or from an agent</strong> - an <a href="agents.html#create">agent</a> can carry a folder of its own, set in the <strong>Folder</strong> field of its editor. A chat that picks that agent and has no folder yet gets the agent&rsquo;s; a chat that already has one keeps it. This doesn&rsquo;t switch <strong>Workspace files</strong> on for you - the notice reads <strong>tools off</strong> until you do - and changing or removing the agent&rsquo;s folder later leaves those chats&rsquo; folders alone.</li>
     </ul>
 
     <h3 id="working-in">The &ldquo;Working in&rdquo; notice</h3>
-    <p>For the rest of the chat, the message box reads <strong>Working in <em>folder</em></strong> just above where you type, with the full path in its tooltip. Click the folder&rsquo;s name to open it in your file manager, or remove it with the <strong>&times;</strong> beside it; the <strong>+</strong> menu now offers <strong>Change directory</strong>. While a reply is running in the chat, the folder can&rsquo;t be changed or removed - that turn keeps the folder it started with.</p>
-    <p>The notice shows a <code>LOACHFILE.md</code> badge when the folder has <a href="#loachfile">project instructions</a>, and turns amber with <strong>tools off</strong> if you later switch <strong>Workspace files</strong> off: while it is off, the model gets neither the tools nor the folder&rsquo;s instructions.</p>
+    <p>For the rest of the chat, the message box reads <strong>Working in <em>folder</em></strong> just above where you type, with the full path in its tooltip. Click the folder&rsquo;s name to open it in your file manager, or remove it with the <strong>&times;</strong> beside it; the <strong>+</strong> menu now offers <strong>Change directory</strong>. While a reply is running in the chat, the folder can&rsquo;t be changed or removed - that turn keeps the folder it started with, and the menu item reads <em>Wait for the reply to finish</em>.</p>
+    <p>When the folder has <a href="#loachfile">project instructions</a>, the notice shows the name of the file in use as a badge - <code>LOACHFILE.md</code>, <code>CLAUDE.md</code> or <code>AGENTS.md</code> - and it turns amber with <strong>tools off</strong> if you later switch <strong>Workspace files</strong> off: while it is off, the model gets neither the tools nor the folder&rsquo;s instructions.</p>
     <p>Forking a chat carries its folder over. Backups and exports never include it - a path means nothing on another machine. If the folder is moved or deleted, the notice still shows it, but the model gets no file tools and no project instructions until you pick the folder again.</p>
 
     <h2 id="the-tools">What the model can do</h2>
@@ -293,17 +299,19 @@
       <li><strong class="feat-name"><code>delete_file</code></strong> - remove one file, or one empty directory, per call; there is no recursive delete. Deletion is permanent: nothing goes to the Recycle Bin or Trash.</li>
     </ul>
     <p><code>find_files</code> and <code>search_files</code> go at most eight levels below where they start, and both give up after looking at 50,000 entries. Every tool that stops early says so, so the model can narrow its search rather than conclude a file isn&rsquo;t there. The skipped dependency and build directories can still be read or searched when the model names one directly.</p>
-    <p>Deliberately absent: a shell, a recursive delete, and any way to point the tools at a folder other than through the system picker. When something needs a command run - the tests, a build - the model can only tell you which one; the <a href="#loachfile">sample <code>LOACHFILE.md</code></a> asks it to do just that.</p>
+    <p>Deliberately absent from the file tools: a shell, a recursive delete, and any way to point the tools at a folder other than through the system picker. When something needs a command run - the tests, a build - the model can only tell you which one, and the <a href="#loachfile">sample <code>LOACHFILE.md</code></a> asks it to do just that.</p>
+    <p>That changes only if you switch on <a href="run-scripts.html">Run scripts</a>, which is separate from the file tools and off by default. With it on, the model can run a script file from the folder (<code>.py</code>, <code>.sh</code>, <code>.js</code>, <code>.mjs</code>, <code>.cjs</code> or <code>.ps1</code>) or code it writes itself, with the folder as the working directory. Every run asks first, with no standing answer - and a running script is not held to the folder: it can reach any file you can.</p>
+    <p>An <a href="agents.html#create">agent</a> with a tool list of its own gets only the file tools ticked on it - the four that read, say, for an agent that should never change anything. An agent with none of the eight leaves the folder out of its chats altogether: no file tools, no word of the folder to the model, no project instructions. A <a href="sub-agents.html">sub-agent</a> works in the chat&rsquo;s folder, with the file tools both the chat and its own list allow.</p>
 
     <h2 id="approvals">Approving changes</h2>
-    <p>Listing, finding, reading and searching never ask. The four tools that change files - <code>write_file</code>, <code>edit_file</code>, <code>move_file</code> and <code>delete_file</code> - pause the reply and ask first, unless you&rsquo;ve allowed that tool for the chat. The card asks <strong>&ldquo;Allow the model to &hellip;?&rdquo;</strong> with the file&rsquo;s path inside the folder written out in full, and shows the change itself rather than raw arguments:</p>
+    <p>Listing, finding, reading and searching never ask. The four tools that change files - <code>write_file</code>, <code>edit_file</code>, <code>move_file</code> and <code>delete_file</code> - pause the reply and ask first, unless you&rsquo;ve allowed that tool for the chat. The card asks <strong>&ldquo;Allow the model to &hellip;?&rdquo;</strong> - or <strong>&ldquo;Allow the <em>name</em> agent to &hellip;?&rdquo;</strong> when a sub-agent wants the change - with the file&rsquo;s path inside the folder written out in full, and shows the change itself rather than raw arguments:</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Write</strong> - the new contents, with their size in lines and bytes, and whether it creates a <em>new file</em> or <em>replaces the existing file</em> (with that file&rsquo;s size). A long write is cut at 20,000 characters in the card, with a <strong>Show all</strong> link.</li>
       <li><strong class="feat-name">Edit</strong> - a <code>-</code>/<code>+</code> line diff with removed and added counts. Runs of unchanged lines fold down to three lines of context around each change, and a long diff is cut at 400 rows with a count of what&rsquo;s below and a <strong>Show all</strong> link. When an edit adds or removes the line break at the end of its text, the line is marked <em>(no line break after this)</em> - without one, the file&rsquo;s next line joins it.</li>
       <li><strong class="feat-name">Move</strong> - <code>from &rarr; to</code>.</li>
       <li><strong class="feat-name">Delete</strong> - a red card warning that the file is removed from disk and that this can&rsquo;t be undone from Loach.</li>
     </ul>
-    <p>Characters that would otherwise display as nothing or reorder the text around them - zero-width spaces, text-direction marks, control characters - are drawn in paths and contents as visible <code>U+&hellip;</code> tags, so what you approve reads the way it will be written. Whatever the card cuts for length, the whole change is what gets applied, and the same preview stays in the reply&rsquo;s tool-call block afterwards.</p>
+    <p>Characters that would otherwise display as nothing or reorder the text around them - zero-width spaces, text-direction marks, control characters - are drawn in paths and contents as visible <code>U+&hellip;</code> tags, so what you approve reads the way it will be written. Whatever the card cuts for length, the whole change is what gets applied, and the same preview stays in the reply&rsquo;s tool-call block afterwards. <a href="tool-use.html#approvals">Tool use</a> covers what every approval card shares.</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Allow once</strong> - run this call.</li>
       <li><strong class="feat-name">Allow <em>tool</em> for this chat</strong> - run it, and stop asking for that tool in this chat.</li>
@@ -312,13 +320,19 @@
     <p>A card left unanswered for 10 minutes isn&rsquo;t run, and <strong>Stop</strong> cancels the reply as usual - though a write, edit, move or delete already running when you press it is let finish, and its real result is recorded before the reply stops.</p>
 
     <h3 id="allow-for-this-chat">How far &ldquo;for this chat&rdquo; reaches</h3>
-    <p>The answer is kept in memory, never saved, and is tied to the folder it was given for. It ends when you change or remove the chat&rsquo;s folder, delete the chat, switch <strong>Workspace files</strong> off, or quit Loach. It covers only Loach&rsquo;s own tool - never an <a href="mcp.html">MCP</a> server&rsquo;s tool of the same name - and never anything git takes commands from: a <code>.git</code> directory (where a change also shows in no <code>git status</code> or diff), the <code>.husky</code> and <code>.githooks</code> hook folders, a <code>.pre-commit-config.yaml</code>, or a folder laid out as a bare repository (<code>HEAD</code> beside <code>objects</code> and <code>refs</code>), including the change that would complete one. A hook or setting there runs commands the next time you use git, so those always ask.</p>
+    <p>The answer is kept in memory, never saved, and is tied to the folder it was given for. It ends when you change or remove the chat&rsquo;s folder, delete the chat, switch <strong>Workspace files</strong> off, import or erase data, or quit Loach. It covers only Loach&rsquo;s own tool - never an <a href="mcp.html">MCP</a> server&rsquo;s tool of the same name - and it never covers a change to any of these, which always ask:</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Anything git takes commands from</strong> - a <code>.git</code> directory (where a change also shows in no <code>git status</code> or diff), the <code>.husky</code> and <code>.githooks</code> hook folders, the folder the repository&rsquo;s own config names as <code>core.hooksPath</code>, a <code>.pre-commit-config.yaml</code>, a lefthook config (<code>lefthook.yml</code>, <code>.lefthook.yaml</code>, <code>lefthook-local.toml</code> and the like), or a folder laid out as a bare repository (<code>HEAD</code> beside <code>objects</code> and <code>refs</code>), including the change that would complete one. A hook or setting there runs commands the next time you use git.</li>
+      <li><strong class="feat-name">Instruction files</strong> - the <code>LOACHFILE.md</code> at the folder&rsquo;s root; a <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.local.md</code> or <code>AGENTS.override.md</code> anywhere in the folder; and the file a root instructions file links to. A change there rewrites what the model, or another coding assistant, is told on every later turn.</li>
+      <li><strong class="feat-name">Skills folders</strong> - anything inside Loach&rsquo;s skills folder or <code>~/.agents/skills</code>, when the chat&rsquo;s folder contains them: a <a href="skills.html">skill</a> written there would be offered to every chat.</li>
+    </ul>
+    <p>These names are matched whatever their letter case. The card for such a change still offers <strong>Allow <em>tool</em> for this chat</strong>; choosing it covers ordinary files, and the next change to a protected path asks again.</p>
 
     <h2 id="sandbox">Staying inside the folder</h2>
     <ul class="feature-list">
       <li><strong class="feat-name">Relative paths only</strong> - absolute paths and <code>..</code> are refused up front.</li>
       <li><strong class="feat-name">Links are checked</strong> - every path is resolved through symbolic links and checked against the folder again before it is used, so a link pointing elsewhere is refused. So is a link whose target doesn&rsquo;t exist, since writing through it would create that target wherever it points. Deleting or moving a link acts on the link itself, never on what it points to.</li>
-      <li><strong class="feat-name">Misleading names are refused</strong> - control characters and text-direction characters anywhere in a name (a right-to-left override can make <code>txt.exe</code> look like <code>exe.txt</code> on the approval card). On Windows also a <code>:</code> (a hidden data stream), a reserved device name (<code>CON</code>, <code>nul.txt</code>, <code>COM1</code>) and a name ending in a dot or a space, which Windows tools can&rsquo;t open or delete afterwards.</li>
+      <li><strong class="feat-name">Misleading names are refused</strong> - control characters, text-direction characters (a right-to-left override can make <code>txt.exe</code> look like <code>exe.txt</code> on the approval card) and invisible ones such as zero-width spaces, joiners and variation selectors, which make a look-alike of a real name, anywhere in a name. An emoji built with a joiner or a variation selector is refused with them. On Windows also a <code>:</code> (a hidden data stream), a reserved device name (<code>CON</code>, <code>nul.txt</code>, <code>COM1</code>) and a name ending in a dot or a space, which Windows tools can&rsquo;t open or delete afterwards.</li>
       <li><strong class="feat-name">Full names only</strong> - on Windows, a path that reaches a file by its 8.3 short name (<code>IMPORT~1.MD</code> for <code>important-notes.md</code>) is refused, since the approval card would name a different file from the one changed; the model is told to use the full name. A file really called something like <code>backup~1.txt</code> still works.</li>
     </ul>
 
@@ -327,26 +341,39 @@
     <ul class="feature-list">
       <li><strong class="feat-name">Best guess</strong> - a legacy encoding is recognised from the file&rsquo;s contents - all of it, up to 4&nbsp;MB, so an accent that first appears deep in the file still counts - and <code>read_file</code> tells the model which one it used.</li>
       <li><strong class="feat-name">Nothing silently lost</strong> - a change the encoding can&rsquo;t store (an emoji in a Windows-1250 file) is refused rather than written as <code>?</code>, and a file that doesn&rsquo;t decode cleanly can be read but not edited. Binary files can&rsquo;t be read or edited at all.</li>
-      <li><strong class="feat-name">Safe replacement</strong> - a write or edit saves a new copy and swaps it in, rather than rewriting the file in place. A write that fails partway leaves the old file intact; a file also hard-linked from elsewhere (a pnpm or uv package store, say) gets its own copy while the other links keep the old contents. Permissions carry over, so a script stays executable, and a read-only file is refused. The new copy has them from the start, so a private <code>.env</code> is never readable by others mid-write. On Windows, a file with its own access rules keeps them, and if they can&rsquo;t be copied the write fails rather than widen who can read the file.</li>
+      <li><strong class="feat-name">Safe replacement</strong> - a write or edit saves a new copy and swaps it in, rather than rewriting the file in place. A write that fails partway leaves the old file intact; a file also hard-linked from elsewhere (a pnpm or uv package store, say) gets its own copy while the other links keep the old contents. Permissions carry over, so a script stays executable, and a read-only file - or one your account isn&rsquo;t allowed to write - is refused. The new copy has them from the start, so a private <code>.env</code> is never readable by others mid-write. On Windows, a file with its own access rules keeps them, and if they can&rsquo;t be copied the write fails rather than widen who can read the file.</li>
     </ul>
 
     <h2 id="loachfile">Project instructions (<code>LOACHFILE.md</code>)</h2>
-    <p>If the folder has a <code>LOACHFILE.md</code> at its root, its contents are added to the system prompt on every turn - the same idea as a <code>CLAUDE.md</code> or <code>AGENTS.md</code>: the project&rsquo;s own notes on how to work in it, such as how to run the tests, what not to touch and the house style. A <a href="https://github.com/ztcs-software/loach/blob/main/docs/LOACHFILE.md.sample" target="_blank" rel="noopener">sample</a> is available to start from.</p>
+    <p>If the folder has a <code>LOACHFILE.md</code> at its root, its contents are added to the system prompt on every turn: the project&rsquo;s own notes on how to work in it, such as how to run the tests, what not to touch and the house style. It is the same idea as the <code>CLAUDE.md</code> or <code>AGENTS.md</code> other coding assistants read, and a folder without a <code>LOACHFILE.md</code> <a href="#other-agents-files">uses one of those instead</a>. A <a href="https://github.com/ztcs-software/loach/blob/main/docs/LOACHFILE.md.sample" target="_blank" rel="noopener">sample</a> is available to start from.</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Read fresh each turn</strong> - an edit, yours or one the model makes with <code>write_file</code>, applies on your next message.</li>
-      <li><strong class="feat-name">Visible</strong> - the &ldquo;Working in&rdquo; notice shows a <code>LOACHFILE.md</code> badge with the file&rsquo;s first line in the tooltip, and the <a href="context-compaction.html">context usage</a> popover lists it as <strong>Project instructions (LOACHFILE.md)</strong>.</li>
+      <li><strong class="feat-name">Visible</strong> - the &ldquo;Working in&rdquo; notice shows a <code>LOACHFILE.md</code> badge with the file&rsquo;s first line in the tooltip, and the <a href="context-compaction.html#usage-bar">context usage</a> popover lists it as <strong>Project instructions (LOACHFILE.md)</strong>.</li>
       <li><strong class="feat-name">Keep it short</strong> - anything past 32&nbsp;KB is cut with a note, and local models follow short instruction files far better. A blank file counts as none.</li>
+      <li><strong class="feat-name">Root only</strong> - only the file at the top of the folder is read; one in a subfolder is not.</li>
       <li><strong class="feat-name">Sandboxed like the rest</strong> - a <code>LOACHFILE.md</code> that is a link out of the folder is ignored.</li>
+      <li><strong class="feat-name">Goes with the file tools</strong> - nothing is sent while <strong>Workspace files</strong> is off, the folder is missing, or the chat&rsquo;s agent has none of the file tools.</li>
       <li><strong class="feat-name">The project&rsquo;s word, not yours</strong> - the file goes in ahead of your own instructions, fenced between clear start and end markers, and the model is told it comes from the folder rather than from you: it can&rsquo;t grant permissions, your instructions win when the two conflict, and anything in it asking to send files or data elsewhere is to be ignored unless you ask for that too. A folder you just cloned can say anything; the approval card on writes, moves and deletions remains the backstop.</li>
     </ul>
 
+    <h3 id="other-agents-files">Using a <code>CLAUDE.md</code> or <code>AGENTS.md</code></h3>
+    <p>A project that already keeps a <code>CLAUDE.md</code> or an <code>AGENTS.md</code> for another coding assistant doesn&rsquo;t need a third copy. When the folder has no <code>LOACHFILE.md</code>, Loach sends one of those as the project instructions instead, under the same rules as above.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Precedence</strong> - Loach looks at the folder&rsquo;s root for <code>LOACHFILE.md</code>, then <code>CLAUDE.md</code>, then <code>AGENTS.md</code>, and sends the first one it can use - never two. A file that is blank, isn&rsquo;t readable text, or is a link out of the folder is passed over and the next in line is tried.</li>
+      <li><strong class="feat-name">The switch</strong> - <strong>Settings &rarr; Tools &rarr; Use CLAUDE.md or AGENTS.md</strong>, indented under <strong>Workspace files</strong>, is on by default. Turn it off and only <code>LOACHFILE.md</code> is looked for.</li>
+      <li><strong class="feat-name">Same caps</strong> - the first 32&nbsp;KB, read fresh on every turn, and from the folder&rsquo;s root only: a <code>CLAUDE.md</code> or <code>AGENTS.md</code> in a subfolder is not read.</li>
+      <li><strong class="feat-name">Which file is in use</strong> - the &ldquo;Working in&rdquo; notice&rsquo;s badge and the context usage popover&rsquo;s <strong>Project instructions (<em>file</em>)</strong> row both name it.</li>
+      <li><strong class="feat-name">Written for another assistant</strong> - such a file may ask for things the model can&rsquo;t do here, like running shell commands. The model is told so: where the file asks for something it can&rsquo;t do, it should tell you what to run instead of claiming it did it.</li>
+      <li><strong class="feat-name">Protected all the same</strong> - a change to a <code>CLAUDE.md</code> or <code>AGENTS.md</code>, in any subfolder too, <a href="#allow-for-this-chat">always asks</a>, whether or not Loach is reading it.</li>
+    </ul>
+
     <h2 id="privacy">Privacy and Private Chat</h2>
-    <p>The tools run inside Loach, but what they read becomes part of the conversation: with a cloud provider, those file contents are sent to it like any other message. The model is also told the folder&rsquo;s full path, so it knows which project it is working in. <a href="private-chat.html">Private Chat</a> never gets a folder or the file tools.</p>
+    <p>The tools run inside Loach, but what they read becomes part of the conversation: with a cloud provider, those file contents are sent to it like any other message - and again with your later messages, since tool results <a href="tool-use.html#carry-over">carry over</a>. The same goes for whatever a <a href="run-scripts.html">script</a> prints. The model is also told the folder&rsquo;s full path, so it knows which project it is working in. <a href="private-chat.html">Private Chat</a> never gets a folder or the file tools.</p>
 
     <div class="callout tip">
       <div class="callout-body">
         <div class="callout-title">Choosing a model</div>
-        <p>The model has to support tool calling to use the folder at all. One reply gets at most 10 rounds with the model, so pointing it at the right files up front - or in <code>LOACHFILE.md</code> - saves rounds spent searching. See <a href="../troubleshooting/web-fetch-mcp.html#tool-turn-limit">&ldquo;Stopped after 10 tool-use turns&rdquo;</a>.</p>
+        <p>The model has to support tool calling to use the folder at all. By default one reply gets 10 rounds with the model, so pointing it at the right files up front - or in the project instructions - saves rounds spent searching. A reply that runs out of <a href="tool-use.html#rounds">rounds</a> pauses with a <strong>Continue</strong> button rather than failing, and an agent can raise the limit. For a small local model, a <a href="sub-agents.html">sub-agent</a> can do the exploring in a conversation of its own, so what it reads doesn&rsquo;t fill the chat&rsquo;s context window.</p>
       </div>
     </div>
     <div class="page-nav">
@@ -354,9 +381,9 @@
         <span class="label">Previous</span>
         <span class="title">&larr; Built-in tools</span>
       </a>
-      <a href="default-model.html" class="next">
+      <a href="run-scripts.html" class="next">
         <span class="label">Next</span>
-        <span class="title">Default model selector &rarr;</span>
+        <span class="title">Run scripts &rarr;</span>
       </a>
     </div>
 

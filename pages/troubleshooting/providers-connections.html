@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Providers & connections - Troubleshooting - Loach Docs</title>
-  <meta name="description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, keys that fail to save, empty or missing model lists." />
+  <meta name="description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, base URLs and keys that fail to save, empty or missing model lists." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/troubleshooting/providers-connections.html" />
   <meta property="og:title" content="Providers &amp; connections - Troubleshooting - Loach Docs" />
-  <meta property="og:description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, keys that fail to save, empty or missing model lists." />
+  <meta property="og:description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, base URLs and keys that fail to save, empty or missing model lists." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Providers &amp; connections - Troubleshooting - Loach Docs" />
-  <meta name="twitter:description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, keys that fail to save, empty or missing model lists." />
+  <meta name="twitter:description" content="Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, base URLs and keys that fail to save, empty or missing model lists." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Providers & connections - Troubleshooting",
-      "description": "Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, keys that fail to save, empty or missing model lists.",
+      "description": "Troubleshoot Loach provider connections: Ollama unreachable, Start Ollama errors, OpenAI 401 and withheld keys, OpenAI 400 errors, base URLs and keys that fail to save, empty or missing model lists.",
       "url": "https://docs.loach.dev/pages/troubleshooting/providers-connections.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -273,7 +278,7 @@
     <ol>
   <li>Make sure Ollama is running. If it&rsquo;s installed on this computer, click <strong>Start Ollama</strong> in the model picker, or turn on <strong>Auto-launch Ollama</strong> in <strong>Settings &rarr; Providers</strong> so Loach starts it each time it opens. Otherwise: on Windows, the Ollama tray icon needs to be active; on Linux, the <code>ollama</code> service must be started; on macOS, launch the Ollama menu-bar app or run <code>ollama serve</code> from a terminal.</li>
   <li>Open <strong>Settings &rarr; Providers</strong> and check the <strong>Ollama base URL</strong>. The default is <code>http://localhost:11434</code>. If you run Ollama on another machine or a custom port, change it here, then click <strong>Test connection</strong>. A 404 there means the URL has a path on it: use the server&rsquo;s address alone (<code>http://localhost:11434</code>, not <code>&hellip;/v1</code> or <code>&hellip;/api</code>). A 401 or 403 comes from a proxy in front of Ollama asking for a login - Loach sends Ollama no credentials, so point it at Ollama directly.</li>
-  <li>Click <strong>Refresh</strong> in the Models tab (or the refresh button at the top of the model picker). The list re-queries Ollama&rsquo;s <code>/api/tags</code> endpoint.</li>
+  <li>Click <strong>Refresh</strong> on the Models page (or the refresh button at the top of the model picker). The list re-queries Ollama&rsquo;s <code>/api/tags</code> endpoint.</li>
   <li>If Ollama runs on another host, make sure its firewall allows inbound connections on the chosen port and that <code>OLLAMA_HOST=0.0.0.0</code> is set on the server side (Ollama binds to localhost by default).</li>
 </ol>
 
@@ -292,8 +297,16 @@
   <li>Re-enter the key under <strong>OpenAI API key</strong> in <strong>Settings &rarr; Providers</strong> and click <strong>Save</strong>. Keys are stored in the operating system&rsquo;s credential store, not on disk. Leading and trailing spaces are trimmed before saving, so a sloppy copy-paste isn&rsquo;t the problem - a truncated one can be.</li>
   <li>Confirm the key is active on your provider&rsquo;s dashboard and has not been rotated.</li>
   <li>If you&rsquo;re using a custom OpenAI-compatible endpoint (vLLM, LM Studio, LiteLLM, OpenRouter, Groq), make sure the <strong>API base URL</strong> is the one its docs give - usually ending in <code>/v1</code> (LiteLLM&rsquo;s is <code>http://localhost:4000</code>; the presets dropdown at the end of the field fills in the common ones) - and that the endpoint accepts the same <code>Authorization: Bearer &hellip;</code> header the real OpenAI API uses.</li>
-  <li>A server on another machine reached over plain <code>http://</code> never gets the key: Loach only sends it over <code>https://</code>, or over <code>http://</code> to this computer, so it can&rsquo;t be read off the network. Put the server behind HTTPS, or turn off its key requirement if it&rsquo;s on a network you trust. In a chat, the error then says &ldquo;API key withheld because the base URL is http:// to another machine&rdquo; rather than &ldquo;API key invalid or expired&rdquo;; <strong>Test connection</strong> reports it as a plain 401.</li>
+  <li>A server on another machine reached over plain <code>http://</code> never gets the key: Loach only sends it over <code>https://</code>, or over <code>http://</code> to this computer, so it can&rsquo;t be read off the network. Put the server behind HTTPS, or turn off its key requirement if it&rsquo;s on a network you trust. In a chat, the error then says &ldquo;API key withheld because the base URL is http:// to another machine&rdquo; rather than &ldquo;API key invalid or expired&rdquo;. <strong>Test connection</strong> and the setup wizard say the key was withheld too, and the test adds the hint &ldquo;Loach doesn&rsquo;t send your API key over plain http:// to another machine. Use an https:// address for this server.&rdquo;</li>
 </ol>
+
+    <h2 id="base-url-refused">A base URL won&rsquo;t save</h2>
+    <p class="problem-statement">A red line under the <strong>Ollama base URL</strong> or <strong>API base URL</strong> field says &ldquo;Enter a full URL, starting with http:// or https://.&rdquo; or &ldquo;Use an http:// or https:// URL.&rdquo;, and the old address is back when you reopen Settings.</p>
+    <p>Loach checks a base URL before saving it, and keeps using the last good one while the field holds something it can&rsquo;t use. Write the whole address, scheme included: <code>http://localhost:11434</code>, not <code>localhost:11434</code>. Spaces before or after it are removed for you. The field saves when you pause typing, click away or close Settings, so there is no Save button to press.</p>
+
+    <h2 id="llama-cpp-port">The llama.cpp preset can&rsquo;t reach my server</h2>
+    <p class="problem-statement">You picked <strong>llama.cpp (llama-server)</strong> from the presets dropdown and <strong>Test connection</strong> fails with a hint that it couldn&rsquo;t reach the server.</p>
+    <p>The preset fills in <code>http://localhost:9931/v1</code>. A <code>llama-server</code> listening on another port needs that port in the URL instead: 8080 was its default for a long time, and <code>--port</code> sets any other. Change the number in the <strong>API base URL</strong> field and test again.</p>
 
     <h2 id="openai-400">An OpenAI chat fails with &ldquo;HTTP 400 Bad Request&rdquo;</h2>
     <p class="problem-statement">A chat on an OpenAI-compatible provider fails with <em>OpenAI HTTP 400 Bad Request</em> followed by the server&rsquo;s own error.</p>
@@ -312,7 +325,7 @@
 
     <h2 id="empty-model-list">Models list shows no models</h2>
     <p class="problem-statement">Ollama is reachable but the list is empty.</p>
-    <p>You haven&rsquo;t pulled any models yet. In the <strong>Models</strong> tab, click <strong>Pull model</strong>, type a tag (for example <code>llama3.1:8b</code>), and wait for the download to finish. The Models tab refreshes on its own when the download completes; if the chat-header picker doesn&rsquo;t list the model yet, click the refresh button at the top of its menu.</p>
+    <p>You haven&rsquo;t pulled any models yet. On the <strong>Models</strong> page - <strong>Get a model</strong> under a new chat&rsquo;s greeting takes you there - click <strong>Pull model</strong>, type a tag (for example <code>llama3.1:8b</code>), and wait for the download to finish. The Models page refreshes on its own when the download completes; if the chat-header picker doesn&rsquo;t list the model yet, click the refresh button at the top of its menu.</p>
 
     <h2 id="api-models-missing">The API models are missing from the picker</h2>
     <p class="problem-statement">The <strong>API</strong> group in the model picker says <strong>Not connected</strong> or <strong>No models</strong>, it emptied after you cleared your key, or the model you want isn&rsquo;t listed.</p>

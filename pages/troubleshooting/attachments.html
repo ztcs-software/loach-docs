@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="../features/provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="../features/model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="../features/parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="../features/personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="../features/sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="../features/custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="../features/generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="../features/markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="../features/attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="../features/voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="../features/read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="../features/web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="../features/share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="../features/temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="../features/tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="../features/mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="../features/built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="../features/work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="../features/run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="../features/skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="../features/default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="../features/model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="../features/low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="app-lock.html">App lock</a></li>
@@ -273,7 +278,7 @@
     <p>There&rsquo;s a <strong>20 MB</strong> cap per file, whether you drop, paste or pick it. Split large logs, or paste the relevant section as text instead.</p>
 
     <h2 id="unreadable-file">&ldquo;Couldn&rsquo;t read &hellip;&rdquo; when attaching a file</h2>
-    <p class="problem-statement">The file doesn&rsquo;t attach, and the message box shows &ldquo;Couldn&rsquo;t read <em>name</em>:&rdquo; followed by a reason (in Private Chat, just &ldquo;Failed to read file&rdquo;).</p>
+    <p class="problem-statement">The file doesn&rsquo;t attach, and the message box shows &ldquo;Couldn&rsquo;t read <em>name</em>:&rdquo; followed by a reason. Private Chat shows the same message.</p>
     <p>Loach couldn&rsquo;t parse the file. The usual causes are a damaged file, a password-protected PDF or DOCX, or a file whose extension doesn&rsquo;t match its contents. Remove the password or re-export the document (for example with <strong>Print &rarr; Save as PDF</strong>), then attach it again.</p>
 
     <h2 id="empty-pdf">The PDF came in empty or with garbled text</h2>
@@ -283,6 +288,7 @@
     <h2 id="docx-rejected">The model can&rsquo;t read my Word document</h2>
     <p class="problem-statement">A <code>.doc</code> file attached, but the model says it only knows the file&rsquo;s name.</p>
     <p>Only <code>.docx</code> is extracted, not legacy <code>.doc</code>. A <code>.doc</code> still attaches, but as a file the model is told about by name only. Open it in Word or LibreOffice and <strong>Save As &rarr; Word Document (.docx)</strong>.</p>
+    <p>Archives, binaries and spreadsheets such as <code>.xlsx</code> attach the same way, by name only. A plain-text file is different: even with an extension Loach doesn&rsquo;t know, it&rsquo;s read as text when its first 8 KB look like text.</p>
 
     <h2 id="garbled-text">A text file&rsquo;s accented letters come through garbled</h2>
     <p class="problem-statement">A text or code file attaches, but the model sees accented or non-Latin letters as the wrong characters or as &#65533;.</p>
@@ -290,7 +296,7 @@
 
     <h2 id="content-truncated">A long document&rsquo;s chip says &ldquo;truncated&rdquo;</h2>
     <p class="problem-statement">A long PDF or text file was attached, its chip carries a <strong>truncated</strong> pill, and only part of it reached the model.</p>
-    <p>Per-file cap is <strong>200,000 characters</strong>; total inlined content per message is <strong>500,000 characters</strong>, counting your prompt and fetched pages too. Files past that per-message budget are clipped or left out without a <strong>truncated</strong> pill - only the model is told. Either:</p>
+    <p>Per-file cap is <strong>200,000 characters</strong>; total inlined content per message is <strong>500,000 characters</strong>, counting your prompt and fetched pages too. Files past that per-message budget are clipped or left out without a <strong>truncated</strong> pill - only the model is told. Fetched pages go in after your files and only fill the room that&rsquo;s left, so taking URLs out of the message doesn&rsquo;t make room for a file. Either:</p>
 <ul>
   <li>Trim the document to the parts you actually need, or</li>
   <li>Send several focused messages, each with a different excerpt.</li>

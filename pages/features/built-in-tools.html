@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Built-in tools - Loach Docs</title>
-  <meta name="description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each toggles in Settings → Tools and all are off by default." />
+  <meta name="description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each has a switch in Settings → Tools, and the utilities are off by default." />
   <link rel="icon" type="image/png" href="../../assets/img/loach-favicon.png" />
   <script>(function(){try{var t=localStorage.getItem('loach-docs-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://docs.loach.dev/pages/features/built-in-tools.html" />
   <meta property="og:title" content="Built-in tools - Loach Docs" />
-  <meta property="og:description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each toggles in Settings → Tools and all are off by default." />
+  <meta property="og:description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each has a switch in Settings → Tools, and the utilities are off by default." />
   <meta property="og:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Built-in tools - Loach Docs" />
-  <meta name="twitter:description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each toggles in Settings → Tools and all are off by default." />
+  <meta name="twitter:description" content="Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each has a switch in Settings → Tools, and the utilities are off by default." />
   <meta name="twitter:image" content="https://docs.loach.dev/assets/img/loach-logo.png" />
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
     {
       "@type": "TechArticle",
       "headline": "Built-in tools",
-      "description": "Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each toggles in Settings → Tools and all are off by default.",
+      "description": "Local utilities the model can call mid-answer - calculate, datetime, hash, uuid, json, unit_convert, PDF generation and more. Each has a switch in Settings → Tools, and the utilities are off by default.",
       "url": "https://docs.loach.dev/pages/features/built-in-tools.html",
       "image": "https://docs.loach.dev/assets/img/loach-logo.png",
       "inLanguage": "en",
@@ -146,7 +146,8 @@
               <li><a class="sidebar-sublink" href="provider-selection.html">Provider selection</a></li>
               <li><a class="sidebar-sublink" href="model-management.html">Local model management</a></li>
               <li><a class="sidebar-sublink" href="parameters.html">Per-chat parameters</a></li>
-              <li><a class="sidebar-sublink" href="personas.html">Personas and tones</a></li>
+              <li><a class="sidebar-sublink" href="agents.html">Agents and tones</a></li>
+              <li><a class="sidebar-sublink" href="sub-agents.html">Sub-agents</a></li>
               <li><a class="sidebar-sublink" href="custom-instructions.html">Custom instructions</a></li>
               <li><a class="sidebar-sublink" href="generation-stats.html">Generation stats</a></li>
               <li><a class="sidebar-sublink" href="markdown.html">Markdown rendering</a></li>
@@ -183,6 +184,7 @@
             <ul class="sidebar-submenu" id="sb-features-input-output">
               <li><a class="sidebar-sublink" href="attachments.html">Attachments</a></li>
               <li><a class="sidebar-sublink" href="voice-dictation.html">Voice dictation</a></li>
+              <li><a class="sidebar-sublink" href="read-aloud.html">Read aloud</a></li>
               <li><a class="sidebar-sublink" href="web-fetch.html">Web fetch</a></li>
               <li><a class="sidebar-sublink" href="share-message.html">Share a message</a></li>
               <li><a class="sidebar-sublink" href="temporal-awareness.html">Temporal awareness</a></li>
@@ -194,12 +196,14 @@
               <span>Advanced</span>
             </button>
             <ul class="sidebar-submenu" id="sb-features-advanced">
+              <li><a class="sidebar-sublink" href="tool-use.html">Tool use</a></li>
               <li><a class="sidebar-sublink" href="mcp.html">MCP support</a></li>
               <li><a class="sidebar-sublink" href="built-in-tools.html">Built-in tools</a></li>
               <li><a class="sidebar-sublink" href="work-in-folders.html">Work in folders</a></li>
+              <li><a class="sidebar-sublink" href="run-scripts.html">Run scripts</a></li>
+              <li><a class="sidebar-sublink" href="skills.html">Agent Skills</a></li>
               <li><a class="sidebar-sublink" href="default-model.html">Default model selector</a></li>
               <li><a class="sidebar-sublink" href="model-preloading.html">Model preloading</a></li>
-              <li><a class="sidebar-sublink" href="low-vram.html">Low VRAM mode</a></li>
             </ul>
           </li>
           <li class="sidebar-group sidebar-group--category" data-group="features-security-data">
@@ -249,6 +253,7 @@
           <li><a class="sidebar-sublink" href="../troubleshooting/performance.html">Performance &amp; VRAM</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/attachments.html">Attachments</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/web-fetch-mcp.html">Tools, MCP &amp; folders</a></li>
+          <li><a class="sidebar-sublink" href="../troubleshooting/agents-skills.html">Agents, skills &amp; scripts</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/spaces-memory.html">Spaces &amp; memory</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/library.html">Library</a></li>
           <li><a class="sidebar-sublink" href="../troubleshooting/app-lock.html">App lock</a></li>
@@ -265,46 +270,58 @@
   <main class="content">
     <p class="breadcrumb"><a href="../features.html">&larr; All features</a></p>
     <h1>Built-in tools</h1>
-    <p class="lead">A set of small, local utilities the model can call mid-answer through the same tool-call loop as <a href="mcp.html">MCP</a>. They run entirely in Rust on your machine - no network, and apart from the <a href="work-in-folders.html">file tools</a>, nothing that touches your files.</p>
+    <p class="lead">A set of small, local utilities the model can call mid-answer, through the same <a href="tool-use.html">tool loop</a> as <a href="mcp.html">MCP</a> tools. They run inside Loach on your machine - no network, and nothing that touches your files. The same Settings tab also switches on the tools that do more - the <a href="work-in-folders.html">file tools</a>, <a href="run-scripts.html">scripts</a>, the plan checklist and <a href="sub-agents.html">sub-agents</a> - and each of those has a page of its own.</p>
 
     <h2 id="how-it-works">How they work</h2>
-    <p>Each tool has its own switch in <strong>Settings &rarr; Tools</strong>, and every one is <strong>off by default</strong> - turn on only what you want a given model to reach for. The <a href="onboarding.html">onboarding wizard</a>&rsquo;s Tools step proposes a <em>Recommended</em> set (everything except the four developer-only tools - <strong>Hash</strong>, <strong>UUID</strong>, <strong>Base64</strong> and <strong>IP / CIDR</strong> - and <strong>Workspace files</strong>, which switches itself on when you pick a folder) with <strong>All OFF</strong> / <strong>Recommended</strong> / <strong>All ON</strong> presets. <strong>Continue</strong> saves the switches exactly as shown; <strong>Skip</strong> saves only the ones you changed.</p>
-    <p>When the model uses a tool, the call shows up in a collapsible block above the answer - <strong>&ldquo;Called N tools&rdquo;</strong>, or <strong>&ldquo;Called calculate tool&rdquo;</strong> for a single call - where you can inspect its arguments and result. Built-in tools never ask before they run; the only exceptions are the file tools that change files (see below).</p>
+    <p>Each tool has its own switch in <strong>Settings &rarr; Tools</strong>. The twelve utilities, <strong>Workspace files</strong> and <strong>Run scripts</strong> are <strong>off by default</strong> - turn on only what you want a given model to reach for. <strong>Plan checklist</strong> and <strong>Sub-agents</strong> are on, but they are only offered beside other tools (sub-agents also when the chat&rsquo;s own agent ticks one in its tool list), so they cost nothing in an ordinary chat that has none.</p>
+    <p>The <a href="onboarding.html">onboarding wizard</a>&rsquo;s Tools step proposes a <em>Recommended</em> set (everything except the four developer-only tools - <strong>Hash</strong>, <strong>UUID</strong>, <strong>Base64</strong> and <strong>IP / CIDR</strong> - and <strong>Workspace files</strong>, which switches itself on when you pick a folder) with <strong>All OFF</strong> / <strong>Recommended</strong> / <strong>All ON</strong> presets. Its <strong>Web fetch</strong> and <strong>Run scripts</strong> rows sit outside the presets, so no preset switches them on. <strong>Continue</strong> saves the switches exactly as shown; <strong>Skip</strong> saves only the ones you changed.</p>
+    <p>When the model uses a tool, the call shows up in a collapsible block above the answer - <strong>&ldquo;Called N tools&rdquo;</strong>, or <strong>&ldquo;Called calculate tool&rdquo;</strong> for a single call - where you can inspect its arguments and result. The utilities never ask before they run. The file tools that change files ask first, and a script asks every time - see <a href="tool-use.html#approvals">approvals</a>.</p>
     <p>Loach offers the switched-on tools to whichever model you are chatting with, so the model has to support tool calling to use them. Many local models do, but not all - with Ollama, a model without tool support fails the request with an error saying it <a href="../troubleshooting/web-fetch-mcp.html#tools-unsupported">does not support tools</a>. Pick a different model, or switch the tools off.</p>
+    <p>The definition of every switched-on tool goes out with each message, and the <a href="context-compaction.html#usage-bar">context usage</a> popover counts them in its <strong>Tools (N)</strong> row - on a small context window a long list takes real room, one more reason to leave off what you don&rsquo;t use. An <a href="agents.html#create">agent</a> can narrow its chats to a list of tools you pick, though Settings keeps the last word: a tool that is switched off stays off, and one you switch off while a reply is running stops working for the rest of that reply.</p>
 
     <h2 id="the-tools">The tools</h2>
     <p>Each entry gives the switch&rsquo;s name in <strong>Settings &rarr; Tools</strong>, then the tool name the model sees.</p>
     <ul class="feature-list">
       <li><strong class="feat-name">Calculator</strong> (<code>calculate</code>) - evaluate arithmetic, trigonometry (in radians), functions such as <code>sqrt</code>, <code>ln</code>, <code>log10</code> and <code>round</code>, and the constants <code>pi</code> and <code>e</code>. Operators group the way programming languages do (<code>100 / 5 * 2</code> is 40, <code>2^3^2</code> is 512), <code>%</code> is the remainder, and scientific notation such as <code>6.022e23</code> or <code>-1e-3</code> works. Results carry 12 significant digits, in scientific notation when very small or very large (<code>5.1e-12</code>).</li>
-      <li><strong class="feat-name">Date &amp; time</strong> (<code>datetime</code>) - parse, format and do arithmetic on dates and times, with DST-aware timezone conversion, weekday lookup and business-day counting (Saturdays and Sundays are skipped; holidays are not). When converting between timezones, a time without an offset is read as UTC unless the model names the zone it is in. Differences count whole periods elapsed (Jan 15 to Feb 14 is 0 months) and days as calendar days in the chosen zone, and a result that lands in an hour skipped by a DST change is an error rather than a guess.</li>
+      <li><strong class="feat-name">Date &amp; time</strong> (<code>datetime</code>) - parse, format and do arithmetic on dates and times, with DST-aware timezone conversion, weekday lookup and business-day counting (Saturdays and Sundays are skipped; holidays are not). When converting between timezones, a time without an offset is read as UTC unless the model names the zone it is in. A time that carries its own offset (<code>2026-11-16T00:30:00+01:00</code>) has its weekday, formatting and business days worked out on that offset when no zone is named, so the date is the one written. Differences count whole periods elapsed (Jan 15 to Feb 14 is 0 months) and days as calendar days in the chosen zone, and a result that lands in an hour skipped by a DST change is an error rather than a guess.</li>
       <li><strong class="feat-name">Count</strong> (<code>count</code>) - count characters, bytes, words, lines or substring hits. Characters can be counted as Unicode code points or as graphemes - the characters a reader sees, so a flag or a skin-toned emoji counts as one.</li>
       <li><strong class="feat-name">Hash</strong> (<code>hash</code>) - SHA-224 / 256 / 384 / 512 over UTF-8, hex or base64 input (standard or URL-safe, padding optional).</li>
       <li><strong class="feat-name">UUID</strong> (<code>uuid</code>) - generate v4 (random) or v7 (time-ordered) UUIDs, up to 100 per call.</li>
       <li><strong class="feat-name">Base64</strong> (<code>base64</code>) - encode and decode with the standard or URL-safe alphabet. Decoding ignores spaces and line breaks, so wrapped PEM or MIME text works.</li>
-      <li><strong class="feat-name">JSON</strong> (<code>json</code>) - validate, pretty-print, or pull values out by JSON Pointer (<code>/users/0/name</code>; the leading <code>/</code> can be left off), keeping keys in their original order. A JSONPath such as <code>$.users[0].name</code> is refused with a hint on writing it as a pointer.</li>
-      <li><strong class="feat-name">Unit conversion</strong> (<code>unit_convert</code>) - convert between units across nine categories: length, mass, volume, speed, time, area, energy, pressure and temperature, including less common units such as furlongs, troy ounces and parsecs. Unit names ignore case except where it matters: a capital <code>M</code> is mega and a small <code>m</code> milli (<code>ML</code> and <code>mL</code>, <code>MPa</code> and <code>mPa</code>), and <code>Cal</code> is the food Calorie, a kcal. Degree signs (<code>&deg;C</code>) and plurals (<code>kilograms</code>) work, a temperature below absolute zero is refused, and results carry 12 significant digits.</li>
+      <li><strong class="feat-name">JSON</strong> (<code>json</code>) - validate, pretty-print, or pull values out by JSON Pointer (<code>/users/0/name</code>; the leading <code>/</code> can be left off), keeping keys in their original order. A JSONPath such as <code>$.users[0].name</code> is refused with a hint on writing it as a pointer. Formatted output stops at 2&nbsp;MB; past that the model is told to extract a smaller part.</li>
+      <li><strong class="feat-name">Unit conversion</strong> (<code>unit_convert</code>) - convert between units across nine categories: length, mass, volume, speed, time, area, energy, pressure and temperature, including less common units such as furlongs, troy ounces and parsecs. Unit names ignore case except where it matters: a capital <code>M</code> is mega and a small <code>m</code> milli (<code>ML</code> and <code>mL</code>, <code>MPa</code> and <code>mPa</code>), and <code>Cal</code> is the food Calorie, a kcal. Gallons, quarts, pints, cups and fluid ounces are US measures unless the model asks for the imperial ones (<code>pt_uk</code> for the imperial pint). Degree signs (<code>&deg;C</code>) and plurals (<code>kilograms</code>) work, a temperature below absolute zero is refused, and results carry 12 significant digits.</li>
       <li><strong class="feat-name">Text diff</strong> (<code>diff_text</code>) - unified diff between two strings, by line, word or character. Identical inputs give <code>(no differences)</code>.</li>
-      <li><strong class="feat-name">Sort</strong> (<code>sort</code>) - sort lines lexically, naturally (<code>file2</code> before <code>file10</code>) or numerically, with reverse, unique and case-insensitive options. In a numeric sort, lines that aren&rsquo;t numbers go last, reversed or not, and a case-insensitive unique sort keeps one of <code>Apple</code> and <code>apple</code>.</li>
+      <li><strong class="feat-name">Sort</strong> (<code>sort</code>) - sort lines lexically, naturally (<code>file2</code> before <code>file10</code>) or numerically, with reverse, unique and case-insensitive options. In a numeric sort, lines that aren&rsquo;t numbers go last, reversed or not, and unique keeps one line per number (<code>1</code> and <code>1.0</code> count once, the first spelling wins). A case-insensitive unique sort keeps one of <code>Apple</code> and <code>apple</code>.</li>
       <li><strong class="feat-name">IP / CIDR</strong> (<code>ip</code>) - CIDR membership checks and subnet info (network, broadcast, first and last usable host, host count), for IPv4 and IPv6.</li>
       <li><strong class="feat-name">PDF</strong> (<code>pdf</code>) - generate a downloadable PDF from a structured spec (see below).</li>
-      <li><strong class="feat-name">Workspace files</strong> - one switch for eight file tools that let the model work in a folder you pick for a chat. They are the only built-in tools that touch the disk, and they have <a href="work-in-folders.html">their own page</a>.</li>
-    </ul>
+      </ul>
     <p><a href="web-fetch.html">Web fetch</a> has a switch on the same tab but is not a tool the model calls: Loach fetches the URLs in your message before the request goes out.</p>
 
+    <h2 id="more-tools">The other switches on the tab</h2>
+    <p>Four more switches follow the utilities in <strong>Settings &rarr; Tools</strong>. They do more than compute an answer, so each is covered on its own page.</p>
+    <ul class="feature-list">
+      <li><strong class="feat-name">Workspace files</strong> - one switch for eight file tools (<code>list_directory</code>, <code>read_file</code>, <code>write_file</code> and the rest) that let the model work in a folder you pick for a chat, and nowhere outside it. Changes ask first. Off by default, and switched on for you when you pick a folder. Under it, <strong>Use CLAUDE.md or AGENTS.md</strong> (on by default) lets a folder without a <code>LOACHFILE.md</code> supply those files as <a href="work-in-folders.html#other-agents-files">project instructions</a>. See <a href="work-in-folders.html">Work in folders</a>.</li>
+      <li><strong class="feat-name">Run scripts</strong> (<code>run_script</code>) - lets the model write and run a Python, bash, Node.js or PowerShell script with what is installed on your computer. Off by default; every run asks first, and a script can reach any file and the network. See <a href="run-scripts.html">Run scripts</a>.</li>
+      <li><strong class="feat-name">Plan checklist</strong> (<code>update_plan</code>) - for a task of several steps, the model keeps a checklist pinned above the message box. On by default. See <a href="tool-use.html#plan">Tool use</a>.</li>
+      <li><strong class="feat-name">Sub-agents</strong> (<code>delegate</code>) - lets the model hand a task to one of your agents that has <strong>Sub-agent</strong> switched on; only its answer comes back. On by default. See <a href="sub-agents.html">Sub-agents</a>.</li>
+    </ul>
+    <p>The tools that load <a href="skills.html">Agent Skills</a> and run their scripts are built in too, but their switches live on the <strong>Agents &amp; Skills</strong> page, under <strong>Skills</strong>.</p>
+
     <h2 id="pdf">PDF generation</h2>
-    <p>The <code>pdf</code> tool turns a structured spec - headings, paragraphs, bulleted and numbered lists, simple tables, horizontal rules and page breaks - into a real A4 PDF. The result lands in the chat as a previewable, savable <a href="attachments.html#previews">attachment</a>, so you can ask the model to draft a document and pull it straight out. The bundled font covers Latin-script text only - European accents included - plus common punctuation and currency symbols. Cyrillic, Greek, CJK, emoji and anything else outside it print as <code>?</code>, and the tool tells the model how many characters were replaced so it can let you know. A document can run to 200 pages, counted as they print. The title becomes the file name, keeping its letters in any script. Images and merging existing PDFs are not supported.</p>
+    <p>The <code>pdf</code> tool turns a structured spec - headings, paragraphs, bulleted and numbered lists, simple tables of up to 16 columns, horizontal rules and page breaks - into a real A4 PDF. The result lands in the chat as a previewable, savable <a href="attachments.html#previews">attachment</a>, so you can ask the model to draft a document and pull it straight out. The bundled font covers Latin-script text only - European accents included - plus common punctuation and currency symbols. Cyrillic, Greek, CJK, emoji and anything else outside it print as <code>?</code>, and the tool tells the model how many characters were replaced so it can let you know. A document can run to 200 pages, counted as they print. The title becomes the file name, keeping its letters in any script. Images and merging existing PDFs are not supported.</p>
 
     <h2 id="limits">Limits</h2>
     <ul class="feature-list">
       <li><strong class="feat-name">20 seconds per call</strong> - a built-in tool that runs longer is stopped and the model is told to try smaller input. The file tools that change files are the exception: they always run to the end.</li>
-      <li><strong class="feat-name">32 KB back to the model</strong> - a longer result is cut, with a note telling the model so; the tool-call block still shows the whole result.</li>
-      <li><strong class="feat-name">10 rounds per reply</strong> - tools can run in the first nine rounds with the model; the tenth goes out without tools so the model wraps up. See <a href="../troubleshooting/web-fetch-mcp.html#tool-turn-limit">&ldquo;Stopped after 10 tool-use turns&rdquo;</a>.</li>
+      <li><strong class="feat-name">32 KB back to the model</strong> - a longer result is cut, with a note telling the model so. The chat keeps, and the tool-call block shows, the first 32,768 characters of a result.</li>
+      <li><strong class="feat-name">10 rounds per reply</strong> - by default, tools can run in the first nine rounds with the model, and the tenth goes out without tools so the model wraps up. A reply that runs out pauses with a <strong>Continue</strong> button rather than failing, and an agent can set its own limit, from 1 to 50. See <a href="tool-use.html#rounds">tool rounds</a>.</li>
     </ul>
+    <p>Tool calls and their results also <a href="tool-use.html#carry-over">carry over</a> to your later messages, so a follow-up doesn&rsquo;t have to run the same tool again.</p>
 
     <div class="callout note">
       <div class="callout-body">
         <div class="callout-title">Local and private</div>
-        <p>Built-in tools never touch the network, and only the file tools touch your files. Even so, <a href="private-chat.html">Private Chat</a> doesn&rsquo;t offer them: like <a href="mcp.html">MCP</a> tools, they are left out there, because its window has nowhere to show a tool call, its result or a PDF the model makes.</p>
+        <p>The utilities never touch the network or your files; the file tools stay inside the folder you picked. A script is the exception - once you allow a run, it can reach any file and the network. Even so, <a href="private-chat.html">Private Chat</a> offers none of them: like <a href="mcp.html">MCP</a> tools, they are left out there - scripts, skills, the plan checklist and sub-agents included - because its window has nowhere to show a tool call, its result or a PDF the model makes.</p>
       </div>
     </div>
     <div class="page-nav">
